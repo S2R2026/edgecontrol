@@ -1,0 +1,236 @@
+{
+  "headline": "sans panne, une sauvegarde par génération coûte 79.7 ± 0.9 % ; loi identique : oui",
+  "verdict": "RÉUSSI",
+  "markdown": "| Stratégie | Temps CVM ± IC95 (s) | Checkpoints | Surcoût (%) | Loi identique |\n|---|---|---|---|---|\n| aucun | 12.08 ± 2.33 | 0.0 ± 0.0 | 0.0 ± 0.0 | 30/30 |\n| une sauvegarde par génération | 21.85 ± 4.31 | 19.5 ± 4.0 | 79.7 ± 0.9 | 30/30 |\n| toutes les 5 s | 12.96 ± 2.57 | 1.8 ± 0.5 | 6.6 ± 0.9 | 30/30 |",
+  "plot": {
+    "kind": "gc_bars",
+    "agg": [
+      {
+        "strategy": "aucun",
+        "time": {
+          "mean": 12.078431372549021,
+          "sd": 6.516952338347793,
+          "ci95": 2.332061443907429,
+          "n": 30
+        },
+        "recomputed": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "lost": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "checkpoints": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "failures": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "save_failures": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "restore_failures": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "slower_share_pct": null,
+        "gain_time": null,
+        "gain_recomputed": null,
+        "same_law": 30,
+        "runs": 30,
+        "overhead_pct": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        }
+      },
+      {
+        "strategy": "génération",
+        "time": {
+          "mean": 21.84509803921569,
+          "sd": 12.056361825943407,
+          "ci95": 4.3143136712287395,
+          "n": 30
+        },
+        "recomputed": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "lost": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "checkpoints": {
+          "mean": 19.533333333333335,
+          "sd": 11.07881897519124,
+          "ci95": 3.964504454642626,
+          "n": 30
+        },
+        "failures": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "save_failures": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "restore_failures": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "slower_share_pct": 100.0,
+        "gain_time": {
+          "gain_pct": -80.86038961038957,
+          "ci95_pct": 16.411503830095267,
+          "n": 30
+        },
+        "gain_recomputed": {
+          "gain_pct": null,
+          "ci95_pct": null,
+          "n": 30
+        },
+        "same_law": 30,
+        "runs": 30,
+        "overhead_pct": {
+          "mean": 79.73977989833253,
+          "sd": 2.3879100764675667,
+          "ci95": 0.854502646594446,
+          "n": 30
+        }
+      },
+      {
+        "strategy": "5.0",
+        "time": {
+          "mean": 12.961764705882356,
+          "sd": 7.168457061155688,
+          "ci95": 2.5651994148027444,
+          "n": 30
+        },
+        "recomputed": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "lost": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "checkpoints": {
+          "mean": 1.7666666666666666,
+          "sd": 1.3308885632599343,
+          "ci95": 0.4762523559137634,
+          "n": 30
+        },
+        "failures": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "save_failures": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "restore_failures": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "slower_share_pct": 90.0,
+        "gain_time": {
+          "gain_pct": -7.313311688311695,
+          "ci95_pct": 1.9714992006170442,
+          "n": 30
+        },
+        "gain_recomputed": {
+          "gain_pct": null,
+          "ci95_pct": null,
+          "n": 30
+        },
+        "same_law": 30,
+        "runs": 30,
+        "overhead_pct": {
+          "mean": 6.575071215860693,
+          "sd": 2.573258197948088,
+          "ci95": 0.9208286200501578,
+          "n": 30
+        }
+      }
+    ],
+    "labels": {
+      "aucun": "aucun",
+      "génération": "une sauvegarde par génération",
+      "5.0": "toutes les 5 s"
+    },
+    "metric": "overhead_pct",
+    "ylabel": "Surcoût sans panne (%)"
+  },
+  "id": "GC-02",
+  "title": "GP checkpointé sans panne",
+  "domain": "GC",
+  "case": "normal",
+  "objective": "Chiffrer le surcoût des sauvegardes sur GP quand rien ne tombe et vérifier que la loi produite est identique à celle obtenue sans checkpoint.",
+  "measures": "temps CVM, checkpoints, surcoût (%), loi identique",
+  "origin": "nouveau",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 74.1,
+  "finished": "2026-12-12T07:34:14"
+}

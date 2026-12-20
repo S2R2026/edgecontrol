@@ -1,0 +1,84 @@
+{
+  "headline": "lois stables sur 200 s : GP 100 % ; moins que GP : GP-R, GP-MR",
+  "verdict": "À DISCUTER",
+  "stable_share": {
+    "standard": 1.0,
+    "memetic": 1.0,
+    "rl": 0.9666666666666667,
+    "cbl": 1.0,
+    "memetic_rl": 0.9,
+    "memetic_cbl": 1.0,
+    "cbl_rl": 1.0,
+    "hybrid": 1.0
+  },
+  "markdown": "Erreur moyenne des 10 dernières secondes sur 10 s et sur 200 s ; stable si l'erreur à 200 s ≤ max(0,2 ; 3 × erreur à 10 s). Une loi instable ne doit pas être déployée (règle de remplacement de D-04).\n\n| Configuration | Lois stables | Erreur médiane 10 s | Erreur médiane 200 s |\n|---|---|---|---|\n| GP | 100 % | 0.1881 | 0.0884 |\n| GP-M | 100 % | 0.1397 | 0.0686 |\n| GP-R | 97 % | 0.1652 | 0.0893 |\n| GP-C | 100 % | 0.1343 | 0.0535 |\n| GP-MR | 90 % | 0.1995 | 0.1364 |\n| GP-MC | 100 % | 0.1083 | 0.0525 |\n| GP-CR | 100 % | 0.1343 | 0.0650 |\n| GP-MCR | 100 % | 0.1098 | 0.0534 |",
+  "plot": {
+    "kind": "bars",
+    "title": "Part de lois stables sur 200 s",
+    "panels": [
+      {
+        "title": "",
+        "categories": [
+          "GP",
+          "GP-M",
+          "GP-R",
+          "GP-C",
+          "GP-MR",
+          "GP-MC",
+          "GP-CR",
+          "GP-MCR"
+        ],
+        "ylabel": "part stable",
+        "series": {
+          "lois stables": {
+            "values": [
+              1.0,
+              1.0,
+              0.9666666666666667,
+              1.0,
+              0.9,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "id": "C-05",
+  "title": "Stabilité sur un horizon long",
+  "domain": "C",
+  "case": "robustesse",
+  "objective": "Vérifier que les lois, optimisées sur 10 s, restent stables sur 200 s (une loi qui dérive ne doit pas être déployée).",
+  "measures": "erreur moyenne des 10 dernières secondes à 10 s et à 200 s, part de lois instables",
+  "origin": "lois de B-01 ; critère : erreur à 200 s ≤ max(0,2 ; 3 × erreur à 10 s)",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 8.2,
+  "finished": "2026-12-19T13:09:45"
+}

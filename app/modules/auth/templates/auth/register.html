@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Créer un compte{% endblock %}
+{% block content %}
+<div class="auth-box card">
+  <h1>Créer un compte</h1>
+  <p class="muted">Le premier compte créé devient administrateur.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label>Nom d'utilisateur</label><input name="username" required minlength="3" autofocus>
+    <label>E-mail</label><input name="email" type="email">
+    <label>Mot de passe (≥ 6 caractères)</label><input name="password" type="password" required minlength="6">
+    <p><button class="btn">Créer le compte</button></p>
+  </form>
+  <p class="muted">Déjà inscrit ? <a href="{{ url_for('auth.login') }}">Se connecter</a></p>
+</div>
+{% endblock %}

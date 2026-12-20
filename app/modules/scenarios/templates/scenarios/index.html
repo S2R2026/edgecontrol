@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Scénarios{% endblock %}
+{% block content %}
+<h1>Scénarios et campagnes</h1>
+<p class="sub">Comparez plusieurs lois de commande sur une batterie de scénarios expérimentaux : chaque scénario mesure des indicateurs précis, normalisés en scores de 0 à 100.</p>
+
+{% if not plants %}
+<div class="card">Enregistrez d'abord un <a href="{{ url_for('plants.new') }}">plant</a>.</div>
+{% else %}
+<form method="get" class="actions" style="margin-bottom:12px">
+  <label class="muted" for="pp">Plant</label>
+  <select id="pp" name="plant_id" onchange="this.form.submit()" style="width:auto">
+    {% for p in plants %}<option value="{{ p.id }}" {{ 'selected' if plant and p.id == plant.id }}>{{ p.name }} ({{ p.dynamics }})</option>{% endfor %}
+  </select>
+</form>
+
+<h2>Nouvelle campagne</h2>
+<form method="post" action="{{ url_for('scenarios.campaign_new') }}" class="stack">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="plant_id" value="{{ plant.id }}">
+  <div class="grid-2">
+    <fieldset><legend>1. Lois à comparer (1 à 8)</legend>
+      <label class="check"><input type="checkbox" name="laws" value="none"> Boucle ouverte (σ = 0) — référence basse</label>
+      {% for l in library if l.plant_id == plant.id %}
+      <label class="check"><input type="checkbox" name="laws" value="{{ l.id }}" {{ 'checked' if loop.index <= 3 }}> {{ l.label }} <span class="mono muted">{{ l.law|truncate(60) }}</span></label>
+      {% endfor %}
+      {% for l in library if l.plant_id != plant.id %}
+      {% if loop.first %}<p class="muted">Lois apprises sur d'autres plants :</p>{% endif %}
+      <label class="check"><input type="checkbox" name="laws" value="{{ l.id }}"> {{ l.label }}</label>
+      {% endfor %}
+      <label>Lois saisies (facultatif)</label>
+      <input name="expr1" class="mono" placeholder="ex. 4*e + 1*ie + 0.5*de">
+      <input name="expr2" class="mono" placeholder="ex. 2*e" style="margin-top:6px">
+      <input name="expr3" class="mono" placeholder="ex. 5*e + 2*ie - 1.5*a1" style="margin-top:6px">
+    </fieldset>
+    <fieldset><legend>2. Scénarios (1 à 15)</legend>
+      <p class="muted"><a href="#" id="all">tout cocher</a> · <a href="#" id="none">tout décocher</a></p>
+      {% for o in options %}
+      <label class="check scen" title="{{ o.description }}"><input type="checkbox" name="scenarios" value="{{ o.id }}" {{ 'checked' if o.category != 'personnalisé' }}>
+        <span><strong>{{ o.label }}</strong> <span class="badge operator">{{ categories.get(o.category, o.category) }}</span><br>
+        <span class="muted">{{ o.measures|map('replace', '_', ' ')|join(' · ') }}</span></span></label>
+      {% endfor %}
+    </fieldset>
+  </div>
+  <div class="card row">
+    <div><label>Nom de la campagne</label><input name="name" value="Comparaison {{ plant.name }}"></div>
+    <div><label>Répétitions (vide = valeur de chaque scénario)</label><input name="repetitions" type="number" min="1" max="20" placeholder="auto"></div>
+    <div><label>ε pour θ</label><input name="epsilon" type="number" step="any" min="0" value="0.01"></div>
+    <div style="align-self:end"><button class="btn">Lancer la campagne</button></div>
+  </div>
+</form>
+{% endif %}
+
+{% if campaigns %}
+<h2>Campagnes</h2>
+<div class="table-wrap"><table>
+  <tr><th>#</th><th>Nom</th><th>Plant</th><th>Statut</th><th>Créée</th>{% if is_admin() %}<th>Utilisateur</th>{% endif %}</tr>
+  {% for c in campaigns %}<tr><td><a href="{{ url_for('scenarios.campaign', cid=c.id) }}">#{{ c.id }}</a></td><td>{{ c.name }}</td><td>{{ c.plant_name }}</td>
+    <td><span class="badge {{ c.status }}">{{ c.status }}</span>{% if c.status == 'running' %} {{ c.progress }}/{{ c.total }}{% endif %}</td>
+    <td class="muted">{{ c.created_at }}</td>{% if is_admin() %}<td>{{ c.owner }}</td>{% endif %}</tr>{% endfor %}
+</table></div>
+{% endif %}
+
+<h2>Catalogue des scénarios prédéfinis</h2>
+<div class="grid">
+{% for s in catalog %}
+  <div class="card scen-card">
+    <div class="scen-icon" data-cat="{{ s.category }}"></div>
+    <strong>{{ s.label }}</strong>
+    <p class="muted">{{ s.description }}</p>
+    <p><span class="badge operator">{{ s.category_label }}</span>{% if s.repetitions > 1 %} <span class="badge operator">{{ s.repetitions }} répétitions</span>{% endif %}</p>
+    <p class="muted">Mesure : {% for m in s.measures %}{{ metric_info.get(m, {}).get('label', m) }}{{ ', ' if not loop.last }}{% endfor %}</p>
+  </div>
+{% endfor %}
+</div>
+
+<h2>Mes scénarios</h2>
+{% if my_scenarios %}
+<div class="table-wrap"><table>
+  <tr><th>Nom</th><th>Description</th><th>Durée</th><th>Événements</th><th></th></tr>
+  {% for s in my_scenarios %}{% set d = s.definition|fromjson %}
+  <tr><td>{{ s.name }}</td><td class="muted">{{ s.description or '—' }}</td><td>{{ d.duration }} s</td>
+    <td class="muted">{{ d.ref_steps|length }} échelon(s), {{ d.disturbances|length }} choc(s), {{ d.failures|length }} panne(s){{ ', bruit ' ~ d.noise if d.noise }}</td>
+    <td><form method="post" action="{{ url_for('scenarios.delete', sid=s.id) }}" class="inline" onsubmit="return confirm('Supprimer ?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small danger">Supprimer</button></form></td></tr>
+  {% endfor %}
+</table></div>
+{% else %}<p class="muted">Aucun. Créez-en un ci-dessous, ou depuis le simulateur avec « Enregistrer le scénario ».</p>{% endif %}
+
+<details class="card" style="margin-top:12px"><summary><strong>Créer un scénario</strong></summary>
+<form method="post" action="{{ url_for('scenarios.save') }}" class="stack">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="plant_id" value="{{ plant.id if plant else '' }}">
+  <div class="row">
+    <div><label>Nom</label><input name="name" required placeholder="Coupure en pleine montée"></div>
+    <div><label>Description</label><input name="description"></div>
+  </div>
+  <div class="row">
+    <div><label>Durée (s)</label><input name="duration" type="number" step="any" value="{{ (plant.steps * plant.dt)|round(2) if plant else 10 }}"></div>
+    <div><label>Référence ϑ</label><input name="reference" type="number" step="any" value="{{ plant.reference if plant else 1 }}"></div>
+    <div><label>Bruit</label><input name="noise" type="number" step="any" value="0"></div>
+    <div><label>Saturation |σ|</label><input name="sigma_limit" type="number" step="any" value="50"></div>
+    <div><label>Panne : σ</label><select name="fail_mode"><option value="hold">maintenue</option><option value="zero">mise à 0</option></select></div>
+    <div><label>Répétitions</label><input name="repetitions" type="number" min="1" max="20" value="1"></div>
+  </div>
+  <div class="row">
+    <div><label>Échelons : « t valeur » par ligne</label><textarea name="ref_steps" rows="3" class="mono" placeholder="5 1.5"></textarea></div>
+    <div><label>Chocs : « t amplitude » par ligne</label><textarea name="disturbances" rows="3" class="mono" placeholder="3 -0.5"></textarea></div>
+    <div><label>Pannes : « début durée » par ligne</label><textarea name="failures" rows="3" class="mono" placeholder="6 1.5"></textarea></div>
+  </div>
+  <label>Indicateurs mesurés</label>
+  <div class="grid">{% for k, m in metric_info.items() %}<label class="check"><input type="checkbox" name="measures" value="{{ k }}" {{ 'checked' if k in ('iae', 'recovery_time') }}> {{ m.label }}{% if m.better == 'higher' %} ↑{% endif %}{% if ':' in k %} <span class="badge">perso</span>{% endif %}</label>{% endfor %}</div>
+  <p class="muted small">Un indicateur manque ? <a href="{{ url_for('formulas.index', kind='metric') }}">Créez-le dans Formules ▸ Indicateurs</a>.</p>
+  <p><button class="btn">Enregistrer le scénario</button></p>
+</form>
+</details>
+{% endblock %}
+{% block scripts %}
+<script>
+  const box = v => document.querySelectorAll('input[name=scenarios]').forEach(c => c.checked = v);
+  const a = document.getElementById('all'), n = document.getElementById('none');
+  if (a) { a.onclick = e => { e.preventDefault(); box(true); }; n.onclick = e => { e.preventDefault(); box(false); }; }
+</script>
+{% endblock %}

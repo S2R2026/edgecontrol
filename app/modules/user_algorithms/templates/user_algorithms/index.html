@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Mes algorithmes{% endblock %}
+{% block content %}
+<h1>Mes algorithmes</h1>
+<p class="sub">Apportez votre propre algorithme : il devient utilisable dans les pipelines (étape Algorithmes), par les agents et dans les comparaisons, sous le nom <code>user:&lt;id&gt;</code>.</p>
+
+{% if algos %}
+<div class="table-wrap"><table>
+  <tr><th>Nom pipeline</th><th>Nom</th><th>Type</th><th>Dernier essai</th><th></th></tr>
+  {% for a in algos %}{% set t = a.last_test|fromjson %}
+  <tr id="algo-{{ a.id }}">
+    <td><code>user:{{ a.id }}</code></td><td><strong>{{ a.name }}</strong><br><span class="muted">{{ a.description or '' }}</span></td>
+    <td><span class="badge operator">{{ {'template': 'modèle paramétrique', 'external_api': 'API externe', 'python': 'script Python'}[a.kind] }}</span></td>
+    <td>{% if t %}θ = {{ '%.4g'|format(t.best_cost) }} sur {{ t.plant }}<br><span class="mono">{{ t.best_law }}</span>
+        {% if t.log %}<details><summary class="muted">{{ t.log|length }} message(s)</summary><pre class="io">{{ t.log|join('\n') }}</pre></details>{% endif %}
+      {% else %}<span class="muted">—</span>{% endif %}</td>
+    <td class="actions">
+      <form method="post" action="{{ url_for('user_algorithms.test', algo_id=a.id) }}" class="actions">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <select name="plant_id" style="width:auto">{% for p in plants %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+        <input name="iterations" type="number" min="1" max="10" value="5" style="width:64px" title="itérations">
+        <button class="btn small" {{ 'disabled' if not plants }}>Essayer</button>
+      </form>
+      <a class="btn small ghost" href="{{ url_for('user_algorithms.edit', algo_id=a.id) }}">Modifier</a>
+      <form method="post" action="{{ url_for('user_algorithms.delete', algo_id=a.id) }}" class="inline" onsubmit="return confirm('Supprimer ?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small danger">Supprimer</button></form>
+    </td></tr>
+  {% endfor %}
+</table></div>
+{% endif %}
+
+<h2>{{ 'Modifier « ' ~ edit.name ~ ' »' if edit else 'Ajouter un algorithme' }}</h2>
+<form method="post" enctype="multipart/form-data" class="stack" action="{{ url_for('user_algorithms.save', algo_id=edit.id) if edit else url_for('user_algorithms.save') }}">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="card">
+    <div class="row">
+      <div><label>Nom</label><input name="name" value="{{ edit.name if edit else '' }}" placeholder="Mon PID anticipé"></div>
+      <div><label>Type</label><select name="kind" id="kind">
+        <option value="template" {{ 'selected' if edit and edit.kind == 'template' }}>Modèle paramétrique (optimisé par la plateforme)</option>
+        <option value="external_api" {{ 'selected' if edit and edit.kind == 'external_api' }}>API externe (votre service HTTP)</option>
+        <option value="python" {{ 'selected' if edit and edit.kind == 'python' }} {{ 'disabled' if not python_allowed }}>Script Python{{ '' if python_allowed else ' (désactivé)' }}</option>
+      </select></div>
+    </div>
+    <label>Description</label><input name="description" value="{{ edit.description or '' if edit else '' }}">
+    <label>… ou téléverser un fichier (.json pour un modèle ou une API, .py pour un script)</label>
+    <input type="file" name="file" accept=".json,.py">
+  </div>
+
+  <fieldset class="kind-pane" data-kind="template"><legend>Modèle paramétrique</legend>
+    <p class="muted">Écrivez une loi avec des paramètres entre accolades ; la plateforme cherche les meilleures valeurs par évolution différentielle. Variables : <code>e</code>, <code>ie</code>, <code>de</code>, <code>a0</code>, <code>a1</code>…</p>
+    <label>Modèle</label>
+    <input name="template" value="{{ edit_spec.template if edit and edit.kind == 'template' else '{kp}*e + {ki}*ie + {kd}*de' }}" class="mono">
+    <label>Paramètres — une ligne par paramètre : nom min max [initial]</label>
+    <textarea name="params_text" rows="4" class="mono">{{ params_to_text(edit_spec.params) if edit and edit.kind == 'template' else 'kp 0 20 4\nki 0 10 1\nkd 0 5 0.5' }}</textarea>
+  </fieldset>
+
+  <fieldset class="kind-pane" data-kind="external_api"><legend>API externe</legend>
+    <p class="muted">Votre service reçoit à chaque itération les meilleures lois et leurs coûts, et renvoie de nouvelles lois (protocole ci-dessous).
+      {% if not private_allowed %}Les adresses locales ou privées (localhost, 192.168…) sont refusées sauf si l'administrateur définit <code>EDGE_ALLOW_PRIVATE_ALGO_URLS=1</code>.{% endif %}</p>
+    <div class="row">
+      <div><label>URL</label><input name="url" value="{{ edit_spec.url if edit and edit.kind == 'external_api' else '' }}" placeholder="https://mon-service.exemple/propose"></div>
+      <div><label>Jeton (Authorization: Bearer) {{ '— laisser vide pour conserver' if edit else '' }}</label><input name="token" type="password" autocomplete="off"></div>
+    </div>
+    <label>Paramètres statiques transmis (JSON, facultatif)</label>
+    <input name="static_params" class="mono" value="{{ (edit_spec.static_params|tojson) if edit and edit.kind == 'external_api' else '{}' }}">
+  </fieldset>
+
+  <fieldset class="kind-pane" data-kind="python"><legend>Script Python</legend>
+    {% if python_allowed %}
+    <p class="muted">Définissez <code>propose(request)</code>. Le script s'exécute dans un sous-processus isolé (python -I, 10 s CPU, 512 Mo).</p>
+    <textarea name="code" rows="12" class="mono">{{ edit.code if edit and edit.kind == 'python' else "def propose(request):\n    n = request['n']\n    return {'laws': [f'{2 + i}*e + 1*ie' for i in range(n)]}" }}</textarea>
+    {% else %}
+    <p class="muted">Désactivé : un script s'exécute sur le serveur. Un administrateur peut l'activer avec <code>EDGE_ALLOW_PYTHON_ALGOS=1</code> ; il est alors réservé aux comptes administrateurs.</p>
+    {% endif %}
+  </fieldset>
+  <button class="btn">Enregistrer</button>
+</form>
+
+<h2>Exemples à télécharger</h2>
+<p class="muted">Avant d'écrire votre algorithme, lisez le <a href="{{ url_for('user_algorithms.guide') }}">guide du développeur</a> : formes possibles, protocole, grammaire des lois, limites, vérification.</p>
+<div class="actions">{% for e in examples %}<a class="btn small ghost" href="{{ url_for('user_algorithms.example', name=e) }}">{{ e }}</a>{% endfor %}</div>
+
+<details style="margin-top:16px"><summary><strong>Protocole edge-algo/1</strong> (API externe et script)</summary>
+  <div class="card"><pre class="io">{{ protocol_doc }}</pre></div>
+</details>
+{% endblock %}
+{% block scripts %}
+<script>
+  const kind = document.getElementById('kind');
+  function sync() { document.querySelectorAll('.kind-pane').forEach(p => p.hidden = p.dataset.kind !== kind.value); }
+  kind.addEventListener('change', sync); sync();
+</script>
+{% endblock %}

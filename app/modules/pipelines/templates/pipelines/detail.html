@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ pipeline.name }}{% endblock %}
+{% block content %}
+<div class="actions" style="justify-content:space-between">
+  <div><h1>{{ pipeline.name }}</h1><p class="sub">Plant <a href="{{ url_for('plants.detail', plant_id=plant.id) }}">{{ plant.name }}</a> · {{ definition.stages|length }} étapes · modifié {{ pipeline.updated_at }}</p></div>
+  <div class="actions">
+    <form method="post" action="{{ url_for('pipelines.launch', pipeline_id=pipeline.id) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn">Exécuter</button></form>
+    <a class="btn ghost" href="{{ url_for('pipelines.builder', pipeline_id=pipeline.id) }}">Modifier</a>
+    <form method="post" action="{{ url_for('pipelines.delete', pipeline_id=pipeline.id) }}" class="inline" onsubmit="return confirm('Supprimer ce pipeline et ses exécutions ?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn danger">Supprimer</button></form>
+  </div>
+</div>
+<div class="flow" id="flow"></div>
+
+<h2>Configuration des étapes</h2>
+<div class="grid-2">
+{% for s in definition.stages %}
+  <div class="card"><strong>{{ loop.index }}. {{ stage_types[s.type].label }}</strong>
+    <pre class="io">{{ s.config|tojson(indent=2) }}</pre></div>
+{% endfor %}
+</div>
+
+<h2>Exécutions</h2>
+{% if runs %}
+<div class="table-wrap"><table>
+  <tr><th>#</th><th>Statut</th><th>Meilleure loi</th><th>Créée</th><th>Terminée</th></tr>
+  {% for r in runs %}{% set b = r.best|fromjson %}
+  <tr><td><a href="{{ url_for('pipelines.run_view', run_id=r.id) }}">#{{ r.id }}</a></td><td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+    <td class="mono">{% if b %}{{ b.label }} — θ = {{ '%.4g'|format(b.cost) }}{% else %}—{% endif %}</td>
+    <td class="muted">{{ r.created_at }}</td><td class="muted">{{ r.finished_at or '—' }}</td></tr>
+  {% endfor %}
+</table></div>
+{% else %}<div class="card muted">Pas encore exécuté.</div>{% endif %}
+{% endblock %}
+{% block scripts %}
+{% include "pipelines/_flow.html" %}
+<script>drawFlow(document.getElementById('flow'), {{ definition.stages|tojson }}, null, {{ stage_types|tojson }}, {agents: {{ agents|tojson }}});</script>
+{% endblock %}

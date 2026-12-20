@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+<rect width="800" height="360" fill="#b49a86" opacity=".10"/>
+<g stroke="#7d8a85" fill="none" stroke-width="2" opacity=".7">
+<path d="M0 310H800"/>
+<path d="M0 70H800" opacity=".35"/>
+<path d="M0 110H800" opacity=".35"/>
+<path d="M0 150H800" opacity=".35"/>
+<path d="M0 190H800" opacity=".35"/>
+<path d="M0 230H800" opacity=".35"/>
+<path d="M0 270H800" opacity=".35"/>
+<path d="M40 70v40" opacity=".35"/>
+<path d="M40 150v40" opacity=".35"/>
+<path d="M40 230v40" opacity=".35"/>
+<path d="M160 70v40" opacity=".35"/>
+<path d="M160 150v40" opacity=".35"/>
+<path d="M160 230v40" opacity=".35"/>
+<path d="M280 70v40" opacity=".35"/>
+<path d="M280 150v40" opacity=".35"/>
+<path d="M280 230v40" opacity=".35"/>
+<path d="M400 70v40" opacity=".35"/>
+<path d="M400 150v40" opacity=".35"/>
+<path d="M400 230v40" opacity=".35"/>
+<path d="M520 70v40" opacity=".35"/>
+<path d="M520 150v40" opacity=".35"/>
+<path d="M520 230v40" opacity=".35"/>
+<path d="M640 70v40" opacity=".35"/>
+<path d="M640 150v40" opacity=".35"/>
+<path d="M640 230v40" opacity=".35"/>
+<path d="M760 70v40" opacity=".35"/>
+<path d="M760 150v40" opacity=".35"/>
+<path d="M760 230v40" opacity=".35"/>
+<path d="M560 310V170a90 90 0 0 1 180 0v140"/><path d="M590 310V190a60 60 0 0 1 120 0v120"/>
+<path d="M630 80V20h40v60"/>
+</g></svg>

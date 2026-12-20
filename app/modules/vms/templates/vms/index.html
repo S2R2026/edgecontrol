@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Infrastructure{% endblock %}
+{% block content %}
+<h1>Infrastructure edge</h1>
+<p class="sub">Plusieurs serveurs edge, chacun avec ses CVM (calcul et commande, φ = lg / MIPS) et ses SVM (clés chiffrées, modèles, checkpoints). Un plant est rattaché à un edge : ses calculs vont de préférence sur une CVM de cet edge, et la latence réseau de l'edge s'ajoute à sa boucle de commande.</p>
+
+<div class="topo">
+  {% for t in topo %}
+  <section class="card edge-card">
+    <header class="edge-head">
+      <div><strong>{{ t.edge.name }}</strong> <span class="muted">{{ t.edge.location or '' }}</span></div>
+      <span class="pill">{{ '%g'|format(t.edge.latency_ms) }} ms</span>
+    </header>
+    <div class="edge-row"><span class="muted small">CVM</span>
+      {% for c in t.cvms %}<span class="vm {{ c.status }}" title="{{ '%.0f'|format(c.mips) }} MIPS · {{ c.failures }} panne(s)">{{ c.name }}{% if c.plant_id %} → #{{ c.plant_id }}{% endif %}</span>{% else %}<span class="muted small">aucune</span>{% endfor %}
+    </div>
+    <div class="edge-row"><span class="muted small">SVM</span>
+      {% for s in t.svms %}<span class="vm svm" title="{{ s.n_records }} enregistrements">{{ s.name }}</span>{% else %}<span class="muted small">aucune</span>{% endfor %}
+    </div>
+    <div class="edge-row"><span class="muted small">Plants</span>
+      {% for m in t.members %}<a class="vm plant" href="{{ m.link }}">{{ m.name }}</a>{% else %}<span class="muted small">aucun</span>{% endfor %}
+    </div>
+    {% if is_admin() %}
+    <form method="post" action="{{ url_for('vms.edit_edge', edge_id=t.edge.id) }}" class="edge-edit">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <input name="location" value="{{ t.edge.location or '' }}" placeholder="Localisation" aria-label="Localisation">
+      <input name="latency_ms" type="number" step="any" min="0" value="{{ t.edge.latency_ms }}" aria-label="Latence (ms)" title="Latence plant ↔ edge (ms, aller simple)">
+      <button class="btn small ghost">Mettre à jour</button>
+    </form>
+    {% if not t.cvms and not t.svms %}
+    <form method="post" action="{{ url_for('vms.delete_edge', edge_id=t.edge.id) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small danger">Supprimer l'edge</button></form>
+    {% endif %}{% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+<h2>Control VMs (CVM)</h2>
+<div class="table-wrap"><table>
+  <tr><th>Nom</th><th>Edge</th><th class="num">MIPS</th><th class="num">RAM (Mo)</th><th>Statut</th><th>Plant servi</th><th class="num">Pannes</th>{% if is_admin() %}<th></th>{% endif %}</tr>
+  {% for c in cvms %}
+  <tr>
+    <td>{{ c.name }}</td><td>{{ c.edge_name or '—' }}</td><td class="num">{{ '%.0f'|format(c.mips) }}</td><td class="num">{{ c.ram_mb }}</td>
+    <td><span class="badge {{ c.status }}">{{ c.status }}</span></td>
+    <td>{% if c.plant_id %}<a href="{{ url_for('plants.detail', plant_id=c.plant_id) }}">#{{ c.plant_id }}</a>{% else %}—{% endif %}</td>
+    <td class="num">{{ c.failures }}</td>
+    {% if is_admin() %}<td class="actions">
+      <form method="post" action="{{ url_for('vms.move', kind='cvm', vm_id=c.id) }}" class="actions">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <select name="edge_id" style="width:auto" aria-label="Déplacer vers">{% for e in edges %}<option value="{{ e.id }}" {{ 'selected' if e.id == c.edge_id }}>{{ e.name }}</option>{% endfor %}</select>
+        <button class="btn small ghost">Déplacer</button></form>
+      {% if c.status != 'free' %}
+      <form method="post" action="{{ url_for('vms.release', cvm_id=c.id) }}" class="inline">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small ghost">Libérer</button></form>{% endif %}</td>{% endif %}
+  </tr>
+  {% endfor %}
+</table></div>
+
+<h2>Storage VMs (SVM)</h2>
+<div class="table-wrap"><table>
+  <tr><th>Nom</th><th>Edge</th><th class="num">Capacité (Mo)</th><th class="num">Enregistrements</th><th class="num">Utilisé</th>{% if is_admin() %}<th></th>{% endif %}</tr>
+  {% for s in svms %}
+  <tr><td>{{ s.name }}</td><td>{{ s.edge_name or '—' }}</td><td class="num">{{ s.capacity_mb }}</td><td class="num">{{ s.n_records }}</td>
+      <td class="num">{{ '%.1f'|format(s.used_bytes / 1024) }} Ko</td>
+      {% if is_admin() %}<td><form method="post" action="{{ url_for('vms.move', kind='svm', vm_id=s.id) }}" class="actions">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <select name="edge_id" style="width:auto" aria-label="Déplacer vers">{% for e in edges %}<option value="{{ e.id }}" {{ 'selected' if e.id == s.edge_id }}>{{ e.name }}</option>{% endfor %}</select>
+        <button class="btn small ghost">Déplacer</button></form></td>{% endif %}</tr>
+  {% endfor %}
+</table></div>
+
+{% if is_admin() %}
+<h2>Ajouter</h2>
+<div class="grid">
+  <form method="post" action="{{ url_for('vms.add_edge') }}" class="card stack">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <strong>Nouveau serveur edge</strong>
+    <label>Nom</label><input name="name" required placeholder="Edge-Usine-Nord">
+    <label>Localisation</label><input name="location" placeholder="Lille">
+    <label>Latence plant ↔ edge (ms, aller simple)</label><input name="latency_ms" type="number" step="any" min="0" value="5">
+    <p><button class="btn">Ajouter l'edge</button></p>
+  </form>
+  <form method="post" action="{{ url_for('vms.add_cvm') }}" class="card stack">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <strong>Nouvelle CVM</strong>
+    <label>Nom</label><input name="name" required>
+    <label>Edge</label><select name="edge_id">{% for e in edges %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}</select>
+    <div class="row">
+      <div><label>MIPS</label><input name="mips" type="number" min="1" value="2000" required></div>
+      <div><label>RAM (Mo)</label><input name="ram_mb" type="number" min="128" value="2048" required></div>
+    </div>
+    <p><button class="btn">Ajouter</button></p>
+  </form>
+  <form method="post" action="{{ url_for('vms.add_svm') }}" class="card stack">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <strong>Nouvelle SVM</strong>
+    <label>Nom</label><input name="name" required>
+    <label>Edge</label><select name="edge_id">{% for e in edges %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}</select>
+    <label>Capacité (Mo)</label><input name="capacity_mb" type="number" min="1" value="10240" required>
+    <p><button class="btn">Ajouter</button></p>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,178 @@
+{
+  "headline": "critères où la variante bat GP (Holm, α = 0.05) : GP-M 0/4, GP-R 0/4, GP-C 2/4, GP-MR 0/4, GP-MC 2/4, GP-CR 4/4, GP-MCR 2/4",
+  "verdict": "OK",
+  "verdicts": {
+    "θ nominal | memetic": "équivalente",
+    "θ nominal | rl": "équivalente",
+    "θ nominal | cbl": "meilleure",
+    "θ nominal | memetic_rl": "équivalente",
+    "θ nominal | memetic_cbl": "meilleure",
+    "θ nominal | cbl_rl": "meilleure",
+    "θ nominal | hybrid": "meilleure",
+    "θ à budget égal | memetic": "équivalente",
+    "θ à budget égal | rl": "équivalente",
+    "θ à budget égal | cbl": "meilleure",
+    "θ à budget égal | memetic_rl": "moins bonne",
+    "θ à budget égal | memetic_cbl": "équivalente",
+    "θ à budget égal | cbl_rl": "meilleure",
+    "θ à budget égal | hybrid": "équivalente",
+    "IAE sous bruit 0,1 | memetic": "équivalente",
+    "IAE sous bruit 0,1 | rl": "équivalente",
+    "IAE sous bruit 0,1 | cbl": "équivalente",
+    "IAE sous bruit 0,1 | memetic_rl": "équivalente",
+    "IAE sous bruit 0,1 | memetic_cbl": "meilleure",
+    "IAE sous bruit 0,1 | cbl_rl": "meilleure",
+    "IAE sous bruit 0,1 | hybrid": "meilleure",
+    "Ré-optimisation (IAE total) | memetic": "équivalente",
+    "Ré-optimisation (IAE total) | rl": "équivalente",
+    "Ré-optimisation (IAE total) | cbl": "équivalente",
+    "Ré-optimisation (IAE total) | memetic_rl": "équivalente",
+    "Ré-optimisation (IAE total) | memetic_cbl": "équivalente",
+    "Ré-optimisation (IAE total) | cbl_rl": "meilleure",
+    "Ré-optimisation (IAE total) | hybrid": "équivalente"
+  },
+  "best": "cbl_rl",
+  "markdown": "Wilcoxon apparié bilatéral (par graine ou par run) de chaque variante contre GP, correction de Holm sur les 28 comparaisons, δ de Cliff (> 0 : la variante a plus souvent la plus petite valeur ; |δ| ≥ 0,33 effet moyen, ≥ 0,47 grand). Tous les critères sont des coûts (plus bas = meilleur).\n\n| Configuration | θ nominal | θ à budget égal | IAE sous bruit 0,1 | Ré-optimisation (IAE total) |\n|---|---|---|---|---|\n| GP-M | équivalente (p = 1, δ = +0.28) | équivalente (p = 1, δ = -0.13) | équivalente (p = 1, δ = +0.06) | équivalente (p = 1, δ = -0.07) |\n| GP-R | équivalente (p = 1, δ = -0.03) | équivalente (p = 1, δ = +0.20) | équivalente (p = 1, δ = -0.05) | équivalente (p = 1, δ = +0.05) |\n| GP-C | meilleure (p = 9e-05, δ = +0.72) | meilleure (p = 0.0037, δ = +0.55) | équivalente (p = 0.4, δ = +0.32) | équivalente (p = 1, δ = +0.11) |\n| GP-MR | équivalente (p = 1, δ = -0.17) | moins bonne (p = 0.00038, δ = -0.61) | équivalente (p = 1, δ = -0.17) | équivalente (p = 1, δ = -0.04) |\n| GP-MC | meilleure (p = 9e-05, δ = +0.93) | équivalente (p = 0.8, δ = +0.33) | meilleure (p = 0.0033, δ = +0.68) | équivalente (p = 1, δ = +0.02) |\n| GP-CR | meilleure (p = 0.00018, δ = +0.84) | meilleure (p = 0.037, δ = +0.59) | meilleure (p = 0.022, δ = +0.46) | meilleure (p = 0.021, δ = +0.32) |\n| GP-MCR | meilleure (p = 6.9e-05, δ = +0.92) | équivalente (p = 0.4, δ = +0.44) | meilleure (p = 0.018, δ = +0.55) | équivalente (p = 1, δ = +0.16) |",
+  "plot": {
+    "kind": "heat",
+    "title": "δ de Cliff contre GP (vert : variante meilleure ; * : p de Holm < 0,05)",
+    "rows": [
+      "GP-M",
+      "GP-R",
+      "GP-C",
+      "GP-MR",
+      "GP-MC",
+      "GP-CR",
+      "GP-MCR"
+    ],
+    "cols": [
+      "θ nominal",
+      "θ à budget égal",
+      "IAE sous bruit 0,1",
+      "Ré-optimisation (IAE total)"
+    ],
+    "values": [
+      [
+        0.2788888888888889,
+        -0.13444444444444445,
+        0.056666666666666664,
+        -0.06666666666666667
+      ],
+      [
+        -0.03222222222222222,
+        0.20444444444444446,
+        -0.04555555555555556,
+        0.04777777777777778
+      ],
+      [
+        0.7222222222222222,
+        0.5488888888888889,
+        0.3244444444444444,
+        0.10666666666666667
+      ],
+      [
+        -0.17444444444444446,
+        -0.61,
+        -0.17,
+        -0.042222222222222223
+      ],
+      [
+        0.9288888888888889,
+        0.33111111111111113,
+        0.6777777777777778,
+        0.02
+      ],
+      [
+        0.8422222222222222,
+        0.5888888888888889,
+        0.4577777777777778,
+        0.32222222222222224
+      ],
+      [
+        0.9222222222222223,
+        0.43777777777777777,
+        0.5533333333333333,
+        0.15777777777777777
+      ]
+    ],
+    "marks": [
+      [
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        false,
+        false
+      ],
+      [
+        true,
+        false,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        false,
+        true,
+        false
+      ]
+    ]
+  },
+  "id": "F-02",
+  "title": "Comparaison statistique avec GP",
+  "domain": "F",
+  "case": "décision",
+  "objective": "Décider sans ambiguïté si chaque variante est meilleure, équivalente ou moins bonne que GP : tests de Wilcoxon appariés par graine (correction de Holm) et taille d'effet (δ de Cliff) sur les critères clés.",
+  "measures": "p ajustés, δ de Cliff, verdict par critère (θ nominal, θ à budget égal, IAE sous bruit, ré-optimisation)",
+  "origin": "B-01, B-02, C-01, D-04",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 0.1,
+  "finished": "2026-12-12T15:29:22"
+}

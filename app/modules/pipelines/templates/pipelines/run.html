@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Exécution #{{ run.id }}{% endblock %}
+{% block content %}
+<div class="actions" style="justify-content:space-between">
+  <div>
+    <h1>Exécution #{{ run.id }} <span class="badge {{ run.status }}" id="status">{{ run.status }}</span></h1>
+    <p class="sub"><a href="{{ url_for('pipelines.detail', pipeline_id=run.pipeline_id) }}">{{ run.pipeline_name }}</a> · plant <a href="{{ url_for('plants.detail', plant_id=run.plant_id) }}">{{ run.plant_name }}</a> · <span id="cvm">{{ run.cvm_name or 'CVM non encore réservée' }}</span></p>
+  </div>
+  <div class="actions">
+    <form method="post" action="{{ url_for('pipelines.cancel', run_id=run.id) }}" class="inline" id="cancel-form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn danger">Annuler</button></form>
+    <a class="btn ghost" id="sim-link" href="{{ url_for('simulator.index', plant_id=run.plant_id, law_a='run:' ~ run.id) }}" style="display:none">Ouvrir dans le simulateur</a>
+  </div>
+</div>
+
+<div class="flow" id="flow"></div>
+<p class="err-msg" id="error"></p>
+
+<div class="grid-2">
+  <div>
+    <h2>Raisonnement des agents</h2>
+    <div id="agents"><p class="muted">Aucune étape d'agent pour l'instant.</p></div>
+  </div>
+  <div>
+    <h2>Journal</h2>
+    <div class="card log" id="log"></div>
+  </div>
+</div>
+
+<h2>Comparaison des algorithmes</h2>
+<div class="grid-2">
+  <div class="card"><div class="chart-box"><canvas id="conv"></canvas></div></div>
+  <div class="card"><div class="chart-box"><canvas id="bars"></canvas></div></div>
+</div>
+<div class="table-wrap" style="margin-top:16px"><table id="results">
+  <thead><tr><th>Algorithme</th><th class="num">θ</th><th class="num">Itérations</th><th class="num" title="Compteur final de l’algorithme, potentiellement restauré après panne">Éval. finales</th><th class="num" title="Toutes les évaluations exécutées, y compris après rollback ou restart">Éval. totales</th><th class="num" title="Évaluations supplémentaires par rapport au compteur final">Éval. recalculées</th><th class="num">Pannes</th><th class="num">Rollback / restart</th><th class="num">Temps CVM (s)</th><th>Loi</th></tr></thead>
+  <tbody><tr><td colspan="10" class="muted">En attente…</td></tr></tbody>
+</table></div>
+<p class="muted" style="margin-top:8px">Éval. finales : compteur final de l’algorithme GP. Éval. totales : appels réels à la fonction d’évaluation, y compris après panne. Éval. recalculées : différence entre les deux. Le symbole « — » signifie que la mesure n’est pas disponible pour cette exécution.</p>
+
+<h2>Loi déployée</h2>
+<div class="grid-2">
+  <div class="card" id="best"><p class="muted">Disponible après l'étape de déploiement.</p></div>
+  <div class="card"><div class="chart-box"><canvas id="traj"></canvas></div></div>
+</div>
+
+<details style="margin-top:20px"><summary class="muted">Plan final (après les agents)</summary><div class="card"><pre class="io" id="plan"></pre></div></details>
+{% endblock %}
+{% block scripts %}
+{% include "pipelines/_flow.html" %}
+<script>
+const TYPES = {{ stage_types|tojson }};
+const STAGES = {{ definition.stages|tojson }};
+const URL_ = "{{ url_for('pipelines.run_data', run_id=run.id) }}";
+const fmt = x => x == null ? '—' : (Math.abs(x) < 1e-3 || Math.abs(x) >= 1e4 ? (+x).toExponential(3) : (+x).toPrecision(4));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const PALETTE = ['--accent', '--warn', '--info', '--danger', '--ok', '--muted'];
+let since = 0, events = [];
+const conv = mkChart('conv', {type: 'line', data: {labels: [], datasets: []},
+  options: {plugins: {title: {display: true, text: 'Convergence (meilleur θ par itération)'}},
+            scales: {x: {title: {display: true, text: 'itération'}}, y: {type: 'logarithmic', title: {display: true, text: 'θ (log)'}}}}});
+const bars = mkChart('bars', {type: 'bar', data: {labels: [], datasets: [{label: 'θ final', data: []}]},
+  options: {indexAxis: 'y', plugins: {legend: {display: false}, title: {display: true, text: 'θ final par algorithme (plus petit = meilleur)'}},
+            scales: {x: {type: 'logarithmic'}}}});
+const traj = mkChart('traj', {type: 'line', data: {labels: [], datasets: []},
+  options: {scales: {x: {ticks: {maxTicksLimit: 8}, title: {display: true, text: 't (s)'}}, y: {title: {display: true, text: 'α₀'}},
+                     y1: {position: 'right', grid: {drawOnChartArea: false}, title: {display: true, text: 'σ'}}}}});
+
+function agentHTML(p) {
+  return `<div class="trace-step ${p.error ? 'err' : ''}"><div class="trace-head"><span class="mono">#${p.step}</span>
+    ${p.tool ? `<code class="tool">${esc(p.tool)}</code>` : ''}
+    ${p.applied ? '<span class="badge done">appliqué</span>' : (p.result && p.result.suggestion ? '<span class="badge interrupted">suggestion</span>' : '')}
+    ${p.error ? '<span class="badge failed">erreur</span>' : ''}</div>
+    ${p.thought ? `<p class="thought">${esc(p.thought)}</p>` : ''}
+    ${p.args && Object.keys(p.args).length ? `<pre class="io">args ${esc(JSON.stringify(p.args))}</pre>` : ''}
+    ${p.result ? `<pre class="io">→ ${esc(JSON.stringify(p.result))}</pre>` : ''}
+    ${p.error ? `<p class="err-msg">${esc(p.error)}</p>` : ''}</div>`;
+}
+function logLine(e) {
+  const k = e.kind;
+  if (k === 'algo_unit') return null;
+  let text = e.message || '';
+  if (k === 'stage_start') text = `▶ ${e.label}`;
+  if (k === 'stage_done') text = `✔ ${(TYPES[e.type] || {}).label || e.type || "Étape"} — ${e.summary || "terminée"}`;
+  if (k === 'vm') text = `CVM réservée : ${e.cvm} (${e.mips} MIPS, ${e.policy})`;
+  if (k === 'algo_start') text = `${e.label} démarre (${e.seeds} graine(s), unité ${(+e.unit_time).toFixed(2)} s)${e.tag ? ' — ' + e.tag : ''}`;
+  if (k === 'algo_done') text = `${e.label} terminé : θ = ${fmt(e.cost)} — ${e.stop_reason}`;
+  if (k === 'algo_restore') text = `${e.label} reprend à l'itération ${e.generation < 0 ? 0 : e.generation}`;
+  if (k === 'checkpoint_event') { if (e.event === 'checkpoint') return null; text = `${e.label} : ${e.event} @ ${e.t} s${e.lost != null ? ' (perdu ' + e.lost + ' s)' : ''}`; }
+  if (k === 'agent_start') text = `Agent « ${e.agent} » — phase ${e.phase} — ${e.llm} — ${e.autonomy}`;
+  if (k === 'agent_end') text = `Agent arrêté : ${e.reason}`;
+  if (k === 'agent_step') return null;
+  if (k === 'deploy') text = `Déployé : ${e.label} θ = ${fmt(e.theta_noiseless)}${e.promoted ? ', associée au plant' : ''}`;
+  const cls = k === 'error' || e.event === 'failure' ? 'bad' : (e.event === 'rollback' || e.event === 'restart' ? 'warn' : '');
+  return `<div class="log-line ${cls}"><span class="muted">${esc(String(e.created_at || e.t || "").slice(11))}</span> ${esc(text)}</div>`;
+}
+
+function render(d) {
+  const st = document.getElementById('status'); st.textContent = d.status; st.className = 'badge ' + d.status;
+  if (d.cvm) document.getElementById('cvm').textContent = d.cvm;
+  document.getElementById('error').textContent = d.error && d.status === 'failed' ? d.error : '';
+  drawFlow(document.getElementById('flow'), STAGES, d.stages, TYPES, {agents: {{ agents|tojson }}});
+  events = events.concat(d.events || []);
+  if (d.events && d.events.length) since = d.events[d.events.length - 1].id;
+
+  const agentEvents = events.filter(e => e.kind === 'agent_start' || e.kind === 'agent_step');
+  if (agentEvents.length) document.getElementById('agents').innerHTML = agentEvents.map(e => e.kind === 'agent_start'
+    ? `<p class="muted"><strong>${esc(e.agent)}</strong> — phase <code>${esc(e.phase)}</code> — ${esc(e.llm)}</p>` : agentHTML(e)).join('');
+  const log = document.getElementById('log');
+  log.innerHTML = events.map(logLine).filter(Boolean).join('');
+  log.scrollTop = log.scrollHeight;
+
+  // convergence en direct, à partir des événements algo_unit
+  const series = {};
+  events.filter(e => e.kind === 'algo_unit').forEach(e => { (series[e.label] = series[e.label] || {})[e.generation] = e.best; });
+  const labels = Object.keys(series);
+  const maxGen = Math.max(0, ...labels.map(l => Math.max(...Object.keys(series[l]).map(Number))));
+  if (conv) {
+    conv.data.labels = Array.from({length: maxGen + 1}, (_, i) => i);
+    conv.data.datasets = labels.map((l, i) => ({label: l, data: conv.data.labels.map(g => series[l][g] != null ? Math.max(series[l][g], 1e-9) : null),
+      borderColor: C(PALETTE[i % PALETTE.length]), pointRadius: 0, borderWidth: 2, spanGaps: true}));
+    conv.update();
+  }
+  if (d.results.length) {
+    const rs = [...d.results].sort((a, b) => a.cost - b.cost);
+    if (bars) { bars.data.labels = rs.map(r => r.label); bars.data.datasets[0].data = rs.map(r => Math.max(r.cost, 1e-9));
+      bars.data.datasets[0].backgroundColor = rs.map((r, i) => i === 0 ? C('--accent') : C('--muted')); bars.update(); }
+    document.querySelector('#results tbody').innerHTML = rs.map((r, i) => `<tr><td>${i === 0 ? '<strong>' : ''}${esc(r.label)}${i === 0 ? '</strong>' : ''}${r.tag ? ' <span class="muted">(' + esc(r.tag) + ')</span>' : ''}</td>
+      <td class="num">${fmt(r.cost)}</td><td class="num">${r.iterations}</td><td class="num">${r.evaluations ?? "—"}</td><td class="num">${r.stats?.evaluations_total ?? "—"}</td><td class="num">${r.stats?.evaluations_recomputed ?? "—"}</td><td class="num">${r.stats.failures}</td>
+      <td class="num">${r.stats.rollbacks} / ${r.stats.restarts}</td><td class="num">${fmt(r.stats.sim_time)}</td><td class="mono">${esc(r.law_str)}</td></tr>`).join('');
+  }
+  if (d.best && d.best.trajectory) {
+    const b = d.best;
+    document.getElementById('best').innerHTML = `<p><strong>${esc(b.label)}</strong> — θ (sans bruit) = ${fmt(b.theta_noiseless)} · θα = ${fmt(b.theta_alpha)} · θσ = ${fmt(b.theta_sigma)}</p>
+      <div class="law">σ = ${esc(b.law_str)}</div>
+      <p class="muted">${b.promoted ? 'Associée au plant comme modèle d\'apprentissage.' : 'Non associée (le modèle actuel du plant est meilleur ou l\'option est désactivée).'}</p>
+      ${d.signature ? `<p class="muted">Signature Ed25519 : <code>${esc(d.signature.slice(0, 32))}…</code></p>` : ''}`;
+    const t = b.trajectory.alpha.map((_, i) => ((i + 1) * d.dt).toFixed(2));
+    if (traj) { traj.data.labels = t; traj.data.datasets = [
+      {label: 'ϑ', data: t.map(() => d.reference), borderColor: C('--muted'), borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5},
+      {label: 'α₀', data: b.trajectory.alpha, borderColor: C('--accent'), pointRadius: 0, borderWidth: 2},
+      {label: 'σ', data: b.trajectory.sigma, borderColor: C('--warn'), pointRadius: 0, borderWidth: 1, yAxisID: 'y1'}]; traj.update(); }
+    document.getElementById('sim-link').style.display = '';
+  }
+  if (d.plan) document.getElementById('plan').textContent = JSON.stringify(d.plan, null, 2);
+  const running = ['queued', 'running', 'cancelling'].includes(d.status);
+  document.getElementById('cancel-form').style.display = running ? '' : 'none';
+  if (running) setTimeout(refresh, 1000);
+}
+async function refresh() {
+  try {
+    const response = await fetch(URL_ + '?since=' + since, {cache: 'no-store'});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    render(await response.json());
+  } catch (err) {
+    document.getElementById('error').textContent = 'Actualisation impossible : ' + err.message;
+    setTimeout(refresh, 3000);
+  }
+}
+refresh();
+</script>
+{% endblock %}

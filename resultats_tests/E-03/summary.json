@@ -1,0 +1,195 @@
+{
+  "headline": "gain de temps CVM (Young) : GP 21.5 ± 20.5 % ; significatif pour 8/8 configurations",
+  "verdict": "OK",
+  "gains": {
+    "standard": {
+      "gain_pct": 21.501807579889295,
+      "ci95_pct": 20.515181826231025,
+      "n": 100
+    },
+    "memetic": {
+      "gain_pct": 44.249379682809206,
+      "ci95_pct": 23.508503221559465,
+      "n": 100
+    },
+    "rl": {
+      "gain_pct": 17.796879480146718,
+      "ci95_pct": 12.81680464807571,
+      "n": 100
+    },
+    "cbl": {
+      "gain_pct": 11.710628055044234,
+      "ci95_pct": 11.47180365029422,
+      "n": 100
+    },
+    "memetic_rl": {
+      "gain_pct": 31.622210077491392,
+      "ci95_pct": 23.401424271702357,
+      "n": 100
+    },
+    "memetic_cbl": {
+      "gain_pct": 41.62745453498768,
+      "ci95_pct": 36.73170935869404,
+      "n": 100
+    },
+    "cbl_rl": {
+      "gain_pct": 25.379278339146683,
+      "ci95_pct": 13.843043150255163,
+      "n": 100
+    },
+    "hybrid": {
+      "gain_pct": 61.73465660706626,
+      "ci95_pct": 38.81685521102119,
+      "n": 100
+    }
+  },
+  "markdown": "η = 0,05 s⁻¹, φc = 0,5 s, p = 0,9, ε = 0,5 s, δ = 2 s ; 100 runs appariés par configuration. Gain = réduction appariée du temps CVM par rapport à « sans checkpoint ». Loi identique = même loi pour les trois stratégies.\n\n| Configuration | Stratégie | Temps CVM (s) | 99ᵉ centile (s) | Éval. recalculées | Gain | Loi identique |\n|---|---|---|---|---|---|---|\n| GP | sans checkpoint | 20.67 ± 5.48 | 123.8 | 609 ± 325 | — | 100/100 |\n| GP | Young | 16.22 ± 2.34 | 70.9 | 237 ± 92 | 21.5 ± 20.5 % |  |\n| GP | une sauvegarde par génération | 24.42 ± 3.02 | 71.4 | 146 ± 59 | -18.1 ± 20.8 % |  |\n| GP-M | sans checkpoint | 47.72 ± 13.17 | 344.7 | 2070 ± 868 | — | 100/100 |\n| GP-M | Young | 26.60 ± 4.06 | 87.6 | 423 ± 177 | 44.2 ± 23.5 % |  |\n| GP-M | une sauvegarde par génération | 38.49 ± 6.22 | 148.4 | 505 ± 215 | 19.3 ± 23.8 % |  |\n| GP-R | sans checkpoint | 19.48 ± 3.93 | 88.6 | 506 ± 203 | — | 100/100 |\n| GP-R | Young | 16.02 ± 2.20 | 56.7 | 198 ± 69 | 17.8 ± 12.8 % |  |\n| GP-R | une sauvegarde par génération | 24.00 ± 3.02 | 76.7 | 106 ± 44 | -23.2 ± 11.0 % |  |\n| GP-C | sans checkpoint | 14.68 ± 2.45 | 63.9 | 322 ± 133 | — | 100/100 |\n| GP-C | Young | 12.96 ± 1.31 | 30.8 | 151 ± 50 | 11.7 ± 11.5 % |  |\n| GP-C | une sauvegarde par génération | 19.59 ± 1.79 | 42.2 | 87 ± 30 | -33.4 ± 11.4 % |  |\n| GP-MR | sans checkpoint | 29.53 ± 8.46 | 219.6 | 1076 ± 529 | — | 100/100 |\n| GP-MR | Young | 20.19 ± 3.97 | 59.6 | 320 ± 161 | 31.6 ± 23.4 % |  |\n| GP-MR | une sauvegarde par génération | 26.32 ± 4.39 | 74.1 | 208 ± 108 | 10.9 ± 23.0 % |  |\n| GP-MC | sans checkpoint | 41.96 ± 17.33 | 213.5 | 1772 ± 1233 | — | 100/100 |\n| GP-MC | Young | 24.49 ± 2.98 | 65.3 | 374 ± 114 | 41.6 ± 36.7 % |  |\n| GP-MC | une sauvegarde par génération | 31.33 ± 4.03 | 120.7 | 317 ± 131 | 25.3 ± 36.3 % |  |\n| GP-CR | sans checkpoint | 23.22 ± 4.37 | 89.7 | 701 ± 240 | — | 100/100 |\n| GP-CR | Young | 17.33 ± 1.89 | 39.6 | 214 ± 58 | 25.4 ± 13.8 % |  |\n| GP-CR | une sauvegarde par génération | 25.99 ± 3.12 | 57.4 | 113 ± 45 | -12.0 ± 12.3 % |  |\n| GP-MCR | sans checkpoint | 88.69 ± 36.79 | 745.0 | 4891 ± 2653 | — | 100/100 |\n| GP-MCR | Young | 33.94 ± 5.17 | 104.9 | 705 ± 235 | 61.7 ± 38.8 % |  |\n| GP-MCR | une sauvegarde par génération | 40.03 ± 4.98 | 112.4 | 480 ± 157 | 54.9 ± 38.7 % |  |",
+  "plot": {
+    "kind": "bars",
+    "title": "Temps CVM moyen sous pannes (η = 0,05) par stratégie",
+    "panels": [
+      {
+        "title": "",
+        "categories": [
+          "sans checkpoint",
+          "Young",
+          "une sauvegarde par génération"
+        ],
+        "ylabel": "temps CVM (s)",
+        "series": {
+          "GP": {
+            "values": [
+              20.666904116698166,
+              16.223146160805506,
+              24.415094066515984
+            ],
+            "err": [
+              5.483870540229555,
+              2.341352011138349,
+              3.023080531478648
+            ]
+          },
+          "GP-M": {
+            "values": [
+              47.71833235108784,
+              26.603266290750202,
+              38.48847924153059
+            ],
+            "err": [
+              13.16649252412102,
+              4.057843419700013,
+              6.215573337389815
+            ]
+          },
+          "GP-R": {
+            "values": [
+              19.484653568185742,
+              16.01699325553162,
+              23.997591952467896
+            ],
+            "err": [
+              3.9347492817052534,
+              2.201453314217132,
+              3.01670689626084
+            ]
+          },
+          "GP-C": {
+            "values": [
+              14.680758494543209,
+              12.961549471587942,
+              19.585917077993948
+            ],
+            "err": [
+              2.4467004667159777,
+              1.3066901677808305,
+              1.7929000285870806
+            ]
+          },
+          "GP-MR": {
+            "values": [
+              29.525815950112932,
+              20.18910040327476,
+              26.321427202858075
+            ],
+            "err": [
+              8.45572515204886,
+              3.9702645096321314,
+              4.393908208908065
+            ]
+          },
+          "GP-MC": {
+            "values": [
+              41.95747681299762,
+              24.491647228639046,
+              31.328475048467464
+            ],
+            "err": [
+              17.326054176794294,
+              2.975868346380401,
+              4.027922667664002
+            ]
+          },
+          "GP-CR": {
+            "values": [
+              23.21793433446975,
+              17.325390155124367,
+              25.993352263809633
+            ],
+            "err": [
+              4.368143792571696,
+              1.8930194127413273,
+              3.1193264458011756
+            ]
+          },
+          "GP-MCR": {
+            "values": [
+              88.6881484682094,
+              33.93682456019522,
+              40.02507758704149
+            ],
+            "err": [
+              36.79082619356686,
+              5.166427803247266,
+              4.9842435153529525
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "id": "E-03",
+  "title": "Gain du checkpoint sous pannes par variante",
+  "domain": "E",
+  "case": "pannes",
+  "objective": "Vérifier que le bénéfice principal de l'article (temps CVM et évaluations recalculées réduits) est conservé pour chaque variante, avec une durée d'unité proportionnelle aux évaluations réellement faites.",
+  "measures": "temps CVM, évaluations recalculées, gains appariés sans checkpoint / Young / une sauvegarde par génération",
+  "origin": "η = 0,05 ; φc = 0,5 ; p = 0,9 ; 8 configurations × 100 runs appariés",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 3115.1,
+  "finished": "2026-12-12T15:15:31"
+}

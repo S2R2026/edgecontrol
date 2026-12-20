@@ -1,0 +1,4 @@
+élément,grandeur,article,campagne,écart,écart (%),statut
+"GP (graine 43, population 40, 50 générations)",θ,0.0876255,0.111074912,0.023449412,26.76,ÉCART
+PID-DE,θ,0.0778892,0.077889505,3.05e-07,0.0,PROCHE (< 1 %)
+"Loi GP (21) de l'article, rejouée",θ,0.0876255,0.087625542,4.2e-08,0.0,REPRODUIT

@@ -1,0 +1,153 @@
+{
+  "headline": "temps : Young 24.8 ± 11.6 %, secours à chaud 40.4 ± 12.7 %, réplication 30.8 ± 11.4 % ; CVM·s : Young 15.9 contre 25.3 (secours) et 29.3 (réplication)",
+  "verdict": "OK",
+  "markdown": "Secours à chaud : synchronisation de l'état à chaque génération (10 ms), bascule en 0.5 s. Réplication active : deux CVM indépendantes, la première qui termine l'emporte. CVM·s = temps × nombre de CVM mobilisées.\n\n| Stratégie | Ressources | Temps ± IC95 (s) | Gain en temps | CVM·s consommées | Éval. recalculées | Loi identique |\n|---|---|---|---|---|---|---|\n| aucun | 1 CVM | 21.20 ± 3.16 | — | 21.20 ± 3.16 | 559 ± 175 | 300/300 |\n| young | 1 CVM + stockage SVM | 15.94 ± 1.19 | 24.8 ± 11.6 % | 15.94 ± 1.19 | 152 ± 35 | 300/300 |\n| secours à chaud | 2 CVM | 12.63 ± 0.77 | 40.4 ± 12.7 % | 25.27 ± 1.55 | 1 ± 1 | 300/300 |\n| réplication active | 2 CVM | 14.67 ± 1.54 | 30.8 ± 11.4 % | 29.33 ± 3.07 | 161 ± 74 | 300/300 |",
+  "plot": {
+    "kind": "gc_f6",
+    "agg": [
+      {
+        "strategy": "aucun",
+        "time": {
+          "mean": 21.204639528009483,
+          "sd": 27.90627170811273,
+          "ci95": 3.157891922620513,
+          "n": 300
+        },
+        "cvm": {
+          "mean": 21.204639528009483,
+          "sd": 27.90627170811273,
+          "ci95": 3.157891922620513,
+          "n": 300
+        },
+        "recomputed": {
+          "mean": 559.4166666666666,
+          "sd": 1544.483573264053,
+          "ci95": 174.77476932945936,
+          "n": 300
+        },
+        "gain_time": null,
+        "same_law": 300,
+        "runs": 300
+      },
+      {
+        "strategy": "young",
+        "time": {
+          "mean": 15.943365218020046,
+          "sd": 10.544168259609267,
+          "ci95": 1.193184963080959,
+          "n": 300
+        },
+        "cvm": {
+          "mean": 15.943365218020046,
+          "sd": 10.544168259609267,
+          "ci95": 1.193184963080959,
+          "n": 300
+        },
+        "recomputed": {
+          "mean": 151.56666666666666,
+          "sd": 311.7316704101106,
+          "ci95": 35.27575930993697,
+          "n": 300
+        },
+        "gain_time": {
+          "gain_pct": 24.811901673875436,
+          "ci95_pct": 11.643227731618593,
+          "n": 300
+        },
+        "same_law": 300,
+        "runs": 300
+      },
+      {
+        "strategy": "secours à chaud",
+        "time": {
+          "mean": 12.634924331530664,
+          "sd": 6.8449322870524565,
+          "ci95": 0.7745770057088412,
+          "n": 300
+        },
+        "cvm": {
+          "mean": 25.269848663061328,
+          "sd": 13.689864574104913,
+          "ci95": 1.5491540114176825,
+          "n": 300
+        },
+        "recomputed": {
+          "mean": 0.75,
+          "sd": 5.770484813538425,
+          "ci95": 0.6529918282484071,
+          "n": 300
+        },
+        "gain_time": {
+          "gain_pct": 40.41434038602246,
+          "ci95_pct": 12.742926275859919,
+          "n": 300
+        },
+        "same_law": 300,
+        "runs": 300
+      },
+      {
+        "strategy": "réplication active",
+        "time": {
+          "mean": 14.665564678324545,
+          "sd": 13.586847414769043,
+          "ci95": 1.5374965224216344,
+          "n": 300
+        },
+        "cvm": {
+          "mean": 29.33112935664909,
+          "sd": 27.173694829538086,
+          "ci95": 3.0749930448432687,
+          "n": 300
+        },
+        "recomputed": {
+          "mean": 160.7,
+          "sd": 657.9817448749081,
+          "ci95": 74.457643754976,
+          "n": 300
+        },
+        "gain_time": {
+          "gain_pct": 30.83794393697376,
+          "ci95_pct": 11.373103221874649,
+          "n": 300
+        },
+        "same_law": 300,
+        "runs": 300
+      }
+    ]
+  },
+  "id": "GC-09",
+  "title": "Checkpoint contre redondance",
+  "domain": "GC",
+  "case": "pannes",
+  "objective": "Comparer le checkpoint aux solutions classiques (CVM de secours à chaud, réplication active) en temps et en ressources consommées, faute de travail publié comparable.",
+  "measures": "temps CVM, gain, CVM·s consommées, évaluations recalculées",
+  "origin": "nouveau",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 1096.0,
+  "finished": "2026-12-12T12:32:15"
+}

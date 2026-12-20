@@ -1,0 +1,14 @@
+{
+  "title": "EdgeControl: a simulator for online genetic programming with checkpoint-based recovery for Edge-based remote control",
+  "upload_type": "software",
+  "description": "EdgeControl is a Python simulator for Edge-based remote control of industrial plants. Control laws are generated and re-optimized online by genetic programming on control virtual machines that may fail, and the GP search is protected by checkpointing. The archive contains the simulator, the unit and functional tests, the campaign of 68 acceptance tests, and the results reported in the paper 'Online Genetic Programming with Checkpoint-Based Recovery for Edge-Based Remote Control'.",
+  "creators": [
+    {"name": "Berrani, Samir", "affiliation": "National Preparatory School for Engineering Studies, Algiers, Algeria"},
+    {"name": "Belgacem, Ali", "affiliation": "M'hamed Bougara University, LIMOSE Laboratory, Boumerdes, Algeria"},
+    {"name": "Bradai, Abbas", "affiliation": "University of Doha for Science and Technology, Doha, Qatar"},
+    {"name": "Kihl, Maria", "affiliation": "Lund University, Lund, Sweden"}
+  ],
+  "license": "mit",
+  "keywords": ["Edge computing", "remote control", "genetic programming", "checkpointing", "fault tolerance", "simulation"],
+  "access_right": "open"
+}

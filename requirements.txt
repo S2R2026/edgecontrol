@@ -1,0 +1,4 @@
+flask>=3.0
+cryptography>=42
+matplotlib>=3.7    # graphiques des tests de performance
+openpyxl>=3.1      # fichier de resultats Excel des tests

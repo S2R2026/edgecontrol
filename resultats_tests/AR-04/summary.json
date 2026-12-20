@@ -1,0 +1,205 @@
+{
+  "headline": "18/18 valeurs de l'article reproduites à la précision publiée, 0 à moins de 1 %, 0 en écart",
+  "verdict": "REPRODUIT",
+  "comparison": [
+    {
+      "élément": "Baseline PID",
+      "grandeur": "ISE moyenne",
+      "article": 0.359,
+      "campagne": 0.35887,
+      "écart": -0.00013,
+      "écart (%)": -0.04,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "Baseline PID",
+      "grandeur": "ISE écart-type",
+      "article": 0.0261,
+      "campagne": 0.026073,
+      "écart": -2.7e-05,
+      "écart (%)": -0.1,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "Baseline PID",
+      "grandeur": "Chatter moyenne",
+      "article": 193,
+      "campagne": 192.9383,
+      "écart": -0.0617,
+      "écart (%)": -0.03,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "Baseline PID",
+      "grandeur": "Chatter écart-type",
+      "article": 9.37,
+      "campagne": 9.3727,
+      "écart": 0.0027,
+      "écart (%)": 0.03,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "Baseline PID",
+      "grandeur": "Eσ moyenne",
+      "article": 579,
+      "campagne": 579.3545,
+      "écart": 0.3545,
+      "écart (%)": 0.06,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "Baseline PID",
+      "grandeur": "Eσ écart-type",
+      "article": 48,
+      "campagne": 47.9969,
+      "écart": -0.0031,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "PID-DE",
+      "grandeur": "ISE moyenne",
+      "article": 0.335,
+      "campagne": 0.33451,
+      "écart": -0.00049,
+      "écart (%)": -0.15,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "PID-DE",
+      "grandeur": "ISE écart-type",
+      "article": 0.0295,
+      "campagne": 0.029544,
+      "écart": 4.4e-05,
+      "écart (%)": 0.15,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "PID-DE",
+      "grandeur": "Chatter moyenne",
+      "article": 262,
+      "campagne": 262.0159,
+      "écart": 0.0159,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "PID-DE",
+      "grandeur": "Chatter écart-type",
+      "article": 12.8,
+      "campagne": 12.8303,
+      "écart": 0.0303,
+      "écart (%)": 0.24,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "PID-DE",
+      "grandeur": "Eσ moyenne",
+      "article": 1050,
+      "campagne": 1053.4657,
+      "écart": 3.4657,
+      "écart (%)": 0.33,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "PID-DE",
+      "grandeur": "Eσ écart-type",
+      "article": 89.2,
+      "campagne": 89.2266,
+      "écart": 0.0266,
+      "écart (%)": 0.03,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "GP (21)",
+      "grandeur": "ISE moyenne",
+      "article": 0.526,
+      "campagne": 0.52595,
+      "écart": -5e-05,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "GP (21)",
+      "grandeur": "ISE écart-type",
+      "article": 0.00856,
+      "campagne": 0.0085592,
+      "écart": -8e-07,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "GP (21)",
+      "grandeur": "Chatter moyenne",
+      "article": 7.88,
+      "campagne": 7.8844,
+      "écart": 0.0044,
+      "écart (%)": 0.06,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "GP (21)",
+      "grandeur": "Chatter écart-type",
+      "article": 0.431,
+      "campagne": 0.43083,
+      "écart": -0.00017,
+      "écart (%)": -0.04,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "GP (21)",
+      "grandeur": "Eσ moyenne",
+      "article": 37.1,
+      "campagne": 37.0711,
+      "écart": -0.0289,
+      "écart (%)": -0.08,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "GP (21)",
+      "grandeur": "Eσ écart-type",
+      "article": 0.649,
+      "campagne": 0.64897,
+      "écart": -3e-05,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    }
+  ],
+  "markdown": "| Élément | Grandeur | Article | Campagne | Écart | Écart (%) | Statut |\n|---|---|---|---|---|---|---|\n| Baseline PID | ISE moyenne | 0.359 | 0.35887 | -0.00013 | -0.04 | REPRODUIT |\n| Baseline PID | ISE écart-type | 0.0261 | 0.026073 | -2.7e-05 | -0.1 | REPRODUIT |\n| Baseline PID | Chatter moyenne | 193 | 192.938 | -0.0617 | -0.03 | REPRODUIT |\n| Baseline PID | Chatter écart-type | 9.37 | 9.3727 | 0.0027 | 0.03 | REPRODUIT |\n| Baseline PID | Eσ moyenne | 579 | 579.355 | 0.3545 | 0.06 | REPRODUIT |\n| Baseline PID | Eσ écart-type | 48 | 47.9969 | -0.0031 | -0.01 | REPRODUIT |\n| PID-DE | ISE moyenne | 0.335 | 0.33451 | -0.00049 | -0.15 | REPRODUIT |\n| PID-DE | ISE écart-type | 0.0295 | 0.029544 | 4.4e-05 | 0.15 | REPRODUIT |\n| PID-DE | Chatter moyenne | 262 | 262.016 | 0.0159 | 0.01 | REPRODUIT |\n| PID-DE | Chatter écart-type | 12.8 | 12.8303 | 0.0303 | 0.24 | REPRODUIT |\n| PID-DE | Eσ moyenne | 1050 | 1053.47 | 3.4657 | 0.33 | REPRODUIT |\n| PID-DE | Eσ écart-type | 89.2 | 89.2266 | 0.0266 | 0.03 | REPRODUIT |\n| GP (21) | ISE moyenne | 0.526 | 0.52595 | -5e-05 | -0.01 | REPRODUIT |\n| GP (21) | ISE écart-type | 0.00856 | 0.0085592 | -8e-07 | -0.01 | REPRODUIT |\n| GP (21) | Chatter moyenne | 7.88 | 7.8844 | 0.0044 | 0.06 | REPRODUIT |\n| GP (21) | Chatter écart-type | 0.431 | 0.43083 | -0.00017 | -0.04 | REPRODUIT |\n| GP (21) | Eσ moyenne | 37.1 | 37.0711 | -0.0289 | -0.08 | REPRODUIT |\n| GP (21) | Eσ écart-type | 0.649 | 0.64897 | -3e-05 | -0.01 | REPRODUIT |",
+  "plot": null,
+  "id": "AR-04",
+  "title": "Bruit de mesure 10 % (Table 6, Fig. 13)",
+  "domain": "AR",
+  "case": "réplication",
+  "objective": "Vérifier que le simulateur reproduit la Table 6 (bruit 0,1, 5 tirages, moyenne ± écart-type).",
+  "measures": "ISE, chatter, Eσ",
+  "origin": "article (Table 6, Fig. 13)",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 0.1,
+  "finished": "2026-12-12T12:40:03"
+}

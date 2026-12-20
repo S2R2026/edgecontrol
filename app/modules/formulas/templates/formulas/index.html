@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Formules{% endblock %}
+{% block content %}
+<h1>Formules</h1>
+<p class="sub">Choisissez une formule existante ou écrivez la vôtre. Chaque formule enregistrée devient utilisable sous le nom <code>user:&lt;id&gt;</code> là où l'on choisit ce type d'élément.</p>
+
+<nav class="ftabs" aria-label="Types de formules">
+  {% for k, d in kinds.items() %}
+  <a href="{{ url_for('formulas.index', kind=k) }}" class="{{ 'on' if k == kind }}">{{ d.label }}{% if counts[k] %} <span class="badge">{{ counts[k] }}</span>{% endif %}</a>
+  {% endfor %}
+</nav>
+<p class="muted">{{ kdef.description }}</p>
+
+<div class="fgrid">
+  <section class="card">
+    <div class="actions" style="justify-content:space-between">
+      <strong>{{ 'Modifier : ' ~ edit.name if edit else 'Nouvelle formule' }}</strong>
+      {% if edit %}<a class="btn small ghost" href="{{ url_for('formulas.index', kind=kind) }}">Annuler</a>{% endif %}
+    </div>
+    <form method="post" action="{{ url_for('formulas.save', fid=edit.id) if edit else url_for('formulas.save') }}" class="stack" id="fform">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="kind" value="{{ kind }}">
+      <div class="row">
+        <div><label>Nom</label><input name="name" value="{{ name }}" required maxlength="80" placeholder="ex. {{ (library.values()|list)[0].name if library else 'Ma formule' }}"></div>
+        <div><label>Description</label><input name="description" value="{{ description or '' }}" maxlength="300"></div>
+      </div>
+      {% for fname, flabel, ftype, choices, help in kdef.fields %}
+        <label for="f-{{ fname }}">{{ flabel }}</label>
+        {% if ftype == 'textarea' %}
+          <textarea id="f-{{ fname }}" name="{{ fname }}" class="mono" rows="{{ 4 if fname in ('equations', 'params') else 2 }}">{{ raw.get(fname, '') }}</textarea>
+        {% elif ftype == 'choice' %}
+          <select id="f-{{ fname }}" name="{{ fname }}">{% for c in choices %}<option value="{{ c }}" {{ 'selected' if raw.get(fname) == c }}>{{ aggregates.get(c) or windows.get(c) or {'lower': 'plus petit = meilleur', 'higher': 'plus grand = meilleur'}.get(c) or c }}</option>{% endfor %}</select>
+        {% else %}
+          <input id="f-{{ fname }}" name="{{ fname }}" class="mono" value="{{ raw.get(fname, '') }}">
+        {% endif %}
+        {% if help %}<p class="muted small">{{ help }}</p>{% endif %}
+      {% endfor %}
+      <details class="muted small"><summary>Fonctions et opérateurs</summary>
+        <p>{% if kind == 'law' %}Lois : + − × / et sin cos exp log tan (grammaire des arbres GP).{% else %}<code>+ - * / ** %</code>, comparaisons <code>&lt; &lt;= &gt; &gt;= == !=</code>, <code>and or not</code>, <code>a if condition else b</code>, constante <code>pi</code>, fonctions : {% for f in functions %}<code>{{ f }}</code>{{ ', ' if not loop.last }}{% endfor %}.{% endif %} Les attributs, indices, chaînes et autres fonctions sont refusés.</p>
+      </details>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="check">Vérifier et prévisualiser</button>
+        {% if kind not in ('dynamics', 'actuator') %}
+        <select id="pv-plant" style="width:auto" aria-label="Plant pour l'aperçu">{% for p in plants %}<option value="{{ p.id }}">{{ p.name }}</option>{% else %}<option value="">aucun plant</option>{% endfor %}</select>
+        {% endif %}
+        <button class="btn">Enregistrer</button>
+      </div>
+      <p id="check-msg" class="small" aria-live="polite"></p>
+      <canvas id="pv" class="plot" hidden></canvas><div id="pv-lg"></div>
+    </form>
+  </section>
+
+  <aside>
+    <section class="card">
+      <strong>Mes formules</strong>
+      {% for m in mine %}
+      <div class="fitem">
+        <div><b>{{ m.row.name }}</b> <code class="muted">user:{{ m.row.id }}</code>{% if m.usage %} <span class="badge">{{ m.usage }} plant(s)</span>{% endif %}
+          <div class="mono small fsum">{{ m.summary }}</div></div>
+        <div class="actions">
+          <a class="btn small ghost" href="{{ url_for('formulas.edit', fid=m.row.id) }}">Modifier</a>
+          <form method="post" action="{{ url_for('formulas.delete', fid=m.row.id) }}" class="inline" onsubmit="return confirm('Supprimer cette formule ?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small danger">×</button></form>
+        </div>
+      </div>
+      {% else %}<p class="muted small">Aucune pour l'instant.</p>{% endfor %}
+    </section>
+
+    {% if library %}
+    <section class="card" style="margin-top:12px">
+      <strong>Bibliothèque</strong>
+      {% for key, item in library.items() %}
+      <div class="fitem">
+        <div><b>{{ item.name }}</b>{% if kind == 'law' %} <code class="muted">lib:{{ key }}</code>{% endif %}<div class="muted small">{{ item.description }}</div>
+          <div class="mono small fsum">{{ kinds[kind].summary(kinds[kind].validate(item.raw)) }}</div></div>
+        <a class="btn small ghost" href="{{ url_for('formulas.index', kind=kind, **{'from': key}) }}">Copier et modifier</a>
+      </div>
+      {% endfor %}
+      {% if kind == 'law' %}<p class="muted small">Les lois de la bibliothèque sont aussi utilisables telles quelles : elles apparaissent dans les listes de lois du simulateur et des campagnes.</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if builtin %}
+    <section class="card" style="margin-top:12px">
+      <strong>Intégrés</strong> <span class="muted small">écrits en Python, toujours disponibles</span>
+      <ul class="blist">{% for a, b in builtin %}<li><b>{{ a }}</b> <span class="muted small">{{ b }}</span></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='plots.js') }}"></script>
+<script>
+(function () {
+  const KIND = {{ kind|tojson }}, URL_ = "{{ url_for('formulas.api_check') }}", CSRF = "{{ csrf_token() }}";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const fmt = v => v == null ? '—' : (+v).toPrecision(4);
+  $('check').onclick = async () => {
+    const raw = Object.fromEntries([...$('fform').elements].filter(e => e.name && !['_csrf', 'kind', 'name', 'description'].includes(e.name)).map(e => [e.name, e.value]));
+    const plant = $('pv-plant') ? $('pv-plant').value : null;
+    $('check-msg').textContent = 'Vérification…';
+    const r = await fetch(URL_, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRF-Token': CSRF},
+      body: JSON.stringify({kind: KIND, raw, plant_id: plant})}).then(x => x.json()).catch(() => ({ok: false, error: 'Erreur réseau'}));
+    if (!r.ok) { $('check-msg').innerHTML = `<span class="err-msg">${esc(r.error)}</span>`; $('pv').hidden = true; $('pv-lg').innerHTML = ''; return; }
+    const p = r.preview || {};
+    const vals = p.values ? ' · ' + Object.entries(p.values).map(([k, v]) => `${esc(k)} = <b>${fmt(v)}</b>`).join(' · ') : '';
+    $('check-msg').innerHTML = `<span style="color:var(--ok)">✓ Formule valide</span>${vals}${p.note ? ' — ' + esc(p.note) : ''}`;
+    if (p.series && p.series.length) { $('pv').hidden = false; linePlot($('pv'), p.series, {dt: p.dt, height: 220}); $('pv-lg').innerHTML = legendHTML(p.series); }
+    else { $('pv').hidden = true; $('pv-lg').innerHTML = ''; }
+  };
+})();
+</script>
+{% endblock %}

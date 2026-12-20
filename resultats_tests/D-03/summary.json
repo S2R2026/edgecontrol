@@ -1,0 +1,97 @@
+{
+  "headline": "θ final médian : 0 cas 0.1754 → 20 cas 0.1697 ; évaluations jusqu'à la cible 2928 → 762",
+  "verdict": "OK",
+  "markdown": "Procédé k = 4 ; sous-bases tirées de A-03 (ordre aléatoire fixe) ; 0 cas = GP à froid. Cible = θ final médian à 0 cas (0.1754).\n\n| Cas dans la base | Distance du plus proche | θ final médian | Évaluations jusqu'à la cible |\n|---|---|---|---|\n| 0 | — | 0.1754 | 2928 |\n| 1 | 0.478 | 0.1707 | 1415 |\n| 3 | 0.308 | 0.1705 | 1280 |\n| 5 | 0.248 | 0.1723 | 1955 |\n| 10 | 0.248 | 0.1735 | 2180 |\n| 20 | 0.248 | 0.1697 | 762 |",
+  "plot": {
+    "kind": "lines",
+    "panels": [
+      {
+        "title": "θ final médian selon la taille de la base",
+        "xlabel": "cas dans la base",
+        "ylabel": "θ final",
+        "marker": true,
+        "series": {
+          "GP-C": {
+            "x": [
+              0,
+              1,
+              3,
+              5,
+              10,
+              20
+            ],
+            "y": [
+              0.17537655333529248,
+              0.17068236982443585,
+              0.1705240580805993,
+              0.1722736584069422,
+              0.17353360851439706,
+              0.1697308304128411
+            ]
+          }
+        }
+      },
+      {
+        "title": "Évaluations jusqu'à la cible",
+        "xlabel": "cas dans la base",
+        "ylabel": "évaluations",
+        "marker": true,
+        "series": {
+          "GP-C": {
+            "x": [
+              0,
+              1,
+              3,
+              5,
+              10,
+              20
+            ],
+            "y": [
+              2928.0,
+              1415.0,
+              1280.0,
+              1955.0,
+              2180.0,
+              762.5
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "id": "D-03",
+  "title": "Taille de la base de cas",
+  "domain": "D",
+  "case": "ré-optimisation",
+  "objective": "Mesurer le gain de C selon le nombre de cas disponibles (base qui se remplit au fil de l'exploitation).",
+  "measures": "θ final et évaluations jusqu'à la cible pour 0, 1, 3, 5, 10, 20 cas",
+  "origin": "sous-bases de A-03 ; GP-C",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 348.8,
+  "finished": "2026-12-12T13:29:21"
+}

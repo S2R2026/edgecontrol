@@ -1,0 +1,3645 @@
+{
+  "headline": "après un changement du procédé : temps jusqu'à la nouvelle loi 18.2 ± 9.4 %, erreur de suivi 18.1 ± 14.3 % grâce au checkpoint ; loi identique 300/300 ; 9 nouvelles lois instables à long terme",
+  "verdict": "OK",
+  "markdown": "Procédé modifié : m = 1.0, k = 4.0, c = 0.3 (raideur doublée). Ancienne loi = loi GP de GP-01 apprise sur le procédé nominal ; nouvelle loi = GP relancé sur le procédé modifié, sur une CVM en panne (η = 0,05, 300 runs appariés). Erreur de suivi supplémentaire = IAE avec l'ancienne loi jusqu'au déploiement − IAE avec déploiement immédiat, sur le même horizon max(T) + 20 s pour chaque paire.\n\nθ sur le procédé modifié : ancienne loi 0.3293 ± 0.0115 (0 divergences), nouvelle loi 0.2088 ± 0.0049 ; nouvelle loi meilleure pour 271/300 runs. Loi identique avec et sans checkpoint : 300/300.\n\n| Stratégie | Temps jusqu'au déploiement (s) | 99ᵉ centile (s) | Éval. recalculées | Erreur de suivi supplémentaire (IAE)ᵃ | Médiane IAEᵃ | 99ᵉ centile IAEᵃ |\n|---|---|---|---|---|---|---|\n| aucun | 19.09 ± 2.42 | 128.8 | 439 ± 131 | 5.12 ± 0.91 | 3.35 | 37.8 |\n| young | 15.62 ± 1.04 | 50.4 | 146 ± 32 | 4.19 ± 0.54 | 3.36 | 19.8 |\n\nᵃ Sur les 291 runs dont la nouvelle loi reste stable à long terme (200 s). 9 nouvelles lois, bonnes sur l'horizon d'optimisation de 10 s, dérivent sur 200 s : les déployer dégrade la commande, avec ou sans checkpoint.\n\nGains appariés du checkpoint : temps 18.2 ± 9.4 % ; évaluations recalculées 66.7 ± 27.1 % ; erreur de suivi 18.1 ± 14.3 %.",
+  "plot": {
+    "kind": "gc_reopt",
+    "rows": [
+      {
+        "run": 0,
+        "strategy": "aucun",
+        "deploy_time": 5.88235294117647,
+        "excess_iae": -0.6648001958757046
+      },
+      {
+        "run": 1,
+        "strategy": "aucun",
+        "deploy_time": 13.024268631342316,
+        "excess_iae": 0.8602446872703897
+      },
+      {
+        "run": 2,
+        "strategy": "aucun",
+        "deploy_time": 9.411764705882351,
+        "excess_iae": 2.3687318455739526
+      },
+      {
+        "run": 3,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": 2.7717570549270505
+      },
+      {
+        "run": 4,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": -0.13531329842613715
+      },
+      {
+        "run": 5,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.8723407241015835
+      },
+      {
+        "run": 6,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.0
+      },
+      {
+        "run": 7,
+        "strategy": "aucun",
+        "deploy_time": 9.553651836731138,
+        "excess_iae": 3.0133567280732807
+      },
+      {
+        "run": 8,
+        "strategy": "aucun",
+        "deploy_time": 15.882352941176466,
+        "excess_iae": 2.2125717602402677
+      },
+      {
+        "run": 9,
+        "strategy": "aucun",
+        "deploy_time": 20.973385470982368,
+        "excess_iae": 0.9886018549240383
+      },
+      {
+        "run": 10,
+        "strategy": "aucun",
+        "deploy_time": 32.64457064853407,
+        "excess_iae": -5.315996630066241
+      },
+      {
+        "run": 11,
+        "strategy": "aucun",
+        "deploy_time": 208.36302431196376,
+        "excess_iae": 69.18613663068132
+      },
+      {
+        "run": 12,
+        "strategy": "aucun",
+        "deploy_time": 17.64705882352941,
+        "excess_iae": 3.958009076262348
+      },
+      {
+        "run": 13,
+        "strategy": "aucun",
+        "deploy_time": 11.764705882352938,
+        "excess_iae": 1.901416917571665
+      },
+      {
+        "run": 14,
+        "strategy": "aucun",
+        "deploy_time": 10.899378702413843,
+        "excess_iae": 4.767675196872778
+      },
+      {
+        "run": 15,
+        "strategy": "aucun",
+        "deploy_time": 7.058823529411764,
+        "excess_iae": -8.026783433674677
+      },
+      {
+        "run": 16,
+        "strategy": "aucun",
+        "deploy_time": 12.941176470588232,
+        "excess_iae": 7.819903714230452
+      },
+      {
+        "run": 17,
+        "strategy": "aucun",
+        "deploy_time": 14.117647058823525,
+        "excess_iae": 3.623997076338325
+      },
+      {
+        "run": 18,
+        "strategy": "aucun",
+        "deploy_time": 8.235294117647058,
+        "excess_iae": 1.0303844355323832
+      },
+      {
+        "run": 19,
+        "strategy": "aucun",
+        "deploy_time": 16.470588235294112,
+        "excess_iae": 9.425321840449104
+      },
+      {
+        "run": 20,
+        "strategy": "aucun",
+        "deploy_time": 44.08722376305575,
+        "excess_iae": 3.812157147460251
+      },
+      {
+        "run": 21,
+        "strategy": "aucun",
+        "deploy_time": 14.49619887156887,
+        "excess_iae": 3.740691608852625
+      },
+      {
+        "run": 22,
+        "strategy": "aucun",
+        "deploy_time": 53.080429092062346,
+        "excess_iae": 18.280792013356674
+      },
+      {
+        "run": 23,
+        "strategy": "aucun",
+        "deploy_time": 5.88235294117647,
+        "excess_iae": -0.05516917031173385
+      },
+      {
+        "run": 24,
+        "strategy": "aucun",
+        "deploy_time": 30.375618647819376,
+        "excess_iae": 14.607294468460475
+      },
+      {
+        "run": 25,
+        "strategy": "aucun",
+        "deploy_time": 41.99390503003314,
+        "excess_iae": 4.229544556180313
+      },
+      {
+        "run": 26,
+        "strategy": "aucun",
+        "deploy_time": 10.588235294117645,
+        "excess_iae": 3.3680200736232377
+      },
+      {
+        "run": 27,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 2.1882337201152384
+      },
+      {
+        "run": 28,
+        "strategy": "aucun",
+        "deploy_time": 9.411764705882351,
+        "excess_iae": -0.11834454764011859
+      },
+      {
+        "run": 29,
+        "strategy": "aucun",
+        "deploy_time": 20.559033763083164,
+        "excess_iae": 8.433667912584287
+      },
+      {
+        "run": 30,
+        "strategy": "aucun",
+        "deploy_time": 14.117647058823525,
+        "excess_iae": 3.5279407897491186
+      },
+      {
+        "run": 31,
+        "strategy": "aucun",
+        "deploy_time": 9.411764705882351,
+        "excess_iae": 2.1337029441793476
+      },
+      {
+        "run": 32,
+        "strategy": "aucun",
+        "deploy_time": 12.004798710896463,
+        "excess_iae": -0.13271387191970163
+      },
+      {
+        "run": 33,
+        "strategy": "aucun",
+        "deploy_time": 10.588235294117645,
+        "excess_iae": 2.609395732353902
+      },
+      {
+        "run": 34,
+        "strategy": "aucun",
+        "deploy_time": 35.05920633528087,
+        "excess_iae": 1.3570387107037583
+      },
+      {
+        "run": 35,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": 2.6069389654774655
+      },
+      {
+        "run": 36,
+        "strategy": "aucun",
+        "deploy_time": 19.256880844779122,
+        "excess_iae": 7.233892869955608
+      },
+      {
+        "run": 37,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": -0.25858932745895125
+      },
+      {
+        "run": 38,
+        "strategy": "aucun",
+        "deploy_time": 86.66104258953722,
+        "excess_iae": 18.74037620947483
+      },
+      {
+        "run": 39,
+        "strategy": "aucun",
+        "deploy_time": 17.05882352941176,
+        "excess_iae": 3.116908837346193
+      },
+      {
+        "run": 40,
+        "strategy": "aucun",
+        "deploy_time": 8.235294117647058,
+        "excess_iae": -0.3505793218393851
+      },
+      {
+        "run": 41,
+        "strategy": "aucun",
+        "deploy_time": 40.952511477330255,
+        "excess_iae": 0.3950140539368654
+      },
+      {
+        "run": 42,
+        "strategy": "aucun",
+        "deploy_time": 8.67863225490457,
+        "excess_iae": 2.4474247977075536
+      },
+      {
+        "run": 43,
+        "strategy": "aucun",
+        "deploy_time": 38.66018982618268,
+        "excess_iae": 9.71961121891151
+      },
+      {
+        "run": 44,
+        "strategy": "aucun",
+        "deploy_time": 14.640348052361388,
+        "excess_iae": 3.860698021105433
+      },
+      {
+        "run": 45,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.31626440558479985
+      },
+      {
+        "run": 46,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": 3.33266917743434
+      },
+      {
+        "run": 47,
+        "strategy": "aucun",
+        "deploy_time": 20.588235294117652,
+        "excess_iae": 6.6218167142053055
+      },
+      {
+        "run": 48,
+        "strategy": "aucun",
+        "deploy_time": 10.364272544437643,
+        "excess_iae": 4.134061218741821
+      },
+      {
+        "run": 49,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": 5.24768132864501
+      },
+      {
+        "run": 50,
+        "strategy": "aucun",
+        "deploy_time": 64.45393212045956,
+        "excess_iae": 17.932464411498984
+      },
+      {
+        "run": 51,
+        "strategy": "aucun",
+        "deploy_time": 8.823529411764705,
+        "excess_iae": 2.3824970967037533
+      },
+      {
+        "run": 52,
+        "strategy": "aucun",
+        "deploy_time": 18.253306615151793,
+        "excess_iae": 5.128261618741012
+      },
+      {
+        "run": 53,
+        "strategy": "aucun",
+        "deploy_time": 18.769566829565377,
+        "excess_iae": 3.3554364656440425
+      },
+      {
+        "run": 54,
+        "strategy": "aucun",
+        "deploy_time": 10.588235294117645,
+        "excess_iae": 5.884570473781142
+      },
+      {
+        "run": 55,
+        "strategy": "aucun",
+        "deploy_time": 6.470588235294117,
+        "excess_iae": 0.09984989922958665
+      },
+      {
+        "run": 56,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 1.0892785373921914
+      },
+      {
+        "run": 57,
+        "strategy": "aucun",
+        "deploy_time": 27.8724898193027,
+        "excess_iae": 11.720357591220651
+      },
+      {
+        "run": 58,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.41284251883621614
+      },
+      {
+        "run": 59,
+        "strategy": "aucun",
+        "deploy_time": 14.057053001809368,
+        "excess_iae": 3.291715707608729
+      },
+      {
+        "run": 60,
+        "strategy": "aucun",
+        "deploy_time": 24.143007309722687,
+        "excess_iae": 7.232774574939782
+      },
+      {
+        "run": 61,
+        "strategy": "aucun",
+        "deploy_time": 8.823529411764705,
+        "excess_iae": 2.3933117236331
+      },
+      {
+        "run": 62,
+        "strategy": "aucun",
+        "deploy_time": 22.352941176470598,
+        "excess_iae": 6.011029319776604
+      },
+      {
+        "run": 63,
+        "strategy": "aucun",
+        "deploy_time": 15.294117647058819,
+        "excess_iae": 6.2080703163110025
+      },
+      {
+        "run": 64,
+        "strategy": "aucun",
+        "deploy_time": 23.353359693564908,
+        "excess_iae": 7.303920982919717
+      },
+      {
+        "run": 65,
+        "strategy": "aucun",
+        "deploy_time": 14.701712041396036,
+        "excess_iae": 5.306365279441504
+      },
+      {
+        "run": 66,
+        "strategy": "aucun",
+        "deploy_time": 6.470588235294117,
+        "excess_iae": 0.511901038031267
+      },
+      {
+        "run": 67,
+        "strategy": "aucun",
+        "deploy_time": 6.470588235294117,
+        "excess_iae": 2.5047162135010628
+      },
+      {
+        "run": 68,
+        "strategy": "aucun",
+        "deploy_time": 8.823529411764705,
+        "excess_iae": -0.42119254977039056
+      },
+      {
+        "run": 69,
+        "strategy": "aucun",
+        "deploy_time": 20.670152855064504,
+        "excess_iae": 3.7721492708958824
+      },
+      {
+        "run": 70,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": -0.28503600496978265
+      },
+      {
+        "run": 71,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": 2.8959044296965186
+      },
+      {
+        "run": 72,
+        "strategy": "aucun",
+        "deploy_time": 12.19976471126136,
+        "excess_iae": 2.8005434833334792
+      },
+      {
+        "run": 73,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.9926253407417143
+      },
+      {
+        "run": 74,
+        "strategy": "aucun",
+        "deploy_time": 85.49756974549655,
+        "excess_iae": 37.79174002045153
+      },
+      {
+        "run": 75,
+        "strategy": "aucun",
+        "deploy_time": 12.185364017825092,
+        "excess_iae": 3.798151716051346
+      },
+      {
+        "run": 76,
+        "strategy": "aucun",
+        "deploy_time": 31.59213133402898,
+        "excess_iae": -416.5628487537824
+      },
+      {
+        "run": 77,
+        "strategy": "aucun",
+        "deploy_time": 7.058823529411764,
+        "excess_iae": 2.4539152184275483
+      },
+      {
+        "run": 78,
+        "strategy": "aucun",
+        "deploy_time": 23.511414856806383,
+        "excess_iae": 7.964281568169433
+      },
+      {
+        "run": 79,
+        "strategy": "aucun",
+        "deploy_time": 12.941176470588232,
+        "excess_iae": 4.632019573815068
+      },
+      {
+        "run": 80,
+        "strategy": "aucun",
+        "deploy_time": 16.643609405211762,
+        "excess_iae": 0.8157319487753263
+      },
+      {
+        "run": 81,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": 2.306385218525392
+      },
+      {
+        "run": 82,
+        "strategy": "aucun",
+        "deploy_time": 18.397238697580544,
+        "excess_iae": 1.499282712175102
+      },
+      {
+        "run": 83,
+        "strategy": "aucun",
+        "deploy_time": 20.5003408124401,
+        "excess_iae": 4.683900320602099
+      },
+      {
+        "run": 84,
+        "strategy": "aucun",
+        "deploy_time": 27.17525666726241,
+        "excess_iae": 13.127913463730193
+      },
+      {
+        "run": 85,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": -0.8428764371175657
+      },
+      {
+        "run": 86,
+        "strategy": "aucun",
+        "deploy_time": 15.882352941176466,
+        "excess_iae": 6.316325778098596
+      },
+      {
+        "run": 87,
+        "strategy": "aucun",
+        "deploy_time": 14.705882352941172,
+        "excess_iae": 5.834169617415799
+      },
+      {
+        "run": 88,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.14936923581628925
+      },
+      {
+        "run": 89,
+        "strategy": "aucun",
+        "deploy_time": 8.823529411764705,
+        "excess_iae": 2.9752864410186692
+      },
+      {
+        "run": 90,
+        "strategy": "aucun",
+        "deploy_time": 19.26794285932844,
+        "excess_iae": -2.6966920300587507
+      },
+      {
+        "run": 91,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.12473447750788225
+      },
+      {
+        "run": 92,
+        "strategy": "aucun",
+        "deploy_time": 45.9954075281846,
+        "excess_iae": 14.70568489788289
+      },
+      {
+        "run": 93,
+        "strategy": "aucun",
+        "deploy_time": 10.44285506836684,
+        "excess_iae": 3.1938896703136965
+      },
+      {
+        "run": 94,
+        "strategy": "aucun",
+        "deploy_time": 12.941176470588232,
+        "excess_iae": 4.2686614843585975
+      },
+      {
+        "run": 95,
+        "strategy": "aucun",
+        "deploy_time": 15.207394376179598,
+        "excess_iae": 3.7212127371391954
+      },
+      {
+        "run": 96,
+        "strategy": "aucun",
+        "deploy_time": 11.764705882352938,
+        "excess_iae": 2.8462071796563695
+      },
+      {
+        "run": 97,
+        "strategy": "aucun",
+        "deploy_time": 17.64705882352941,
+        "excess_iae": 5.771071962710544
+      },
+      {
+        "run": 98,
+        "strategy": "aucun",
+        "deploy_time": 8.823529411764705,
+        "excess_iae": -0.9668494124833131
+      },
+      {
+        "run": 99,
+        "strategy": "aucun",
+        "deploy_time": 19.411764705882355,
+        "excess_iae": 4.7507498012406
+      },
+      {
+        "run": 100,
+        "strategy": "aucun",
+        "deploy_time": 19.42475226550386,
+        "excess_iae": 4.3365595726331945
+      },
+      {
+        "run": 101,
+        "strategy": "aucun",
+        "deploy_time": 10.091321878842631,
+        "excess_iae": 0.812557353998903
+      },
+      {
+        "run": 102,
+        "strategy": "aucun",
+        "deploy_time": 20.323208313270545,
+        "excess_iae": 3.603010001066872
+      },
+      {
+        "run": 103,
+        "strategy": "aucun",
+        "deploy_time": 15.882352941176466,
+        "excess_iae": 3.5257051693423955
+      },
+      {
+        "run": 104,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": 1.1740491712487398
+      },
+      {
+        "run": 105,
+        "strategy": "aucun",
+        "deploy_time": 10.588235294117645,
+        "excess_iae": 0.13010598074809288
+      },
+      {
+        "run": 106,
+        "strategy": "aucun",
+        "deploy_time": 12.032402035104251,
+        "excess_iae": 6.830581253299308
+      },
+      {
+        "run": 107,
+        "strategy": "aucun",
+        "deploy_time": 23.92662655260894,
+        "excess_iae": 7.73365737706904
+      },
+      {
+        "run": 108,
+        "strategy": "aucun",
+        "deploy_time": 8.235294117647058,
+        "excess_iae": 3.3823390520376
+      },
+      {
+        "run": 109,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 2.762506958782585
+      },
+      {
+        "run": 110,
+        "strategy": "aucun",
+        "deploy_time": 61.21562784480076,
+        "excess_iae": 19.872396797421736
+      },
+      {
+        "run": 111,
+        "strategy": "aucun",
+        "deploy_time": 16.470588235294112,
+        "excess_iae": 7.7964610214015515
+      },
+      {
+        "run": 112,
+        "strategy": "aucun",
+        "deploy_time": 12.941176470588232,
+        "excess_iae": 4.7359323643538795
+      },
+      {
+        "run": 113,
+        "strategy": "aucun",
+        "deploy_time": 12.941176470588232,
+        "excess_iae": 3.9585930374850467
+      },
+      {
+        "run": 114,
+        "strategy": "aucun",
+        "deploy_time": 9.709346312087739,
+        "excess_iae": 3.758752992526725
+      },
+      {
+        "run": 115,
+        "strategy": "aucun",
+        "deploy_time": 10.588235294117645,
+        "excess_iae": -655.1281397427482
+      },
+      {
+        "run": 116,
+        "strategy": "aucun",
+        "deploy_time": 12.194283222144607,
+        "excess_iae": 0.09982067822624607
+      },
+      {
+        "run": 117,
+        "strategy": "aucun",
+        "deploy_time": 10.588235294117645,
+        "excess_iae": 3.639022693614904
+      },
+      {
+        "run": 118,
+        "strategy": "aucun",
+        "deploy_time": 14.117647058823525,
+        "excess_iae": 1.4339302380313868
+      },
+      {
+        "run": 119,
+        "strategy": "aucun",
+        "deploy_time": 73.03476460027149,
+        "excess_iae": 27.53531519991921
+      },
+      {
+        "run": 120,
+        "strategy": "aucun",
+        "deploy_time": 18.20611451269119,
+        "excess_iae": 3.3495158983145643
+      },
+      {
+        "run": 121,
+        "strategy": "aucun",
+        "deploy_time": 25.29411764705884,
+        "excess_iae": 7.645905576224344
+      },
+      {
+        "run": 122,
+        "strategy": "aucun",
+        "deploy_time": 6.470588235294117,
+        "excess_iae": 1.7035832218949096
+      },
+      {
+        "run": 123,
+        "strategy": "aucun",
+        "deploy_time": 12.352941176470585,
+        "excess_iae": 2.3289057664474253
+      },
+      {
+        "run": 124,
+        "strategy": "aucun",
+        "deploy_time": 19.579439094759838,
+        "excess_iae": 1.2802042471931365
+      },
+      {
+        "run": 125,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.902997840916572
+      },
+      {
+        "run": 126,
+        "strategy": "aucun",
+        "deploy_time": 51.963499275797524,
+        "excess_iae": 20.774179111205186
+      },
+      {
+        "run": 127,
+        "strategy": "aucun",
+        "deploy_time": 12.352941176470585,
+        "excess_iae": 3.1137918919248815
+      },
+      {
+        "run": 128,
+        "strategy": "aucun",
+        "deploy_time": 8.823529411764705,
+        "excess_iae": -1.1287141168335726
+      },
+      {
+        "run": 129,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": -0.28355066846362575
+      },
+      {
+        "run": 130,
+        "strategy": "aucun",
+        "deploy_time": 8.796490439291762,
+        "excess_iae": -0.27226013684697925
+      },
+      {
+        "run": 131,
+        "strategy": "aucun",
+        "deploy_time": 11.593566537767343,
+        "excess_iae": 1.3362097792035268
+      },
+      {
+        "run": 132,
+        "strategy": "aucun",
+        "deploy_time": 9.089049814220363,
+        "excess_iae": 1.649360314299976
+      },
+      {
+        "run": 133,
+        "strategy": "aucun",
+        "deploy_time": 9.999999999999998,
+        "excess_iae": 1.6096069402560609
+      },
+      {
+        "run": 134,
+        "strategy": "aucun",
+        "deploy_time": 11.176470588235292,
+        "excess_iae": 5.140693884462361
+      },
+      {
+        "run": 135,
+        "strategy": "aucun",
+        "deploy_time": 12.941176470588232,
+        "excess_iae": 1.2464692710512324
+      },
+      {
+        "run": 136,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 1.4868791962868535
+      },
+      {
+        "run": 137,
+        "strategy": "aucun",
+        "deploy_time": 46.246334306943155,
+        "excess_iae": 15.36150625283732
+      },
+      {
+        "run": 138,
+        "strategy": "aucun",
+        "deploy_time": 18.823529411764707,
+        "excess_iae": 8.382720424711774
+      },
+      {
+        "run": 139,
+        "strategy": "aucun",
+        "deploy_time": 10.156176828870368,
+        "excess_iae": 6.495232620682577
+      },
+      {
+        "run": 140,
+        "strategy": "aucun",
+        "deploy_time": 46.98811636577433,
+        "excess_iae": 8.000469285850482
+      },
+      {
+        "run": 141,
+        "strategy": "aucun",
+        "deploy_time": 8.235294117647058,
+        "excess_iae": 4.5574708834720195
+      },
+      {
+        "run": 142,
+        "strategy": "aucun",
+        "deploy_time": 25.862866729261267,
+        "excess_iae": 7.307782939307678
+      },
+      {
+        "run": 143,
+        "strategy": "aucun",
+        "deploy_time": 11.176470588235292,
+        "excess_iae": 1.9171403098382562
+      },
+      {
+        "run": 144,
+        "strategy": "aucun",
+        "deploy_time": 9.411764705882351,
+        "excess_iae": 3.933438563781973
+      },
+      {
+        "run": 145,
+        "strategy": "aucun",
+        "deploy_time": 13.529411764705879,
+        "excess_iae": 1.723818272230238
+      },
+      {
+        "run": 146,
+        "strategy": "aucun",
+        "deploy_time": 12.352941176470585,
+        "excess_iae": 4.535427737707902
+      },
+      {
+        "run": 147,
+        "strategy": "aucun",
+        "deploy_time": 36.54158337351531,
+        "excess_iae": 15.44091850194907
+      },
+      {
+        "run": 148,
+        "strategy": "aucun",
+        "deploy_time": 6.470588235294117,
+        "excess_iae": 0.5010821435162125
+      },
+      {
+        "run": 149,
+        "strategy": "aucun",
+        "deploy_time": 12.941176470588232,
+        "excess_iae": 3.177405120091576
+      },
+      {
+        "run": 150,
+        "strategy": "aucun",
+        "deploy_time": 5.88235294117647,
+        "excess_iae": 1.5183603793599305
+      },
+      {
+        "run": 151,
+        "strategy": "aucun",
+        "deploy_time": 7.058823529411764,
+        "excess_iae": 1.0997187882140604
+      },
+      {
+        "run": 152,
+        "strategy": "aucun",
+        "deploy_time": 26.74055338656501,
+        "excess_iae": 6.742026986694171
+      },
+      {
+        "run": 153,
+        "strategy": "aucun",
+        "deploy_time": 9.908527742825932,
+        "excess_iae": 1.2825981219504818
+      },
+      {
+        "run": 154,
+        "strategy": "aucun",
+        "deploy_time": 12.352941176470585,
+        "excess_iae": 3.6522112202632027
+      },
+      {
+        "run": 155,
+        "strategy": "aucun",
+        "deploy_time": 11.927530255400233,
+        "excess_iae": 5.230933228756811
+      },
+      {
+        "run": 156,
+        "strategy": "aucun",
+        "deploy_time": 6.470588235294117,
+        "excess_iae": 1.7398262665346333
+      },
+      {
+        "run": 157,
+        "strategy": "aucun",
+        "deploy_time": 29.049296160244335,
+        "excess_iae": -164.73889080859496
+      },
+      {
+        "run": 158,
+        "strategy": "aucun",
+        "deploy_time": 17.045245437002286,
+        "excess_iae": 3.5803335304983515
+      },
+      {
+        "run": 159,
+        "strategy": "aucun",
+        "deploy_time": 79.28995761061789,
+        "excess_iae": 19.97976365559126
+      },
+      {
+        "run": 160,
+        "strategy": "aucun",
+        "deploy_time": 16.330830649857553,
+        "excess_iae": 0.07522739249487032
+      },
+      {
+        "run": 161,
+        "strategy": "aucun",
+        "deploy_time": 5.88235294117647,
+        "excess_iae": -2.025416388995687
+      },
+      {
+        "run": 162,
+        "strategy": "aucun",
+        "deploy_time": 16.136881424950133,
+        "excess_iae": 3.2256961044431502
+      },
+      {
+        "run": 163,
+        "strategy": "aucun",
+        "deploy_time": 10.588235294117645,
+        "excess_iae": 2.071262521465737
+      },
+      {
+        "run": 164,
+        "strategy": "aucun",
+        "deploy_time": 12.941176470588232,
+        "excess_iae": 4.1963156436314755
+      },
+      {
+        "run": 165,
+        "strategy": "aucun",
+        "deploy_time": 7.058823529411764,
+        "excess_iae": 1.1900128702736303
+      },
+      {
+        "run": 166,
+        "strategy": "aucun",
+        "deploy_time": 7.058823529411764,
+        "excess_iae": 3.9103430488272792
+      },
+      {
+        "run": 167,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": -2.699582720047027
+      },
+      {
+        "run": 168,
+        "strategy": "aucun",
+        "deploy_time": 7.058823529411764,
+        "excess_iae": 1.7069533484716715
+      },
+      {
+        "run": 169,
+        "strategy": "aucun",
+        "deploy_time": 9.073570656174997,
+        "excess_iae": 4.74436225927332
+      },
+      {
+        "run": 170,
+        "strategy": "aucun",
+        "deploy_time": 20.588235294117652,
+        "excess_iae": -0.9855489130530852
+      },
+      {
+        "run": 171,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": 3.1105923826380693
+      },
+      {
+        "run": 172,
+        "strategy": "aucun",
+        "deploy_time": 5.88235294117647,
+        "excess_iae": 2.325313933926507
+      },
+      {
+        "run": 173,
+        "strategy": "aucun",
+        "deploy_time": 17.468242967664708,
+        "excess_iae": 4.106791298251022
+      },
+      {
+        "run": 174,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 1.0664529516997785
+      },
+      {
+        "run": 175,
+        "strategy": "aucun",
+        "deploy_time": 10.588235294117645,
+        "excess_iae": 0.7222214104476166
+      },
+      {
+        "run": 176,
+        "strategy": "aucun",
+        "deploy_time": 18.99041767628214,
+        "excess_iae": -53.155221709639534
+      },
+      {
+        "run": 177,
+        "strategy": "aucun",
+        "deploy_time": 23.017517646779762,
+        "excess_iae": 7.8039621080262656
+      },
+      {
+        "run": 178,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.4350617990487802
+      },
+      {
+        "run": 179,
+        "strategy": "aucun",
+        "deploy_time": 8.235294117647058,
+        "excess_iae": -1.8827247403411764
+      },
+      {
+        "run": 180,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": 0.4365286831245694
+      },
+      {
+        "run": 181,
+        "strategy": "aucun",
+        "deploy_time": 16.470588235294112,
+        "excess_iae": 6.140654942731626
+      },
+      {
+        "run": 182,
+        "strategy": "aucun",
+        "deploy_time": 9.999999999999998,
+        "excess_iae": 2.588790800809779
+      },
+      {
+        "run": 183,
+        "strategy": "aucun",
+        "deploy_time": 19.4326617484484,
+        "excess_iae": 8.90559129646201
+      },
+      {
+        "run": 184,
+        "strategy": "aucun",
+        "deploy_time": 8.823529411764705,
+        "excess_iae": 0.964598531092439
+      },
+      {
+        "run": 185,
+        "strategy": "aucun",
+        "deploy_time": 57.39178455197607,
+        "excess_iae": 17.844107055474105
+      },
+      {
+        "run": 186,
+        "strategy": "aucun",
+        "deploy_time": 12.352941176470585,
+        "excess_iae": 4.554580620942291
+      },
+      {
+        "run": 187,
+        "strategy": "aucun",
+        "deploy_time": 18.235294117647058,
+        "excess_iae": 4.369928131862091
+      },
+      {
+        "run": 188,
+        "strategy": "aucun",
+        "deploy_time": 13.529411764705879,
+        "excess_iae": 2.0420051137966446
+      },
+      {
+        "run": 189,
+        "strategy": "aucun",
+        "deploy_time": 12.941176470588232,
+        "excess_iae": 1.0425565012147153
+      },
+      {
+        "run": 190,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.39921044869253386
+      },
+      {
+        "run": 191,
+        "strategy": "aucun",
+        "deploy_time": 25.441613612342056,
+        "excess_iae": 8.671902139616414
+      },
+      {
+        "run": 192,
+        "strategy": "aucun",
+        "deploy_time": 40.91275542460981,
+        "excess_iae": 7.4354346178971635
+      },
+      {
+        "run": 193,
+        "strategy": "aucun",
+        "deploy_time": 23.600521737691267,
+        "excess_iae": -3.590436766690729
+      },
+      {
+        "run": 194,
+        "strategy": "aucun",
+        "deploy_time": 11.03625254836248,
+        "excess_iae": 4.383471017809347
+      },
+      {
+        "run": 195,
+        "strategy": "aucun",
+        "deploy_time": 14.117647058823525,
+        "excess_iae": 1.2658946869771253
+      },
+      {
+        "run": 196,
+        "strategy": "aucun",
+        "deploy_time": 15.079354473175368,
+        "excess_iae": 9.087796205932449
+      },
+      {
+        "run": 197,
+        "strategy": "aucun",
+        "deploy_time": 31.19442758417828,
+        "excess_iae": 10.199670491267801
+      },
+      {
+        "run": 198,
+        "strategy": "aucun",
+        "deploy_time": 35.75089894916561,
+        "excess_iae": 15.742659329546468
+      },
+      {
+        "run": 199,
+        "strategy": "aucun",
+        "deploy_time": 23.806046550634615,
+        "excess_iae": 11.920302984327352
+      },
+      {
+        "run": 200,
+        "strategy": "aucun",
+        "deploy_time": 34.926980012056596,
+        "excess_iae": 7.921007915614986
+      },
+      {
+        "run": 201,
+        "strategy": "aucun",
+        "deploy_time": 22.07346523643576,
+        "excess_iae": 7.121660946398782
+      },
+      {
+        "run": 202,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.1105669041840116
+      },
+      {
+        "run": 203,
+        "strategy": "aucun",
+        "deploy_time": 164.34938278367628,
+        "excess_iae": 35.84503002554379
+      },
+      {
+        "run": 204,
+        "strategy": "aucun",
+        "deploy_time": 10.588235294117645,
+        "excess_iae": 5.615997809896617
+      },
+      {
+        "run": 205,
+        "strategy": "aucun",
+        "deploy_time": 30.327623050341387,
+        "excess_iae": 4.952717269058354
+      },
+      {
+        "run": 206,
+        "strategy": "aucun",
+        "deploy_time": 24.096718286623023,
+        "excess_iae": 10.444567904518586
+      },
+      {
+        "run": 207,
+        "strategy": "aucun",
+        "deploy_time": 10.588235294117645,
+        "excess_iae": 4.019534968215659
+      },
+      {
+        "run": 208,
+        "strategy": "aucun",
+        "deploy_time": 12.900935495676775,
+        "excess_iae": 1.1274471653070872
+      },
+      {
+        "run": 209,
+        "strategy": "aucun",
+        "deploy_time": 8.235294117647058,
+        "excess_iae": 2.507653882056749
+      },
+      {
+        "run": 210,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.9974834046046066
+      },
+      {
+        "run": 211,
+        "strategy": "aucun",
+        "deploy_time": 26.97694685293799,
+        "excess_iae": 6.360991733714489
+      },
+      {
+        "run": 212,
+        "strategy": "aucun",
+        "deploy_time": 11.764705882352938,
+        "excess_iae": 2.5722610314271357
+      },
+      {
+        "run": 213,
+        "strategy": "aucun",
+        "deploy_time": 18.235294117647058,
+        "excess_iae": 4.950734411720554
+      },
+      {
+        "run": 214,
+        "strategy": "aucun",
+        "deploy_time": 43.71671463271028,
+        "excess_iae": 15.464221941678687
+      },
+      {
+        "run": 215,
+        "strategy": "aucun",
+        "deploy_time": 17.05882352941176,
+        "excess_iae": 5.261938993356017
+      },
+      {
+        "run": 216,
+        "strategy": "aucun",
+        "deploy_time": 18.30769536148345,
+        "excess_iae": 6.604189889937201
+      },
+      {
+        "run": 217,
+        "strategy": "aucun",
+        "deploy_time": 27.837968280130184,
+        "excess_iae": 7.272079294551142
+      },
+      {
+        "run": 218,
+        "strategy": "aucun",
+        "deploy_time": 11.176470588235292,
+        "excess_iae": 1.7223912660646388
+      },
+      {
+        "run": 219,
+        "strategy": "aucun",
+        "deploy_time": 12.352941176470585,
+        "excess_iae": 1.6974887827410292
+      },
+      {
+        "run": 220,
+        "strategy": "aucun",
+        "deploy_time": 23.361612350729416,
+        "excess_iae": -0.4164883491566691
+      },
+      {
+        "run": 221,
+        "strategy": "aucun",
+        "deploy_time": 25.88235294117649,
+        "excess_iae": 7.63634626915087
+      },
+      {
+        "run": 222,
+        "strategy": "aucun",
+        "deploy_time": 56.64304373246573,
+        "excess_iae": 12.288388298307623
+      },
+      {
+        "run": 223,
+        "strategy": "aucun",
+        "deploy_time": 18.235294117647058,
+        "excess_iae": 2.9129275970657975
+      },
+      {
+        "run": 224,
+        "strategy": "aucun",
+        "deploy_time": 13.529411764705879,
+        "excess_iae": 5.034614571180066
+      },
+      {
+        "run": 225,
+        "strategy": "aucun",
+        "deploy_time": 29.587453140156057,
+        "excess_iae": 5.610586149655115
+      },
+      {
+        "run": 226,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": 3.9077363983682085
+      },
+      {
+        "run": 227,
+        "strategy": "aucun",
+        "deploy_time": 8.235294117647058,
+        "excess_iae": 1.325355522180029
+      },
+      {
+        "run": 228,
+        "strategy": "aucun",
+        "deploy_time": 53.41387816094539,
+        "excess_iae": 17.516079306850873
+      },
+      {
+        "run": 229,
+        "strategy": "aucun",
+        "deploy_time": 11.764705882352938,
+        "excess_iae": 7.010223603563765
+      },
+      {
+        "run": 230,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": -7.2451750549797715
+      },
+      {
+        "run": 231,
+        "strategy": "aucun",
+        "deploy_time": 20.000000000000004,
+        "excess_iae": 8.83104601319489
+      },
+      {
+        "run": 232,
+        "strategy": "aucun",
+        "deploy_time": 9.821661624095814,
+        "excess_iae": 0.9396672018194021
+      },
+      {
+        "run": 233,
+        "strategy": "aucun",
+        "deploy_time": 9.999999999999998,
+        "excess_iae": 0.564579271075969
+      },
+      {
+        "run": 234,
+        "strategy": "aucun",
+        "deploy_time": 12.941176470588232,
+        "excess_iae": 7.2913283717517015
+      },
+      {
+        "run": 235,
+        "strategy": "aucun",
+        "deploy_time": 42.93654621122124,
+        "excess_iae": 5.96962345391179
+      },
+      {
+        "run": 236,
+        "strategy": "aucun",
+        "deploy_time": 8.823529411764705,
+        "excess_iae": 2.97162350265012
+      },
+      {
+        "run": 237,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.33863307103060514
+      },
+      {
+        "run": 238,
+        "strategy": "aucun",
+        "deploy_time": 57.5473785109116,
+        "excess_iae": 16.452826531584254
+      },
+      {
+        "run": 239,
+        "strategy": "aucun",
+        "deploy_time": 11.764705882352938,
+        "excess_iae": 3.7416838184355363
+      },
+      {
+        "run": 240,
+        "strategy": "aucun",
+        "deploy_time": 11.764705882352938,
+        "excess_iae": 3.302274752822747
+      },
+      {
+        "run": 241,
+        "strategy": "aucun",
+        "deploy_time": 9.411764705882351,
+        "excess_iae": 3.6680988103953927
+      },
+      {
+        "run": 242,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 1.0932647678173089
+      },
+      {
+        "run": 243,
+        "strategy": "aucun",
+        "deploy_time": 7.64705882352941,
+        "excess_iae": 0.38406316688270614
+      },
+      {
+        "run": 244,
+        "strategy": "aucun",
+        "deploy_time": 37.760710634435256,
+        "excess_iae": 12.821562985501124
+      },
+      {
+        "run": 245,
+        "strategy": "aucun",
+        "deploy_time": 8.823529411764705,
+        "excess_iae": 0.9212092448726423
+      },
+      {
+        "run": 246,
+        "strategy": "aucun",
+        "deploy_time": 8.823529411764705,
+        "excess_iae": 1.447525263956143
+      },
+      {
+        "run": 247,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": 0.04871853786560365
+      },
+      {
+        "run": 248,
+        "strategy": "aucun",
+        "deploy_time": 13.13771875164249,
+        "excess_iae": 1.7672295048133702
+      },
+      {
+        "run": 249,
+        "strategy": "aucun",
+        "deploy_time": 6.470588235294117,
+        "excess_iae": 1.948924827303451
+      },
+      {
+        "run": 250,
+        "strategy": "aucun",
+        "deploy_time": 7.058823529411764,
+        "excess_iae": -0.437947337952421
+      },
+      {
+        "run": 251,
+        "strategy": "aucun",
+        "deploy_time": 9.411764705882351,
+        "excess_iae": 2.678158129295481
+      },
+      {
+        "run": 252,
+        "strategy": "aucun",
+        "deploy_time": 9.866160833017341,
+        "excess_iae": 0.6137464964313804
+      },
+      {
+        "run": 253,
+        "strategy": "aucun",
+        "deploy_time": 16.143206898447822,
+        "excess_iae": 2.9074477391277087
+      },
+      {
+        "run": 254,
+        "strategy": "aucun",
+        "deploy_time": 28.655502863092405,
+        "excess_iae": 14.605751690336259
+      },
+      {
+        "run": 255,
+        "strategy": "aucun",
+        "deploy_time": 18.92589799612534,
+        "excess_iae": 2.569364399945952
+      },
+      {
+        "run": 256,
+        "strategy": "aucun",
+        "deploy_time": 21.76470588235295,
+        "excess_iae": 11.499660179781422
+      },
+      {
+        "run": 257,
+        "strategy": "aucun",
+        "deploy_time": 6.470588235294117,
+        "excess_iae": 1.9054509419176844
+      },
+      {
+        "run": 258,
+        "strategy": "aucun",
+        "deploy_time": 11.764705882352938,
+        "excess_iae": 5.070614687111078
+      },
+      {
+        "run": 259,
+        "strategy": "aucun",
+        "deploy_time": 30.00000000000003,
+        "excess_iae": 18.419066575596624
+      },
+      {
+        "run": 260,
+        "strategy": "aucun",
+        "deploy_time": 11.699175977280946,
+        "excess_iae": 0.9739577820193404
+      },
+      {
+        "run": 261,
+        "strategy": "aucun",
+        "deploy_time": 8.235294117647058,
+        "excess_iae": 4.486346361759996
+      },
+      {
+        "run": 262,
+        "strategy": "aucun",
+        "deploy_time": 15.166864311439301,
+        "excess_iae": 4.753039824417572
+      },
+      {
+        "run": 263,
+        "strategy": "aucun",
+        "deploy_time": 8.823529411764705,
+        "excess_iae": -1.3504559734262465
+      },
+      {
+        "run": 264,
+        "strategy": "aucun",
+        "deploy_time": 128.8305250691964,
+        "excess_iae": 73.95611683840855
+      },
+      {
+        "run": 265,
+        "strategy": "aucun",
+        "deploy_time": 7.058823529411764,
+        "excess_iae": 0.24292857795203204
+      },
+      {
+        "run": 266,
+        "strategy": "aucun",
+        "deploy_time": 19.20652199382422,
+        "excess_iae": 4.221433594703296
+      },
+      {
+        "run": 267,
+        "strategy": "aucun",
+        "deploy_time": 12.179847346965683,
+        "excess_iae": 3.2111852853795675
+      },
+      {
+        "run": 268,
+        "strategy": "aucun",
+        "deploy_time": 19.411764705882355,
+        "excess_iae": 5.696671502475688
+      },
+      {
+        "run": 269,
+        "strategy": "aucun",
+        "deploy_time": 31.870994255622797,
+        "excess_iae": 10.119802582693291
+      },
+      {
+        "run": 270,
+        "strategy": "aucun",
+        "deploy_time": 6.470588235294117,
+        "excess_iae": 1.1908357792173838
+      },
+      {
+        "run": 271,
+        "strategy": "aucun",
+        "deploy_time": 5.294117647058823,
+        "excess_iae": -0.3548263548384103
+      },
+      {
+        "run": 272,
+        "strategy": "aucun",
+        "deploy_time": 36.09708121456527,
+        "excess_iae": 9.703722958306596
+      },
+      {
+        "run": 273,
+        "strategy": "aucun",
+        "deploy_time": 7.058823529411764,
+        "excess_iae": 1.7985283726215036
+      },
+      {
+        "run": 274,
+        "strategy": "aucun",
+        "deploy_time": 18.456120880523002,
+        "excess_iae": 4.271508414960809
+      },
+      {
+        "run": 275,
+        "strategy": "aucun",
+        "deploy_time": 16.470588235294112,
+        "excess_iae": 5.839662390835446
+      },
+      {
+        "run": 276,
+        "strategy": "aucun",
+        "deploy_time": 15.882352941176466,
+        "excess_iae": 5.649720886826687
+      },
+      {
+        "run": 277,
+        "strategy": "aucun",
+        "deploy_time": 22.436138255173486,
+        "excess_iae": 6.916674160946416
+      },
+      {
+        "run": 278,
+        "strategy": "aucun",
+        "deploy_time": 9.999999999999998,
+        "excess_iae": 0.6351031922112664
+      },
+      {
+        "run": 279,
+        "strategy": "aucun",
+        "deploy_time": 97.7673952542975,
+        "excess_iae": 27.984403229817968
+      },
+      {
+        "run": 280,
+        "strategy": "aucun",
+        "deploy_time": 15.294117647058819,
+        "excess_iae": 4.351400754324219
+      },
+      {
+        "run": 281,
+        "strategy": "aucun",
+        "deploy_time": 18.823529411764707,
+        "excess_iae": 6.042875652169197
+      },
+      {
+        "run": 282,
+        "strategy": "aucun",
+        "deploy_time": 9.999999999999998,
+        "excess_iae": 2.072744551350885
+      },
+      {
+        "run": 283,
+        "strategy": "aucun",
+        "deploy_time": 15.294117647058819,
+        "excess_iae": 2.9813329320288524
+      },
+      {
+        "run": 284,
+        "strategy": "aucun",
+        "deploy_time": 7.058823529411764,
+        "excess_iae": 2.6265159758811185
+      },
+      {
+        "run": 285,
+        "strategy": "aucun",
+        "deploy_time": 97.48391932501833,
+        "excess_iae": 21.863350876824324
+      },
+      {
+        "run": 286,
+        "strategy": "aucun",
+        "deploy_time": 10.588235294117645,
+        "excess_iae": 6.265633979971012
+      },
+      {
+        "run": 287,
+        "strategy": "aucun",
+        "deploy_time": 14.108630989725643,
+        "excess_iae": 1.697370168494956
+      },
+      {
+        "run": 288,
+        "strategy": "aucun",
+        "deploy_time": 7.058823529411764,
+        "excess_iae": 2.881188115225397
+      },
+      {
+        "run": 289,
+        "strategy": "aucun",
+        "deploy_time": 14.693888253069925,
+        "excess_iae": 9.144214332650607
+      },
+      {
+        "run": 290,
+        "strategy": "aucun",
+        "deploy_time": 33.966020780227865,
+        "excess_iae": 7.388556843782208
+      },
+      {
+        "run": 291,
+        "strategy": "aucun",
+        "deploy_time": 13.667482997197556,
+        "excess_iae": -0.37578762247494524
+      },
+      {
+        "run": 292,
+        "strategy": "aucun",
+        "deploy_time": 25.171282064524586,
+        "excess_iae": -6.403595954122359
+      },
+      {
+        "run": 293,
+        "strategy": "aucun",
+        "deploy_time": 14.117647058823525,
+        "excess_iae": 3.137394827813443
+      },
+      {
+        "run": 294,
+        "strategy": "aucun",
+        "deploy_time": 23.350864218138344,
+        "excess_iae": 6.7746537342474475
+      },
+      {
+        "run": 295,
+        "strategy": "aucun",
+        "deploy_time": 13.529411764705879,
+        "excess_iae": 0.7298778605965115
+      },
+      {
+        "run": 296,
+        "strategy": "aucun",
+        "deploy_time": 7.937505750370665,
+        "excess_iae": 3.4441230256599193
+      },
+      {
+        "run": 297,
+        "strategy": "aucun",
+        "deploy_time": 35.655677154391825,
+        "excess_iae": 6.76696780453787
+      },
+      {
+        "run": 298,
+        "strategy": "aucun",
+        "deploy_time": 14.267607409481306,
+        "excess_iae": -1.0070702074633964
+      },
+      {
+        "run": 299,
+        "strategy": "aucun",
+        "deploy_time": 26.766178112264765,
+        "excess_iae": 9.615086188871572
+      },
+      {
+        "run": 0,
+        "strategy": "young",
+        "deploy_time": 6.38235294117647,
+        "excess_iae": -0.7310092318927683
+      },
+      {
+        "run": 1,
+        "strategy": "young",
+        "deploy_time": 13.524268631342316,
+        "excess_iae": 0.9525872103659125
+      },
+      {
+        "run": 2,
+        "strategy": "young",
+        "deploy_time": 9.911764705882351,
+        "excess_iae": 2.54769193069198
+      },
+      {
+        "run": 3,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": 2.9613858776184454
+      },
+      {
+        "run": 4,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": -0.07632494087281394
+      },
+      {
+        "run": 5,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 1.4298391405297277
+      },
+      {
+        "run": 6,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 0.0
+      },
+      {
+        "run": 7,
+        "strategy": "young",
+        "deploy_time": 10.053651836731138,
+        "excess_iae": 3.1808548270169466
+      },
+      {
+        "run": 8,
+        "strategy": "young",
+        "deploy_time": 17.38235294117647,
+        "excess_iae": 2.835210794733772
+      },
+      {
+        "run": 9,
+        "strategy": "young",
+        "deploy_time": 15.26750311804118,
+        "excess_iae": 0.6976545225602759
+      },
+      {
+        "run": 10,
+        "strategy": "young",
+        "deploy_time": 22.232805942651694,
+        "excess_iae": -4.030928877503641
+      },
+      {
+        "run": 11,
+        "strategy": "young",
+        "deploy_time": 40.630664462814416,
+        "excess_iae": 13.472426621219881
+      },
+      {
+        "run": 12,
+        "strategy": "young",
+        "deploy_time": 19.147058823529417,
+        "excess_iae": 4.296378168658258
+      },
+      {
+        "run": 13,
+        "strategy": "young",
+        "deploy_time": 12.764705882352938,
+        "excess_iae": 2.0623790162145417
+      },
+      {
+        "run": 14,
+        "strategy": "young",
+        "deploy_time": 11.399378702413843,
+        "excess_iae": 5.037254896232323
+      },
+      {
+        "run": 15,
+        "strategy": "young",
+        "deploy_time": 7.558823529411764,
+        "excess_iae": -4.794663502531774
+      },
+      {
+        "run": 16,
+        "strategy": "young",
+        "deploy_time": 13.941176470588232,
+        "excess_iae": 8.498282407540476
+      },
+      {
+        "run": 17,
+        "strategy": "young",
+        "deploy_time": 15.117647058823525,
+        "excess_iae": 3.9478967140934085
+      },
+      {
+        "run": 18,
+        "strategy": "young",
+        "deploy_time": 8.735294117647058,
+        "excess_iae": 1.0930598342163567
+      },
+      {
+        "run": 19,
+        "strategy": "young",
+        "deploy_time": 17.97058823529412,
+        "excess_iae": 10.41803749692636
+      },
+      {
+        "run": 20,
+        "strategy": "young",
+        "deploy_time": 23.763694351291072,
+        "excess_iae": 1.907060820850031
+      },
+      {
+        "run": 21,
+        "strategy": "young",
+        "deploy_time": 14.99619887156887,
+        "excess_iae": 3.864996464299402
+      },
+      {
+        "run": 22,
+        "strategy": "young",
+        "deploy_time": 27.974965838772704,
+        "excess_iae": 9.645361130781003
+      },
+      {
+        "run": 23,
+        "strategy": "young",
+        "deploy_time": 6.38235294117647,
+        "excess_iae": -0.04595682018006997
+      },
+      {
+        "run": 24,
+        "strategy": "young",
+        "deploy_time": 28.72405609721971,
+        "excess_iae": 13.799972610056615
+      },
+      {
+        "run": 25,
+        "strategy": "young",
+        "deploy_time": 50.408183978424745,
+        "excess_iae": 5.929598655229681
+      },
+      {
+        "run": 26,
+        "strategy": "young",
+        "deploy_time": 11.588235294117645,
+        "excess_iae": 3.690568922084906
+      },
+      {
+        "run": 27,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 2.4950841444611656
+      },
+      {
+        "run": 28,
+        "strategy": "young",
+        "deploy_time": 9.911764705882351,
+        "excess_iae": -0.12553756583954545
+      },
+      {
+        "run": 29,
+        "strategy": "young",
+        "deploy_time": 21.559033763083164,
+        "excess_iae": 8.99615037116725
+      },
+      {
+        "run": 30,
+        "strategy": "young",
+        "deploy_time": 15.117647058823525,
+        "excess_iae": 3.7599769698344954
+      },
+      {
+        "run": 31,
+        "strategy": "young",
+        "deploy_time": 9.911764705882351,
+        "excess_iae": 2.2594797484628977
+      },
+      {
+        "run": 32,
+        "strategy": "young",
+        "deploy_time": 12.504798710896463,
+        "excess_iae": -0.21658218873567492
+      },
+      {
+        "run": 33,
+        "strategy": "young",
+        "deploy_time": 11.588235294117645,
+        "excess_iae": 2.865114400999869
+      },
+      {
+        "run": 34,
+        "strategy": "young",
+        "deploy_time": 27.313222159535382,
+        "excess_iae": 1.1190935670775737
+      },
+      {
+        "run": 35,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": 2.683799111451031
+      },
+      {
+        "run": 36,
+        "strategy": "young",
+        "deploy_time": 20.756880844779126,
+        "excess_iae": 7.8983216137761465
+      },
+      {
+        "run": 37,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": -0.08633887666089546
+      },
+      {
+        "run": 38,
+        "strategy": "young",
+        "deploy_time": 37.784138180771386,
+        "excess_iae": 8.018337642153812
+      },
+      {
+        "run": 39,
+        "strategy": "young",
+        "deploy_time": 18.558823529411768,
+        "excess_iae": 3.400143739714208
+      },
+      {
+        "run": 40,
+        "strategy": "young",
+        "deploy_time": 12.701958789637477,
+        "excess_iae": -0.22211045936679596
+      },
+      {
+        "run": 41,
+        "strategy": "young",
+        "deploy_time": 20.506093819602373,
+        "excess_iae": -1.2590144047531382
+      },
+      {
+        "run": 42,
+        "strategy": "young",
+        "deploy_time": 9.17863225490457,
+        "excess_iae": 2.614591349476988
+      },
+      {
+        "run": 43,
+        "strategy": "young",
+        "deploy_time": 20.058765953978764,
+        "excess_iae": 4.890034554909394
+      },
+      {
+        "run": 44,
+        "strategy": "young",
+        "deploy_time": 8.434465699420214,
+        "excess_iae": 1.8539869170932803
+      },
+      {
+        "run": 45,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 0.34423438469719336
+      },
+      {
+        "run": 46,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": 3.465451120527641
+      },
+      {
+        "run": 47,
+        "strategy": "young",
+        "deploy_time": 22.58823529411766,
+        "excess_iae": 7.266377413601138
+      },
+      {
+        "run": 48,
+        "strategy": "young",
+        "deploy_time": 10.864272544437643,
+        "excess_iae": 4.331174504806882
+      },
+      {
+        "run": 49,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": 5.474384315710255
+      },
+      {
+        "run": 50,
+        "strategy": "young",
+        "deploy_time": 30.510166353725,
+        "excess_iae": 8.398491976813249
+      },
+      {
+        "run": 51,
+        "strategy": "young",
+        "deploy_time": 9.323529411764705,
+        "excess_iae": 0.6805233822845977
+      },
+      {
+        "run": 52,
+        "strategy": "young",
+        "deploy_time": 19.253306615151796,
+        "excess_iae": 5.409774117504165
+      },
+      {
+        "run": 53,
+        "strategy": "young",
+        "deploy_time": 12.563684476624196,
+        "excess_iae": 2.3579886415190368
+      },
+      {
+        "run": 54,
+        "strategy": "young",
+        "deploy_time": 11.588235294117645,
+        "excess_iae": 6.407412682514538
+      },
+      {
+        "run": 55,
+        "strategy": "young",
+        "deploy_time": 6.970588235294117,
+        "excess_iae": 0.11281785323207849
+      },
+      {
+        "run": 56,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 1.1592533971136412
+      },
+      {
+        "run": 57,
+        "strategy": "young",
+        "deploy_time": 16.960725113420317,
+        "excess_iae": 6.956769727900987
+      },
+      {
+        "run": 58,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 0.48862345545471797
+      },
+      {
+        "run": 59,
+        "strategy": "young",
+        "deploy_time": 16.549291785872096,
+        "excess_iae": 3.203187662888567
+      },
+      {
+        "run": 60,
+        "strategy": "young",
+        "deploy_time": 26.14300730972269,
+        "excess_iae": 7.817168655220124
+      },
+      {
+        "run": 61,
+        "strategy": "young",
+        "deploy_time": 9.323529411764705,
+        "excess_iae": 2.5493513486131008
+      },
+      {
+        "run": 62,
+        "strategy": "young",
+        "deploy_time": 27.08492904240942,
+        "excess_iae": 7.254559147916066
+      },
+      {
+        "run": 63,
+        "strategy": "young",
+        "deploy_time": 16.794117647058822,
+        "excess_iae": 6.873620589776529
+      },
+      {
+        "run": 64,
+        "strategy": "young",
+        "deploy_time": 25.02368287863575,
+        "excess_iae": 7.8486946497695875
+      },
+      {
+        "run": 65,
+        "strategy": "young",
+        "deploy_time": 15.701712041396036,
+        "excess_iae": 5.749764114925792
+      },
+      {
+        "run": 66,
+        "strategy": "young",
+        "deploy_time": 8.829662144426536,
+        "excess_iae": 0.6982898615258257
+      },
+      {
+        "run": 67,
+        "strategy": "young",
+        "deploy_time": 6.970588235294117,
+        "excess_iae": 2.733570816237854
+      },
+      {
+        "run": 68,
+        "strategy": "young",
+        "deploy_time": 9.323529411764705,
+        "excess_iae": -0.40236027542998265
+      },
+      {
+        "run": 69,
+        "strategy": "young",
+        "deploy_time": 29.975534732002885,
+        "excess_iae": 5.496576197684945
+      },
+      {
+        "run": 70,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": -0.3038652886259765
+      },
+      {
+        "run": 71,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": 3.1179770605222736
+      },
+      {
+        "run": 72,
+        "strategy": "young",
+        "deploy_time": 12.69976471126136,
+        "excess_iae": 2.9234555918925835
+      },
+      {
+        "run": 73,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 1.096696161555073
+      },
+      {
+        "run": 74,
+        "strategy": "young",
+        "deploy_time": 33.194276748656804,
+        "excess_iae": 14.533983663587541
+      },
+      {
+        "run": 75,
+        "strategy": "young",
+        "deploy_time": 12.685364017825092,
+        "excess_iae": 3.9703672778694736
+      },
+      {
+        "run": 76,
+        "strategy": "young",
+        "deploy_time": 29.740447070479643,
+        "excess_iae": -391.155155042593
+      },
+      {
+        "run": 77,
+        "strategy": "young",
+        "deploy_time": 7.558823529411764,
+        "excess_iae": 2.6152727934751017
+      },
+      {
+        "run": 78,
+        "strategy": "young",
+        "deploy_time": 25.011414856806383,
+        "excess_iae": 8.46788269747579
+      },
+      {
+        "run": 79,
+        "strategy": "young",
+        "deploy_time": 13.941176470588232,
+        "excess_iae": 5.269987120337509
+      },
+      {
+        "run": 80,
+        "strategy": "young",
+        "deploy_time": 17.143609405211762,
+        "excess_iae": 0.95971897210765
+      },
+      {
+        "run": 81,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": 2.321567209450901
+      },
+      {
+        "run": 82,
+        "strategy": "young",
+        "deploy_time": 19.897238697580544,
+        "excess_iae": 1.6126812540520987
+      },
+      {
+        "run": 83,
+        "strategy": "young",
+        "deploy_time": 21.500340812440104,
+        "excess_iae": 4.892538048803809
+      },
+      {
+        "run": 84,
+        "strategy": "young",
+        "deploy_time": 28.67525666726241,
+        "excess_iae": 13.873275110305874
+      },
+      {
+        "run": 85,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": -0.8604887974848996
+      },
+      {
+        "run": 86,
+        "strategy": "young",
+        "deploy_time": 17.38235294117647,
+        "excess_iae": 6.921299781082844
+      },
+      {
+        "run": 87,
+        "strategy": "young",
+        "deploy_time": 16.91673884934602,
+        "excess_iae": 6.734255861807035
+      },
+      {
+        "run": 88,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 0.2116046963647591
+      },
+      {
+        "run": 89,
+        "strategy": "young",
+        "deploy_time": 20.583114496462745,
+        "excess_iae": 6.620037492199396
+      },
+      {
+        "run": 90,
+        "strategy": "young",
+        "deploy_time": 20.267942859328443,
+        "excess_iae": -3.890561900738401
+      },
+      {
+        "run": 91,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 0.1744432612007607
+      },
+      {
+        "run": 92,
+        "strategy": "young",
+        "deploy_time": 24.612914317280293,
+        "excess_iae": 7.851545615146106
+      },
+      {
+        "run": 93,
+        "strategy": "young",
+        "deploy_time": 10.94285506836684,
+        "excess_iae": 3.360774789972533
+      },
+      {
+        "run": 94,
+        "strategy": "young",
+        "deploy_time": 13.941176470588232,
+        "excess_iae": 4.615055256762737
+      },
+      {
+        "run": 95,
+        "strategy": "young",
+        "deploy_time": 16.2073943761796,
+        "excess_iae": 4.01877091079632
+      },
+      {
+        "run": 96,
+        "strategy": "young",
+        "deploy_time": 12.764705882352938,
+        "excess_iae": 3.114195376014031
+      },
+      {
+        "run": 97,
+        "strategy": "young",
+        "deploy_time": 19.147058823529417,
+        "excess_iae": 6.245777415265549
+      },
+      {
+        "run": 98,
+        "strategy": "young",
+        "deploy_time": 9.323529411764705,
+        "excess_iae": -1.0232819067016905
+      },
+      {
+        "run": 99,
+        "strategy": "young",
+        "deploy_time": 21.411764705882362,
+        "excess_iae": 5.227386042880585
+      },
+      {
+        "run": 100,
+        "strategy": "young",
+        "deploy_time": 13.718869912562674,
+        "excess_iae": 2.9309466927713936
+      },
+      {
+        "run": 101,
+        "strategy": "young",
+        "deploy_time": 10.591321878842631,
+        "excess_iae": 0.873444365780335
+      },
+      {
+        "run": 102,
+        "strategy": "young",
+        "deploy_time": 14.617325960329358,
+        "excess_iae": 2.4912866586064215
+      },
+      {
+        "run": 103,
+        "strategy": "young",
+        "deploy_time": 17.38235294117647,
+        "excess_iae": 3.875899033902681
+      },
+      {
+        "run": 104,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": 1.6080633428905298
+      },
+      {
+        "run": 105,
+        "strategy": "young",
+        "deploy_time": 11.588235294117645,
+        "excess_iae": 0.24905401580911324
+      },
+      {
+        "run": 106,
+        "strategy": "young",
+        "deploy_time": 12.532402035104251,
+        "excess_iae": 7.084670607262859
+      },
+      {
+        "run": 107,
+        "strategy": "young",
+        "deploy_time": 14.160429353780021,
+        "excess_iae": 4.559574147635489
+      },
+      {
+        "run": 108,
+        "strategy": "young",
+        "deploy_time": 8.735294117647058,
+        "excess_iae": 3.5960843105287124
+      },
+      {
+        "run": 109,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 2.9901507029113406
+      },
+      {
+        "run": 110,
+        "strategy": "young",
+        "deploy_time": 15.314977827130646,
+        "excess_iae": 4.89566236773979
+      },
+      {
+        "run": 111,
+        "strategy": "young",
+        "deploy_time": 17.97058823529412,
+        "excess_iae": 8.487228549471585
+      },
+      {
+        "run": 112,
+        "strategy": "young",
+        "deploy_time": 13.941176470588232,
+        "excess_iae": 5.1114863197073115
+      },
+      {
+        "run": 113,
+        "strategy": "young",
+        "deploy_time": 13.941176470588232,
+        "excess_iae": 4.069684910911538
+      },
+      {
+        "run": 114,
+        "strategy": "young",
+        "deploy_time": 10.209346312087739,
+        "excess_iae": 3.9822457044938915
+      },
+      {
+        "run": 115,
+        "strategy": "young",
+        "deploy_time": 11.588235294117645,
+        "excess_iae": -691.5685560816883
+      },
+      {
+        "run": 116,
+        "strategy": "young",
+        "deploy_time": 12.694283222144607,
+        "excess_iae": 0.0543074574171758
+      },
+      {
+        "run": 117,
+        "strategy": "young",
+        "deploy_time": 11.588235294117645,
+        "excess_iae": 4.045242792801326
+      },
+      {
+        "run": 118,
+        "strategy": "young",
+        "deploy_time": 15.117647058823525,
+        "excess_iae": 1.5529656234761582
+      },
+      {
+        "run": 119,
+        "strategy": "young",
+        "deploy_time": 24.4701985143526,
+        "excess_iae": 8.95216033261579
+      },
+      {
+        "run": 120,
+        "strategy": "young",
+        "deploy_time": 19.706114512691194,
+        "excess_iae": 3.6185977841026205
+      },
+      {
+        "run": 121,
+        "strategy": "young",
+        "deploy_time": 27.794117647058847,
+        "excess_iae": 8.408614345559993
+      },
+      {
+        "run": 122,
+        "strategy": "young",
+        "deploy_time": 6.970588235294117,
+        "excess_iae": 1.8634112747803533
+      },
+      {
+        "run": 123,
+        "strategy": "young",
+        "deploy_time": 13.352941176470585,
+        "excess_iae": 2.513152294140438
+      },
+      {
+        "run": 124,
+        "strategy": "young",
+        "deploy_time": 16.206808246736145,
+        "excess_iae": 0.9282504031157579
+      },
+      {
+        "run": 125,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 1.9500366115929486
+      },
+      {
+        "run": 126,
+        "strategy": "young",
+        "deploy_time": 26.882464562778452,
+        "excess_iae": 10.699451666235914
+      },
+      {
+        "run": 127,
+        "strategy": "young",
+        "deploy_time": 16.678750219163412,
+        "excess_iae": 4.249988339068745
+      },
+      {
+        "run": 128,
+        "strategy": "young",
+        "deploy_time": 9.323529411764705,
+        "excess_iae": -1.7580415502368893
+      },
+      {
+        "run": 129,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": -0.32097845219481513
+      },
+      {
+        "run": 130,
+        "strategy": "young",
+        "deploy_time": 9.296490439291762,
+        "excess_iae": -0.18986281680496297
+      },
+      {
+        "run": 131,
+        "strategy": "young",
+        "deploy_time": 12.093566537767343,
+        "excess_iae": 1.4843994860992051
+      },
+      {
+        "run": 132,
+        "strategy": "young",
+        "deploy_time": 9.589049814220363,
+        "excess_iae": 1.7407953427811282
+      },
+      {
+        "run": 133,
+        "strategy": "young",
+        "deploy_time": 10.999999999999998,
+        "excess_iae": 1.653449068466971
+      },
+      {
+        "run": 134,
+        "strategy": "young",
+        "deploy_time": 12.176470588235292,
+        "excess_iae": 5.811655606045378
+      },
+      {
+        "run": 135,
+        "strategy": "young",
+        "deploy_time": 13.941176470588232,
+        "excess_iae": 1.3404706799968924
+      },
+      {
+        "run": 136,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 1.7394130147947333
+      },
+      {
+        "run": 137,
+        "strategy": "young",
+        "deploy_time": 21.71735835627163,
+        "excess_iae": 7.291696047589021
+      },
+      {
+        "run": 138,
+        "strategy": "young",
+        "deploy_time": 20.323529411764714,
+        "excess_iae": 9.05902382583192
+      },
+      {
+        "run": 139,
+        "strategy": "young",
+        "deploy_time": 10.656176828870368,
+        "excess_iae": 6.865544172723906
+      },
+      {
+        "run": 140,
+        "strategy": "young",
+        "deploy_time": 26.648363343697504,
+        "excess_iae": 4.4287542362916525
+      },
+      {
+        "run": 141,
+        "strategy": "young",
+        "deploy_time": 8.735294117647058,
+        "excess_iae": 4.79067661642061
+      },
+      {
+        "run": 142,
+        "strategy": "young",
+        "deploy_time": 13.17009872340685,
+        "excess_iae": 3.700858221903509
+      },
+      {
+        "run": 143,
+        "strategy": "young",
+        "deploy_time": 12.176470588235292,
+        "excess_iae": 2.1773674865997705
+      },
+      {
+        "run": 144,
+        "strategy": "young",
+        "deploy_time": 9.911764705882351,
+        "excess_iae": 4.165637926360022
+      },
+      {
+        "run": 145,
+        "strategy": "young",
+        "deploy_time": 14.529411764705879,
+        "excess_iae": 1.8777117197983229
+      },
+      {
+        "run": 146,
+        "strategy": "young",
+        "deploy_time": 13.352941176470585,
+        "excess_iae": 4.908397033166246
+      },
+      {
+        "run": 147,
+        "strategy": "young",
+        "deploy_time": 39.541583373515294,
+        "excess_iae": 16.734667987011196
+      },
+      {
+        "run": 148,
+        "strategy": "young",
+        "deploy_time": 6.970588235294117,
+        "excess_iae": 0.5528684187229871
+      },
+      {
+        "run": 149,
+        "strategy": "young",
+        "deploy_time": 17.409412591064132,
+        "excess_iae": 4.0430579360776235
+      },
+      {
+        "run": 150,
+        "strategy": "young",
+        "deploy_time": 6.38235294117647,
+        "excess_iae": 1.6559005084153071
+      },
+      {
+        "run": 151,
+        "strategy": "young",
+        "deploy_time": 7.558823529411764,
+        "excess_iae": 1.1868036214138211
+      },
+      {
+        "run": 152,
+        "strategy": "young",
+        "deploy_time": 22.431577955142117,
+        "excess_iae": 5.709957020339289
+      },
+      {
+        "run": 153,
+        "strategy": "young",
+        "deploy_time": 10.408527742825932,
+        "excess_iae": 1.3408701080282999
+      },
+      {
+        "run": 154,
+        "strategy": "young",
+        "deploy_time": 13.352941176470585,
+        "excess_iae": 3.977641512723787
+      },
+      {
+        "run": 155,
+        "strategy": "young",
+        "deploy_time": 12.427530255400233,
+        "excess_iae": 5.553306539457763
+      },
+      {
+        "run": 156,
+        "strategy": "young",
+        "deploy_time": 6.970588235294117,
+        "excess_iae": 1.9050277880032294
+      },
+      {
+        "run": 157,
+        "strategy": "young",
+        "deploy_time": 41.4176800596013,
+        "excess_iae": -168.44519441553192
+      },
+      {
+        "run": 158,
+        "strategy": "young",
+        "deploy_time": 18.54524543700229,
+        "excess_iae": 3.9059808108498997
+      },
+      {
+        "run": 159,
+        "strategy": "young",
+        "deploy_time": 42.07970719377552,
+        "excess_iae": 10.615353041364727
+      },
+      {
+        "run": 160,
+        "strategy": "young",
+        "deploy_time": 16.830830649857553,
+        "excess_iae": 0.12551853270566582
+      },
+      {
+        "run": 161,
+        "strategy": "young",
+        "deploy_time": 6.38235294117647,
+        "excess_iae": -2.118610061438094
+      },
+      {
+        "run": 162,
+        "strategy": "young",
+        "deploy_time": 9.930999072008959,
+        "excess_iae": 1.885759616434198
+      },
+      {
+        "run": 163,
+        "strategy": "young",
+        "deploy_time": 11.588235294117645,
+        "excess_iae": 2.26472436527445
+      },
+      {
+        "run": 164,
+        "strategy": "young",
+        "deploy_time": 13.941176470588232,
+        "excess_iae": 4.51777604060625
+      },
+      {
+        "run": 165,
+        "strategy": "young",
+        "deploy_time": 7.558823529411764,
+        "excess_iae": 1.3532718054006034
+      },
+      {
+        "run": 166,
+        "strategy": "young",
+        "deploy_time": 7.558823529411764,
+        "excess_iae": 4.203964740088361
+      },
+      {
+        "run": 167,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": -2.4101701064866825
+      },
+      {
+        "run": 168,
+        "strategy": "young",
+        "deploy_time": 7.558823529411764,
+        "excess_iae": 0.6594957879213599
+      },
+      {
+        "run": 169,
+        "strategy": "young",
+        "deploy_time": 9.573570656174997,
+        "excess_iae": 5.03765258364999
+      },
+      {
+        "run": 170,
+        "strategy": "young",
+        "deploy_time": 22.58823529411766,
+        "excess_iae": -0.6439162794701705
+      },
+      {
+        "run": 171,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": 3.2957526648592523
+      },
+      {
+        "run": 172,
+        "strategy": "young",
+        "deploy_time": 6.38235294117647,
+        "excess_iae": 2.5514460101020546
+      },
+      {
+        "run": 173,
+        "strategy": "young",
+        "deploy_time": 18.46824296766471,
+        "excess_iae": 4.2903193718571115
+      },
+      {
+        "run": 174,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 1.2663741724705062
+      },
+      {
+        "run": 175,
+        "strategy": "young",
+        "deploy_time": 11.588235294117645,
+        "excess_iae": 0.8186149534438538
+      },
+      {
+        "run": 176,
+        "strategy": "young",
+        "deploy_time": 20.490417676282142,
+        "excess_iae": -53.933969902336486
+      },
+      {
+        "run": 177,
+        "strategy": "young",
+        "deploy_time": 9.3099513600847,
+        "excess_iae": 3.00213745033232
+      },
+      {
+        "run": 178,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 0.4725519199127035
+      },
+      {
+        "run": 179,
+        "strategy": "young",
+        "deploy_time": 12.409528772712504,
+        "excess_iae": 0.13693745572237503
+      },
+      {
+        "run": 180,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": 0.4965191360340224
+      },
+      {
+        "run": 181,
+        "strategy": "young",
+        "deploy_time": 17.97058823529412,
+        "excess_iae": 6.743998986967885
+      },
+      {
+        "run": 182,
+        "strategy": "young",
+        "deploy_time": 10.999999999999998,
+        "excess_iae": 2.8576574804564547
+      },
+      {
+        "run": 183,
+        "strategy": "young",
+        "deploy_time": 20.932661748448403,
+        "excess_iae": 9.497803864593916
+      },
+      {
+        "run": 184,
+        "strategy": "young",
+        "deploy_time": 9.323529411764705,
+        "excess_iae": 1.0470045724766015
+      },
+      {
+        "run": 185,
+        "strategy": "young",
+        "deploy_time": 52.20223127015018,
+        "excess_iae": 16.279535999307576
+      },
+      {
+        "run": 186,
+        "strategy": "young",
+        "deploy_time": 13.352941176470585,
+        "excess_iae": 4.945099320936615
+      },
+      {
+        "run": 187,
+        "strategy": "young",
+        "deploy_time": 19.735294117647065,
+        "excess_iae": 4.735411505421338
+      },
+      {
+        "run": 188,
+        "strategy": "young",
+        "deploy_time": 14.529411764705879,
+        "excess_iae": 2.198499141890629
+      },
+      {
+        "run": 189,
+        "strategy": "young",
+        "deploy_time": 13.941176470588232,
+        "excess_iae": 1.1449584342037156
+      },
+      {
+        "run": 190,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 0.3474022773339538
+      },
+      {
+        "run": 191,
+        "strategy": "young",
+        "deploy_time": 27.441613612342056,
+        "excess_iae": 9.348180811516023
+      },
+      {
+        "run": 192,
+        "strategy": "young",
+        "deploy_time": 14.733502208009549,
+        "excess_iae": 2.641297656469318
+      },
+      {
+        "run": 193,
+        "strategy": "young",
+        "deploy_time": 24.600521737691267,
+        "excess_iae": -3.53275589297877
+      },
+      {
+        "run": 194,
+        "strategy": "young",
+        "deploy_time": 14.708994424609608,
+        "excess_iae": 6.0152743093223275
+      },
+      {
+        "run": 195,
+        "strategy": "young",
+        "deploy_time": 15.117647058823525,
+        "excess_iae": 1.3501691630333372
+      },
+      {
+        "run": 196,
+        "strategy": "young",
+        "deploy_time": 16.079354473175368,
+        "excess_iae": 9.609498317694324
+      },
+      {
+        "run": 197,
+        "strategy": "young",
+        "deploy_time": 22.201895574456795,
+        "excess_iae": 7.259680189730526
+      },
+      {
+        "run": 198,
+        "strategy": "young",
+        "deploy_time": 25.83913424328325,
+        "excess_iae": 11.41952335081592
+      },
+      {
+        "run": 199,
+        "strategy": "young",
+        "deploy_time": 18.100164197693424,
+        "excess_iae": 9.065132110944026
+      },
+      {
+        "run": 200,
+        "strategy": "young",
+        "deploy_time": 24.51521530617423,
+        "excess_iae": 5.517036721376716
+      },
+      {
+        "run": 201,
+        "strategy": "young",
+        "deploy_time": 19.184517334286287,
+        "excess_iae": 6.265829593490226
+      },
+      {
+        "run": 202,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 0.21793838065242
+      },
+      {
+        "run": 203,
+        "strategy": "young",
+        "deploy_time": 49.97646912389266,
+        "excess_iae": 11.124099243595406
+      },
+      {
+        "run": 204,
+        "strategy": "young",
+        "deploy_time": 11.588235294117645,
+        "excess_iae": 6.1318975960051025
+      },
+      {
+        "run": 205,
+        "strategy": "young",
+        "deploy_time": 31.827623050341387,
+        "excess_iae": 5.2083074385498715
+      },
+      {
+        "run": 206,
+        "strategy": "young",
+        "deploy_time": 24.596718286623023,
+        "excess_iae": 10.662440244095446
+      },
+      {
+        "run": 207,
+        "strategy": "young",
+        "deploy_time": 11.588235294117645,
+        "excess_iae": 4.460795831850387
+      },
+      {
+        "run": 208,
+        "strategy": "young",
+        "deploy_time": 13.900935495676775,
+        "excess_iae": 1.425224570088881
+      },
+      {
+        "run": 209,
+        "strategy": "young",
+        "deploy_time": 8.735294117647058,
+        "excess_iae": 2.7687693281907944
+      },
+      {
+        "run": 210,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 1.0684887676831814
+      },
+      {
+        "run": 211,
+        "strategy": "young",
+        "deploy_time": 16.96738446556735,
+        "excess_iae": 3.868730480506853
+      },
+      {
+        "run": 212,
+        "strategy": "young",
+        "deploy_time": 12.764705882352938,
+        "excess_iae": 2.7498043374103744
+      },
+      {
+        "run": 213,
+        "strategy": "young",
+        "deploy_time": 19.735294117647065,
+        "excess_iae": 5.3439749622915995
+      },
+      {
+        "run": 214,
+        "strategy": "young",
+        "deploy_time": 32.954631289386704,
+        "excess_iae": 11.628552639692234
+      },
+      {
+        "run": 215,
+        "strategy": "young",
+        "deploy_time": 18.558823529411768,
+        "excess_iae": 5.671045378234377
+      },
+      {
+        "run": 216,
+        "strategy": "young",
+        "deploy_time": 12.101813008542269,
+        "excess_iae": 4.178395155862219
+      },
+      {
+        "run": 217,
+        "strategy": "young",
+        "deploy_time": 34.74986296891881,
+        "excess_iae": 9.115280109176387
+      },
+      {
+        "run": 218,
+        "strategy": "young",
+        "deploy_time": 12.176470588235292,
+        "excess_iae": 1.891379564989153
+      },
+      {
+        "run": 219,
+        "strategy": "young",
+        "deploy_time": 16.676121438271128,
+        "excess_iae": 2.300472950195596
+      },
+      {
+        "run": 220,
+        "strategy": "young",
+        "deploy_time": 17.655729997788224,
+        "excess_iae": -0.3390520862197093
+      },
+      {
+        "run": 221,
+        "strategy": "young",
+        "deploy_time": 28.382352941176496,
+        "excess_iae": 8.361941454848054
+      },
+      {
+        "run": 222,
+        "strategy": "young",
+        "deploy_time": 21.932063475102044,
+        "excess_iae": 4.610350254776886
+      },
+      {
+        "run": 223,
+        "strategy": "young",
+        "deploy_time": 19.735294117647065,
+        "excess_iae": 3.1571753686914477
+      },
+      {
+        "run": 224,
+        "strategy": "young",
+        "deploy_time": 14.529411764705879,
+        "excess_iae": 5.391842380372802
+      },
+      {
+        "run": 225,
+        "strategy": "young",
+        "deploy_time": 15.070692437731056,
+        "excess_iae": 2.8543702773478206
+      },
+      {
+        "run": 226,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": 4.070092571048977
+      },
+      {
+        "run": 227,
+        "strategy": "young",
+        "deploy_time": 12.395955953124817,
+        "excess_iae": 2.0726077744650038
+      },
+      {
+        "run": 228,
+        "strategy": "young",
+        "deploy_time": 26.79346780533824,
+        "excess_iae": 8.765800947154517
+      },
+      {
+        "run": 229,
+        "strategy": "young",
+        "deploy_time": 12.764705882352938,
+        "excess_iae": 7.577637505976001
+      },
+      {
+        "run": 230,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": -6.7471275478144115
+      },
+      {
+        "run": 231,
+        "strategy": "young",
+        "deploy_time": 22.00000000000001,
+        "excess_iae": 9.658749602018986
+      },
+      {
+        "run": 232,
+        "strategy": "young",
+        "deploy_time": 10.321661624095814,
+        "excess_iae": 0.9946971918281786
+      },
+      {
+        "run": 233,
+        "strategy": "young",
+        "deploy_time": 10.999999999999998,
+        "excess_iae": 0.3989501484190594
+      },
+      {
+        "run": 234,
+        "strategy": "young",
+        "deploy_time": 13.941176470588232,
+        "excess_iae": 8.063727758742441
+      },
+      {
+        "run": 235,
+        "strategy": "young",
+        "deploy_time": 22.023016616250796,
+        "excess_iae": 2.9026813041710877
+      },
+      {
+        "run": 236,
+        "strategy": "young",
+        "deploy_time": 9.323529411764705,
+        "excess_iae": 3.144597694589393
+      },
+      {
+        "run": 237,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 0.5643604796038861
+      },
+      {
+        "run": 238,
+        "strategy": "young",
+        "deploy_time": 34.12467785640687,
+        "excess_iae": 9.722756721973848
+      },
+      {
+        "run": 239,
+        "strategy": "young",
+        "deploy_time": 12.764705882352938,
+        "excess_iae": 4.407559584564707
+      },
+      {
+        "run": 240,
+        "strategy": "young",
+        "deploy_time": 15.112114163626108,
+        "excess_iae": 4.259783853252488
+      },
+      {
+        "run": 241,
+        "strategy": "young",
+        "deploy_time": 9.911764705882351,
+        "excess_iae": 3.8593340007635546
+      },
+      {
+        "run": 242,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 1.228790897409028
+      },
+      {
+        "run": 243,
+        "strategy": "young",
+        "deploy_time": 8.147058823529411,
+        "excess_iae": 0.4154773941110612
+      },
+      {
+        "run": 244,
+        "strategy": "young",
+        "deploy_time": 15.209199698584522,
+        "excess_iae": 4.893474581374019
+      },
+      {
+        "run": 245,
+        "strategy": "young",
+        "deploy_time": 9.323529411764705,
+        "excess_iae": 1.5766045152519936
+      },
+      {
+        "run": 246,
+        "strategy": "young",
+        "deploy_time": 9.323529411764705,
+        "excess_iae": 1.641108557673526
+      },
+      {
+        "run": 247,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": 0.16454236943259914
+      },
+      {
+        "run": 248,
+        "strategy": "young",
+        "deploy_time": 14.13771875164249,
+        "excess_iae": 1.9126521420580858
+      },
+      {
+        "run": 249,
+        "strategy": "young",
+        "deploy_time": 6.970588235294117,
+        "excess_iae": 2.1314989319457
+      },
+      {
+        "run": 250,
+        "strategy": "young",
+        "deploy_time": 7.558823529411764,
+        "excess_iae": -0.4244170780598857
+      },
+      {
+        "run": 251,
+        "strategy": "young",
+        "deploy_time": 9.911764705882351,
+        "excess_iae": 2.829555640842006
+      },
+      {
+        "run": 252,
+        "strategy": "young",
+        "deploy_time": 10.366160833017341,
+        "excess_iae": 0.6873074825796834
+      },
+      {
+        "run": 253,
+        "strategy": "young",
+        "deploy_time": 16.643206898447822,
+        "excess_iae": 2.9970564752917523
+      },
+      {
+        "run": 254,
+        "strategy": "young",
+        "deploy_time": 38.77733014868501,
+        "excess_iae": 19.789534191488976
+      },
+      {
+        "run": 255,
+        "strategy": "young",
+        "deploy_time": 12.720015643184158,
+        "excess_iae": 1.7130720839990357
+      },
+      {
+        "run": 256,
+        "strategy": "young",
+        "deploy_time": 23.764705882352956,
+        "excess_iae": 12.536938074840638
+      },
+      {
+        "run": 257,
+        "strategy": "young",
+        "deploy_time": 6.970588235294117,
+        "excess_iae": 2.0842237710613984
+      },
+      {
+        "run": 258,
+        "strategy": "young",
+        "deploy_time": 12.764705882352938,
+        "excess_iae": 5.519596903498993
+      },
+      {
+        "run": 259,
+        "strategy": "young",
+        "deploy_time": 33.00000000000003,
+        "excess_iae": 20.292121318906048
+      },
+      {
+        "run": 260,
+        "strategy": "young",
+        "deploy_time": 12.199175977280946,
+        "excess_iae": 1.0198911397192827
+      },
+      {
+        "run": 261,
+        "strategy": "young",
+        "deploy_time": 8.735294117647058,
+        "excess_iae": 4.730919126898454
+      },
+      {
+        "run": 262,
+        "strategy": "young",
+        "deploy_time": 16.1668643114393,
+        "excess_iae": 5.0697288776561376
+      },
+      {
+        "run": 263,
+        "strategy": "young",
+        "deploy_time": 9.323529411764705,
+        "excess_iae": 48.60474698150749
+      },
+      {
+        "run": 264,
+        "strategy": "young",
+        "deploy_time": 30.51039037070302,
+        "excess_iae": 17.38010860841559
+      },
+      {
+        "run": 265,
+        "strategy": "young",
+        "deploy_time": 7.558823529411764,
+        "excess_iae": 0.2771710858175602
+      },
+      {
+        "run": 266,
+        "strategy": "young",
+        "deploy_time": 20.206521993824225,
+        "excess_iae": 4.435831145031251
+      },
+      {
+        "run": 267,
+        "strategy": "young",
+        "deploy_time": 12.679847346965683,
+        "excess_iae": 3.3477760761286213
+      },
+      {
+        "run": 268,
+        "strategy": "young",
+        "deploy_time": 21.411764705882362,
+        "excess_iae": 6.292721086172643
+      },
+      {
+        "run": 269,
+        "strategy": "young",
+        "deploy_time": 19.745890614876636,
+        "excess_iae": 6.305431570330887
+      },
+      {
+        "run": 270,
+        "strategy": "young",
+        "deploy_time": 6.970588235294117,
+        "excess_iae": 0.9724421909691756
+      },
+      {
+        "run": 271,
+        "strategy": "young",
+        "deploy_time": 5.794117647058823,
+        "excess_iae": -0.3889996254961421
+      },
+      {
+        "run": 272,
+        "strategy": "young",
+        "deploy_time": 32.359254857700094,
+        "excess_iae": 8.723414193629392
+      },
+      {
+        "run": 273,
+        "strategy": "young",
+        "deploy_time": 10.262199173938354,
+        "excess_iae": 2.6946941490207363
+      },
+      {
+        "run": 274,
+        "strategy": "young",
+        "deploy_time": 12.250238527581821,
+        "excess_iae": 2.2629537389957184
+      },
+      {
+        "run": 275,
+        "strategy": "young",
+        "deploy_time": 17.97058823529412,
+        "excess_iae": 6.252246562938373
+      },
+      {
+        "run": 276,
+        "strategy": "young",
+        "deploy_time": 17.38235294117647,
+        "excess_iae": 6.206559365371319
+      },
+      {
+        "run": 277,
+        "strategy": "young",
+        "deploy_time": 12.063641716411244,
+        "excess_iae": 3.6147069655941024
+      },
+      {
+        "run": 278,
+        "strategy": "young",
+        "deploy_time": 10.999999999999998,
+        "excess_iae": 0.7124155795006519
+      },
+      {
+        "run": 279,
+        "strategy": "young",
+        "deploy_time": 39.15090449978188,
+        "excess_iae": 11.159657764952016
+      },
+      {
+        "run": 280,
+        "strategy": "young",
+        "deploy_time": 17.914780272343933,
+        "excess_iae": 5.121688815182024
+      },
+      {
+        "run": 281,
+        "strategy": "young",
+        "deploy_time": 20.323529411764714,
+        "excess_iae": 6.520404617704354
+      },
+      {
+        "run": 282,
+        "strategy": "young",
+        "deploy_time": 10.999999999999998,
+        "excess_iae": 2.2945836098296404
+      },
+      {
+        "run": 283,
+        "strategy": "young",
+        "deploy_time": 17.324624525848908,
+        "excess_iae": 3.3561970870468585
+      },
+      {
+        "run": 284,
+        "strategy": "young",
+        "deploy_time": 7.558823529411764,
+        "excess_iae": 2.768988069498877
+      },
+      {
+        "run": 285,
+        "strategy": "young",
+        "deploy_time": 74.93654778541315,
+        "excess_iae": 16.75734225224723
+      },
+      {
+        "run": 286,
+        "strategy": "young",
+        "deploy_time": 11.588235294117645,
+        "excess_iae": 6.850153254245615
+      },
+      {
+        "run": 287,
+        "strategy": "young",
+        "deploy_time": 14.608630989725643,
+        "excess_iae": 1.7548701019930757
+      },
+      {
+        "run": 288,
+        "strategy": "young",
+        "deploy_time": 7.558823529411764,
+        "excess_iae": 3.078260283529856
+      },
+      {
+        "run": 289,
+        "strategy": "young",
+        "deploy_time": 15.693888253069925,
+        "excess_iae": 9.647221490644052
+      },
+      {
+        "run": 290,
+        "strategy": "young",
+        "deploy_time": 23.554256074345496,
+        "excess_iae": 5.062271335378833
+      },
+      {
+        "run": 291,
+        "strategy": "young",
+        "deploy_time": 14.167482997197556,
+        "excess_iae": -0.07498131406399366
+      },
+      {
+        "run": 292,
+        "strategy": "young",
+        "deploy_time": 20.221748802310167,
+        "excess_iae": -4.372670413317557
+      },
+      {
+        "run": 293,
+        "strategy": "young",
+        "deploy_time": 15.117647058823525,
+        "excess_iae": 3.4422605609962282
+      },
+      {
+        "run": 294,
+        "strategy": "young",
+        "deploy_time": 17.644981865197153,
+        "excess_iae": 5.093719843346761
+      },
+      {
+        "run": 295,
+        "strategy": "young",
+        "deploy_time": 14.529411764705879,
+        "excess_iae": 0.7960148829694464
+      },
+      {
+        "run": 296,
+        "strategy": "young",
+        "deploy_time": 8.437505750370665,
+        "excess_iae": 3.666370524176845
+      },
+      {
+        "run": 297,
+        "strategy": "young",
+        "deploy_time": 25.243912448509473,
+        "excess_iae": 4.733502708961769
+      },
+      {
+        "run": 298,
+        "strategy": "young",
+        "deploy_time": 14.767607409481306,
+        "excess_iae": -1.7003437145839495
+      },
+      {
+        "run": 299,
+        "strategy": "young",
+        "deploy_time": 15.854413406382385,
+        "excess_iae": 5.249663034796222
+      }
+    ]
+  },
+  "id": "GC-11",
+  "title": "Ré-optimisation après un changement du procédé",
+  "domain": "GC",
+  "case": "pannes",
+  "objective": "Évaluer le scénario complet de l'article : le procédé change, l'ancienne loi se dégrade, GP ré-optimise la loi sur une CVM qui tombe en panne ; mesurer le temps jusqu'au déploiement et l'erreur de suivi cumulée, avec et sans checkpoint.",
+  "measures": "θ ancienne / nouvelle loi, temps CVM, erreur de suivi supplémentaire, gains appariés",
+  "origin": "nouveau",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 434.4,
+  "finished": "2026-12-19T12:58:21"
+}

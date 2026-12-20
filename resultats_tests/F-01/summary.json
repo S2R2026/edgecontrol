@@ -1,0 +1,86 @@
+{
+  "headline": "coût médian GP 785 évaluations (9.8 s CVM) ; au-delà de ×2 : GP-MCR",
+  "verdict": "OK",
+  "cost_ratio": {
+    "standard": 1.0,
+    "memetic": 1.6114649681528663,
+    "rl": 0.9426751592356688,
+    "cbl": 0.9713375796178344,
+    "memetic_rl": 1.0,
+    "memetic_cbl": 1.4394904458598725,
+    "cbl_rl": 1.085987261146497,
+    "hybrid": 2.3089171974522293
+  },
+  "markdown": "Réanalyse de B-01 (médianes). Temps CVM simulé = évaluations × 0.0125 s (25 MI sur 2 000 MIPS) ; temps réel mesuré sur cette machine.\n\n| Configuration | Évaluations | Rapport à GP | Temps CVM (s) | Temps réel (s) | Part DE | Générations |\n|---|---|---|---|---|---|---|\n| GP | 785 | ×1.00 | 9.8 | 4.95 | 0 % | 16 |\n| GP-M | 1265 | ×1.61 | 15.8 | 8.42 | 32 % | 18 |\n| GP-R | 740 | ×0.94 | 9.2 | 4.63 | 0 % | 15 |\n| GP-C | 762 | ×0.97 | 9.5 | 5.23 | 0 % | 16 |\n| GP-MR | 785 | ×1.00 | 9.8 | 4.77 | 40 % | 14 |\n| GP-MC | 1130 | ×1.44 | 14.1 | 7.77 | 42 % | 13 |\n| GP-CR | 852 | ×1.09 | 10.7 | 5.98 | 0 % | 18 |\n| GP-MCR | 1812 | ×2.31 | 22.7 | 11.22 | 34 % | 18 |",
+  "plot": {
+    "kind": "bars",
+    "title": "Coût de calcul par configuration (médianes)",
+    "panels": [
+      {
+        "title": "Évaluations de θ",
+        "categories": [
+          "GP",
+          "GP-M",
+          "GP-R",
+          "GP-C",
+          "GP-MR",
+          "GP-MC",
+          "GP-CR",
+          "GP-MCR"
+        ],
+        "ylabel": "évaluations",
+        "hline": 1570.0,
+        "hlabel": "×2 GP",
+        "series": {
+          "évaluations": {
+            "values": [
+              785.0,
+              1265.0,
+              740.0,
+              762.5,
+              785.0,
+              1130.0,
+              852.5,
+              1812.5
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "id": "F-01",
+  "title": "Coût de calcul des variantes",
+  "domain": "F",
+  "case": "mesure",
+  "objective": "Chiffrer le prix des enrichissements : évaluations, temps réel et temps CVM simulé par run, part des évaluations consommées par la DE, surcoût relatif à GP.",
+  "measures": "évaluations, temps réel (s), temps CVM simulé (s), part DE (%), surcoût (%)",
+  "origin": "réanalyse de B-01",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 0.0,
+  "finished": "2026-12-12T15:29:22"
+}

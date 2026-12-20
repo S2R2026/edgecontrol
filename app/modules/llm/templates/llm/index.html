@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}LLM{% endblock %}
+{% block content %}
+<h1>Modèles de langage</h1>
+<p class="sub">Choisissez le LLM utilisé par vos agents et par la recherche guidée. Les clés API sont chiffrées en SVM et ne sont jamais réaffichées. Le simulateur local fonctionne sans clé ni réseau.</p>
+
+<div class="table-wrap"><table>
+  <tr><th>Nom</th><th>Fournisseur</th><th>Modèle</th><th class="num">Température</th><th>Clé</th><th></th></tr>
+  <tr><td>Simulateur local <span class="muted">(par défaut)</span></td><td>local_sim</td><td>expert-rules-v1</td><td class="num">0</td><td class="muted">—</td>
+    <td><form method="post" action="{{ url_for('llm.test') }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small ghost">Tester</button></form></td></tr>
+  {% for c in configs %}
+  <tr><td>{{ c.name }}</td><td>{{ c.provider }}</td><td><code>{{ c.model }}</code></td><td class="num">{{ c.temperature }}</td>
+    <td class="muted">{{ 'enregistrée' if c.api_key_enc else '—' }}</td>
+    <td class="actions">
+      <form method="post" action="{{ url_for('llm.test') }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="config_id" value="{{ c.id }}"><button class="btn small ghost">Tester</button></form>
+      <a class="btn small ghost" href="{{ url_for('llm.edit', config_id=c.id) }}">Modifier</a>
+      <form method="post" action="{{ url_for('llm.delete', config_id=c.id) }}" class="inline" onsubmit="return confirm('Supprimer ?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small danger">Supprimer</button></form>
+    </td></tr>
+  {% endfor %}
+</table></div>
+
+<h2>{{ 'Modifier « ' ~ edit.name ~ ' »' if edit else 'Ajouter un LLM' }}</h2>
+<form method="post" action="{{ url_for('llm.edit', config_id=edit.id) if edit else url_for('llm.create') }}" class="stack card">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="row">
+    <div><label>Nom</label><input name="name" value="{{ edit.name if edit else '' }}" placeholder="Claude pour mes agents"></div>
+    <div><label>Fournisseur</label><select name="provider" id="prov">
+      {% for name, p in providers %}<option value="{{ name }}" data-models="{{ p.suggested_models|join(',') }}" data-url="{{ p.default_base_url }}" data-help="{{ p.help }}" {{ 'selected' if edit and edit.provider == name }}>{{ p.label }}</option>{% endfor %}
+    </select></div>
+    <div><label>Modèle</label><input name="model" id="model" list="models" value="{{ edit.model if edit else '' }}"><datalist id="models"></datalist></div>
+  </div>
+  <p class="muted" id="prov-help"></p>
+  <div class="row">
+    <div><label>URL de base (facultatif)</label><input name="base_url" id="base_url" value="{{ edit.base_url or '' if edit else '' }}"></div>
+    <div><label>Clé API {{ '(laisser vide pour conserver)' if edit else '' }}</label><input name="api_key" type="password" autocomplete="off"></div>
+  </div>
+  <div class="row">
+    <div><label>Température</label><input name="temperature" type="number" step="0.05" min="0" max="2" value="{{ edit.temperature if edit else 0.2 }}"></div>
+    <div><label>Jetons max</label><input name="max_tokens" type="number" min="64" value="{{ edit.max_tokens if edit else 1024 }}"></div>
+    <div><label>Délai max (s)</label><input name="timeout_s" type="number" min="5" value="{{ edit.timeout_s if edit else 60 }}"></div>
+  </div>
+  <p><button class="btn">Enregistrer</button></p>
+</form>
+
+{% if calls %}
+<h2>Derniers appels</h2>
+<div class="table-wrap"><table>
+  <tr><th>Date</th><th>Modèle</th><th>Usage</th><th class="num">Latence</th><th>Statut</th></tr>
+  {% for c in calls %}<tr><td class="muted">{{ c.created_at }}</td><td><code>{{ c.model }}</code></td><td>{{ c.purpose or '—' }}</td>
+    <td class="num">{{ c.latency_ms }} ms</td><td>{% if c.ok %}<span class="badge done">ok</span>{% else %}<span class="badge failed" title="{{ c.error }}">erreur</span>{% endif %}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+  const prov = document.getElementById('prov');
+  function sync() {
+    const o = prov.selectedOptions[0];
+    document.getElementById('models').innerHTML = o.dataset.models.split(',').filter(Boolean).map(m => `<option value="${m}">`).join('');
+    document.getElementById('prov-help').textContent = o.dataset.help;
+    document.getElementById('base_url').placeholder = o.dataset.url || '';
+    const model = document.getElementById('model');
+    if (!model.value) model.placeholder = o.dataset.models.split(',')[0] || '';
+  }
+  prov.addEventListener('change', sync); sync();
+</script>
+{% endblock %}

@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Modifier' if pipeline else 'Nouveau' }} pipeline{% endblock %}
+{% block content %}
+<h1>{{ 'Modifier le pipeline' if pipeline else 'Nouveau pipeline' }}</h1>
+<p class="sub">Composez les étapes dans l'ordre d'exécution. Les agents (phase <em>plan</em>) peuvent modifier ce qui suit : algorithmes, CVM, ε, checkpoints. Les valeurs saisies ici servent de plan initial.</p>
+
+<form method="post" id="pform" class="stack">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="definition" id="definition">
+  <div class="card">
+    <div class="row">
+      <div><label>Nom</label><input name="name" value="{{ name }}" required></div>
+      <div><label>Plant</label><select name="plant_id" required>
+        {% for p in plants %}<option value="{{ p.id }}" {{ 'selected' if p.id == plant_id }}>{{ p.name }} ({{ p.dynamics }})</option>{% endfor %}</select></div>
+    </div>
+  </div>
+
+  <h2>Flux</h2>
+  <div class="flow" id="flow"></div>
+
+  <h2>Étapes</h2>
+  <div id="stages"></div>
+
+  <div class="card add-bar">
+    <strong>Ajouter une étape :</strong>
+    <span id="adders" class="actions"></span>
+  </div>
+  {% if not agents %}<p class="muted">Astuce : créez un <a href="{{ url_for('agents.index') }}">agent</a> pour ajouter des étapes Agent LLM.</p>{% endif %}
+
+  <p class="actions">
+    <button class="btn">Enregistrer</button>
+    <button class="btn ghost" name="then_run" value="1">Enregistrer et exécuter</button>
+  </p>
+</form>
+{% endblock %}
+{% block scripts %}
+{% include "pipelines/_flow.html" %}
+<script>
+const TYPES = {{ stage_types|tojson }};
+const ALGOS = {{ algorithms|tojson }};
+const CTX = {agents: {{ agents|tojson }}, cvms: {{ cvms|tojson }}, llms: {{ llms|tojson }}};
+let def = {{ (definition or {'stages': []})|tojson }};
+let active = 0;
+
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (text != null) e.textContent = text; return e; };
+const opt = (value, label, sel) => { const o = el('option', {value}, label); if (sel) o.selected = true; return o; };
+
+function defaults(type) {
+  const cfg = {};
+  TYPES[type].fields.forEach(f => cfg[f.name] = JSON.parse(JSON.stringify(f.default)));
+  if (type === 'agent' && CTX.agents.length) cfg.agent_id = CTX.agents[0].id;
+  return cfg;
+}
+
+function input(f, value, onchange) {
+  let i;
+  if (f.kind === 'choice' || f.kind === 'agent' || f.kind === 'cvm' || f.kind === 'llm') {
+    i = el('select');
+    if (f.kind === 'choice') f.choices.forEach(c => i.appendChild(opt(c, c, c === value)));
+    if (f.kind === 'agent') { i.appendChild(opt('', '— choisir —')); CTX.agents.forEach(a => i.appendChild(opt(a.id, `${a.name} (${a.autonomy})`, a.id === value))); }
+    if (f.kind === 'cvm') { i.appendChild(opt('', '—')); CTX.cvms.forEach(c => i.appendChild(opt(c.id, `${c.name} — ${c.mips} MIPS`, c.id === value))); }
+    if (f.kind === 'llm') { i.appendChild(opt('', 'Simulateur local')); CTX.llms.forEach(c => i.appendChild(opt(c.id, `${c.name} — ${c.model}`, c.id === value))); }
+    i.addEventListener('change', () => onchange(['agent', 'cvm', 'llm'].includes(f.kind) ? (i.value ? +i.value : null) : i.value));
+  } else if (f.kind === 'bool') {
+    i = el('input', {type: 'checkbox'}); i.checked = !!value;
+    i.addEventListener('change', () => onchange(i.checked));
+  } else {
+    i = el('input', {type: 'number', step: 'any'}); i.value = value;
+    if (f.min != null) i.min = f.min; if (f.max != null) i.max = f.max;
+    i.addEventListener('input', () => onchange(i.value === '' ? null : +i.value));
+  }
+  return i;
+}
+
+function algoEditor(cfg, redraw) {
+  const box = el('div', {class: 'algo-list'});
+  (cfg.algorithms || []).forEach((a, k) => {
+    const row = el('div', {class: 'algo-row'});
+    const head = el('div', {class: 'actions'});
+    const sel = el('select');
+    Object.entries(ALGOS).forEach(([n, d]) => sel.appendChild(opt(n, d.label, n === a.name)));
+    sel.addEventListener('change', () => { a.name = sel.value; a.params = {}; renderStages(); });
+    const rm = el('button', {type: 'button', class: 'btn small danger'}, 'Retirer');
+    rm.addEventListener('click', () => { cfg.algorithms.splice(k, 1); renderStages(); });
+    head.append(sel, rm);
+    const desc = el('p', {class: 'muted'}, ALGOS[a.name].description);
+    const grid = el('div', {class: 'row'});
+    a.params = a.params || {};
+    ALGOS[a.name].params.forEach(p => {
+      const cell = el('div');
+      cell.appendChild(el('label', {title: p.help || ''}, p.name));
+      const f = {kind: p.kind === 'int' || p.kind === 'float' ? 'number' : p.kind, choices: p.choices, min: p.min, max: p.max};
+      cell.appendChild(input(f, a.params[p.name] ?? p.default, v => { a.params[p.name] = v; redraw(); }));
+      grid.appendChild(cell);
+    });
+    row.append(head, desc, grid);
+    box.appendChild(row);
+  });
+  const add = el('button', {type: 'button', class: 'btn small ghost'}, '+ algorithme');
+  add.addEventListener('click', () => { cfg.algorithms.push({name: Object.keys(ALGOS)[0], params: {}}); renderStages(); });
+  box.appendChild(add);
+  return box;
+}
+
+function renderFlow() {
+  drawFlow(document.getElementById('flow'), def.stages, null, TYPES, {...CTX, active, onClick: i => {
+    active = i; renderFlow(); document.getElementById('stage-' + i).scrollIntoView({behavior: 'smooth', block: 'center'});
+  }});
+  document.getElementById('definition').value = JSON.stringify(def);
+}
+
+function renderStages() {
+  const root = document.getElementById('stages');
+  root.innerHTML = '';
+  def.stages.forEach((s, i) => {
+    const t = TYPES[s.type];
+    const card = el('fieldset', {id: 'stage-' + i, class: 'stage-card'});
+    const lg = el('legend'); lg.append(el('span', {class: 'flow-ic'}, STAGE_ICON[s.type]), ' ' + (i + 1) + '. ' + t.label);
+    card.appendChild(lg);
+    const tools = el('div', {class: 'actions stage-tools'});
+    [['↑', -1], ['↓', 1]].forEach(([lbl, d]) => {
+      const b = el('button', {type: 'button', class: 'btn small ghost'}, lbl);
+      b.disabled = (i + d < 0) || (i + d >= def.stages.length);
+      b.addEventListener('click', () => { const x = def.stages.splice(i, 1)[0]; def.stages.splice(i + d, 0, x); active = i + d; renderStages(); });
+      tools.appendChild(b);
+    });
+    const del = el('button', {type: 'button', class: 'btn small danger'}, 'Supprimer');
+    del.addEventListener('click', () => { def.stages.splice(i, 1); active = Math.max(0, i - 1); renderStages(); });
+    tools.appendChild(del);
+    card.appendChild(tools);
+    card.appendChild(el('p', {class: 'muted'}, t.description));
+    s.config = s.config || {};
+    const grid = el('div', {class: 'row'});
+    t.fields.forEach(f => {
+      if (f.kind === 'algorithms') return;
+      const cell = el('div');
+      cell.appendChild(el('label', {}, f.label));
+      cell.appendChild(input(f, s.config[f.name] ?? f.default, v => { s.config[f.name] = v; renderFlow(); }));
+      grid.appendChild(cell);
+    });
+    if (t.fields.some(f => f.kind !== 'algorithms')) card.appendChild(grid);
+    if (t.fields.some(f => f.kind === 'algorithms')) {
+      s.config.algorithms = s.config.algorithms || [];
+      card.appendChild(el('label', {}, 'Algorithmes exécutés puis comparés'));
+      card.appendChild(algoEditor(s.config, renderFlow));
+    }
+    card.addEventListener('focusin', () => { if (active !== i) { active = i; renderFlow(); } });
+    root.appendChild(card);
+  });
+  renderFlow();
+}
+
+const adders = document.getElementById('adders');
+Object.entries(TYPES).forEach(([type, t]) => {
+  const b = el('button', {type: 'button', class: 'btn small ghost'}, '+ ' + t.label);
+  if (type === 'agent' && !CTX.agents.length) b.disabled = true;
+  b.addEventListener('click', () => {
+    const at = type === 'deploy' ? def.stages.length : Math.min(active + 1, def.stages.length);
+    def.stages.splice(at, 0, {type, config: defaults(type)});
+    active = at; renderStages();
+  });
+  adders.appendChild(b);
+});
+document.getElementById('pform').addEventListener('submit', () => document.getElementById('definition').value = JSON.stringify(def));
+renderStages();
+</script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Agents{% endblock %}
+{% block content %}
+<h1>Agents</h1>
+<p class="sub">Un agent utilise un LLM pour planifier une exécution (algorithmes, CVM, objectif, checkpoints, lois de départ) ou en réviser les résultats. Son comportement est réglé par son rôle, son objectif, son autonomie et les outils autorisés.</p>
+
+{% if agents %}
+<div class="table-wrap"><table>
+  <tr><th>Nom</th><th>LLM</th><th>Rôle</th><th>Objectif</th><th>Autonomie</th><th>Outils</th><th></th></tr>
+  {% for a in agents %}
+  <tr><td>{{ a.name }}</td><td>{{ a.llm_name or 'Simulateur local' }}</td><td>{{ a.role }}</td><td>{{ a.objective }}</td>
+    <td><span class="badge {{ 'done' if a.autonomy == 'autonomous' else ('interrupted' if a.autonomy == 'advisor' else 'running') }}">{{ a.autonomy }}</span></td>
+    <td class="muted">{{ a.tools|fromjson|join(', ') }}</td>
+    <td class="actions">
+      <a class="btn small ghost" href="{{ url_for('agents.edit', agent_id=a.id) }}">Modifier</a>
+      <form method="post" action="{{ url_for('agents.delete', agent_id=a.id) }}" class="inline" onsubmit="return confirm('Supprimer ?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small danger">Supprimer</button></form>
+    </td></tr>
+  {% endfor %}
+</table></div>
+
+<h2>Essayer un agent</h2>
+<form method="post" class="card stack" id="tryform" action="">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="row">
+    <div><label>Agent</label><select id="try-agent">{% for a in agents %}<option value="{{ url_for('agents.try_agent', agent_id=a.id) }}">{{ a.name }}</option>{% endfor %}</select></div>
+    <div><label>Plant</label><select name="plant_id">{% for p in plants %}<option value="{{ p.id }}">{{ p.name }} ({{ p.dynamics }})</option>{% endfor %}</select></div>
+    <div><label>Phase</label><select name="phase"><option value="plan">plan (avant les algorithmes)</option></select></div>
+  </div>
+  <p><button class="btn" {{ 'disabled' if not plants }}>Lancer à blanc</button> <span class="muted">{{ "Enregistrez d'abord un plant." if not plants }}</span></p>
+</form>
+{% endif %}
+
+<h2>{{ 'Modifier « ' ~ edit.name ~ ' »' if edit else 'Nouvel agent' }}</h2>
+<form method="post" action="{{ url_for('agents.save', agent_id=edit.id) if edit else url_for('agents.save') }}" class="stack">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <fieldset><legend>Identité et modèle</legend>
+    <div class="row">
+      <div><label>Nom</label><input name="name" required value="{{ edit.name if edit else 'Planificateur' }}"></div>
+      <div><label>LLM</label><select name="llm_config_id"><option value="">Simulateur local (hors-ligne)</option>
+        {% for l in llms %}<option value="{{ l.id }}" {{ 'selected' if edit and edit.llm_config_id == l.id }}>{{ l.name }} — {{ l.model }}</option>{% endfor %}</select></div>
+      <div><label>Rôle</label><select name="role" id="role">{% for r in roles %}<option {{ 'selected' if edit and edit.role == r }}>{{ r }}</option>{% endfor %}</select></div>
+    </div>
+  </fieldset>
+  <fieldset><legend>Comportement</legend>
+    <div class="row">
+      <div><label>Objectif</label><select name="objective">{% for o in objectives %}<option {{ 'selected' if edit and edit.objective == o }}>{{ o }}</option>{% endfor %}</select></div>
+      <div><label>Autonomie</label><select name="autonomy">{% for o in autonomies %}<option {{ 'selected' if (edit and edit.autonomy == o) or (not edit and o == 'supervised') }}>{{ o }}</option>{% endfor %}</select></div>
+      <div><label>Étapes max par phase</label><input name="max_steps" type="number" min="1" max="30" value="{{ edit.max_steps if edit else 10 }}"></div>
+      <div><label>Relances max (révision)</label><input name="max_rounds" type="number" min="0" max="5" value="{{ edit.max_rounds if edit else 1 }}"></div>
+    </div>
+    <p class="muted"><strong>advisor</strong> : propose sans rien appliquer · <strong>supervised</strong> : applique dans des limites strictes (60 itérations, 3 algorithmes, 1 relance) · <strong>autonomous</strong> : limites larges (300 itérations, 5 algorithmes, 5 relances).</p>
+    <label>Consignes supplémentaires (ajoutées au prompt système)</label>
+    <input name="instructions" value="{{ edit.instructions or '' if edit else '' }}" placeholder="Ex. : privilégie toujours un PID ; évite la CVM-3.">
+  </fieldset>
+  <fieldset><legend>Outils autorisés</legend>
+    <p class="muted">Préréglages : {% for r in roles %}<a href="#" class="preset" data-tools="{{ presets[r]|join(',') }}">{{ r }}</a>{{ ' · ' if not loop.last }}{% endfor %}</p>
+    <div class="grid">
+    {% for t in tools %}
+      <label class="tool-opt"><input type="checkbox" name="tools" value="{{ t.name }}" {{ 'checked' if t.name in edit_tools }}>
+        <code>{{ t.name }}</code> {% if t.writes %}<span class="badge interrupted">écrit</span>{% endif %}<br><span class="muted">{{ t.description }}</span>
+        <br><span class="muted">phases : {{ t.phases|join(', ') }}</span></label>
+    {% endfor %}
+    </div>
+  </fieldset>
+  <button class="btn">Enregistrer l'agent</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.querySelectorAll('.preset').forEach(a => a.addEventListener('click', ev => {
+    ev.preventDefault();
+    const set = new Set(a.dataset.tools.split(','));
+    document.querySelectorAll('input[name=tools]').forEach(c => c.checked = set.has(c.value));
+  }));
+  const tf = document.getElementById('tryform'), ta = document.getElementById('try-agent');
+  if (tf) tf.addEventListener('submit', () => tf.action = ta.value);
+</script>
+{% endblock %}

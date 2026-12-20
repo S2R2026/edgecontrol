@@ -1,0 +1,278 @@
+{
+  "headline": "θ : GP initialisé avec PID-DE 0.0779 ± 0.0000 (≤ PID-DE pour 30/30 graines) ; chatter sous bruit : PID-DE 267 → 40 (saturé + filtré), GP 7",
+  "verdict": "OK",
+  "markdown": "Saturation ±3.72 : borne de la loi GP (21). Dérivée filtrée : passe-bas du 1er ordre, constante de temps 0.1 s. Les PID saturés sont ré-optimisés par évolution différentielle dans ces conditions. Bruit de mesure 0,1 : moyenne sur 20 graines.\n\n| Loi | θ | IAE | Dépassement (%) | Erreur finale | Énergie | Chatter (bruit 0,1) | Énergie (bruit 0,1) |\n|---|---|---|---|---|---|---|---|\n| PID-DE (article, non saturé) | 0.0779 ± 0.0000 | 0.67 ± 0.00 | 0.36 ± 0.00 | 0.0049 ± 0.0000 | 43.75 ± 0.00 | 267.19 ± 0.00 | 1092.38 ± 0.00 |\n| PID-DE saturé ±3.72 | 0.0821 ± 0.0000 | 0.79 ± 0.00 | 0.80 ± 0.05 | 0.0070 ± 0.0001 | 38.83 ± 0.01 | 72.45 ± 0.02 | 113.99 ± 0.04 |\n| PID-DE saturé ±3.72 + dérivée filtrée | 0.0826 ± 0.0000 | 0.70 ± 0.00 | 1.37 ± 0.10 | 0.0011 ± 0.0000 | 39.48 ± 0.02 | 40.17 ± 0.04 | 69.73 ± 0.09 |\n| GP | 0.1191 ± 0.0131 | 1.93 ± 0.28 | 14.73 ± 5.00 | 0.1170 ± 0.0325 | 31.50 ± 2.53 | 7.37 ± 3.53 | 45.82 ± 27.41 |\n| GP initialisé avec PID-DE | 0.0779 ± 0.0000 | 0.67 ± 0.00 | 0.36 ± 0.00 | 0.0049 ± 0.0000 | 43.75 ± 0.00 | 267.19 ± 0.00 | 1092.38 ± 0.00 |",
+  "plot": {
+    "kind": "bars",
+    "stats": {
+      "PID-DE (article, non saturé)": {
+        "theta": {
+          "mean": 0.0778892193098995,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "iae": {
+          "mean": 0.66829,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "overshoot": {
+          "mean": 0.35504,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "steady_error": {
+          "mean": 0.00488,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "energy": {
+          "mean": 43.75024,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "chatter_noise": {
+          "mean": 267.1900408921309,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "energy_noise": {
+          "mean": 1092.3809715,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        }
+      },
+      "PID-DE saturé ±3.72": {
+        "theta": {
+          "mean": 0.08207635933751505,
+          "sd": 7.598990305738125e-07,
+          "ci95": 2.7192637577476887e-07,
+          "n": 30
+        },
+        "iae": {
+          "mean": 0.791704,
+          "sd": 0.004713946000597769,
+          "ci95": 0.0016868639121339242,
+          "n": 30
+        },
+        "overshoot": {
+          "mean": 0.7990883333333334,
+          "sd": 0.127109626485968,
+          "ci95": 0.04548559567224825,
+          "n": 30
+        },
+        "steady_error": {
+          "mean": 0.007029,
+          "sd": 0.00026290617180358056,
+          "ci95": 9.407976532537784e-05,
+          "n": 30
+        },
+        "energy": {
+          "mean": 38.834461000000005,
+          "sd": 0.036087482723381206,
+          "ci95": 0.012913739843033583,
+          "n": 30
+        },
+        "chatter_noise": {
+          "mean": 72.45147527804484,
+          "sd": 0.06974888456452678,
+          "ci95": 0.02495931779205261,
+          "n": 30
+        },
+        "energy_noise": {
+          "mean": 113.98829096666667,
+          "sd": 0.12128992009749641,
+          "ci95": 0.04340304048712668,
+          "n": 30
+        }
+      },
+      "PID-DE saturé ±3.72 + dérivée filtrée": {
+        "theta": {
+          "mean": 0.08260307401843482,
+          "sd": 1.695740194794845e-06,
+          "ci95": 6.068128354867961e-07,
+          "n": 30
+        },
+        "iae": {
+          "mean": 0.704371,
+          "sd": 0.004743189927638923,
+          "ci95": 0.0016973287170274347,
+          "n": 30
+        },
+        "overshoot": {
+          "mean": 1.3721003333333333,
+          "sd": 0.2730387591594522,
+          "ci95": 0.09770566514370348,
+          "n": 30
+        },
+        "steady_error": {
+          "mean": 0.001068,
+          "sd": 8.138457025666518e-05,
+          "ci95": 2.9123094442127156e-05,
+          "n": 30
+        },
+        "energy": {
+          "mean": 39.47687033333333,
+          "sd": 0.06060174752705873,
+          "ci95": 0.02168605684127128,
+          "n": 30
+        },
+        "chatter_noise": {
+          "mean": 40.17135847915399,
+          "sd": 0.11906630113062891,
+          "ci95": 0.042607328659059564,
+          "n": 30
+        },
+        "energy_noise": {
+          "mean": 69.72904116666668,
+          "sd": 0.24312944595205863,
+          "ci95": 0.08700275486856139,
+          "n": 30
+        }
+      },
+      "GP": {
+        "theta": {
+          "mean": 0.1191062725879816,
+          "sd": 0.03656447161946024,
+          "ci95": 0.013084428127367407,
+          "n": 30
+        },
+        "iae": {
+          "mean": 1.9349033333333334,
+          "sd": 0.7819124278214341,
+          "ci95": 0.27980376881146724,
+          "n": 30
+        },
+        "overshoot": {
+          "mean": 14.726592666666667,
+          "sd": 13.961576855105841,
+          "ci95": 4.996086113497223,
+          "n": 30
+        },
+        "steady_error": {
+          "mean": 0.11695166666666666,
+          "sd": 0.09080579159272612,
+          "ci95": 0.032494435199533385,
+          "n": 30
+        },
+        "energy": {
+          "mean": 31.502668333333336,
+          "sd": 7.079438994905371,
+          "ci95": 2.53334470890103,
+          "n": 30
+        },
+        "chatter_noise": {
+          "mean": 7.3657906283252625,
+          "sd": 9.868624725585208,
+          "ci95": 3.5314420041874155,
+          "n": 30
+        },
+        "energy_noise": {
+          "mean": 45.81553868333333,
+          "sd": 76.60685998601556,
+          "ci95": 27.41341277900067,
+          "n": 30
+        }
+      },
+      "GP initialisé avec PID-DE": {
+        "theta": {
+          "mean": 0.0778892193098995,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "iae": {
+          "mean": 0.66829,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "overshoot": {
+          "mean": 0.35504,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "steady_error": {
+          "mean": 0.00488,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "energy": {
+          "mean": 43.75024,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "chatter_noise": {
+          "mean": 267.1900408921309,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        },
+        "energy_noise": {
+          "mean": 1092.3809715,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 30
+        }
+      }
+    },
+    "groups": [
+      "PID-DE (article, non saturé)",
+      "PID-DE saturé ±3.72",
+      "PID-DE saturé ±3.72 + dérivée filtrée",
+      "GP",
+      "GP initialisé avec PID-DE"
+    ],
+    "metrics": [
+      "theta",
+      "steady_error",
+      "chatter_noise",
+      "energy_noise"
+    ]
+  },
+  "id": "GP-06",
+  "title": "Comparaison équitable GP / PID",
+  "domain": "GP",
+  "case": "normal",
+  "objective": "Rendre la comparaison défendable : saturer les PID dans la plage de la loi GP, filtrer leur dérivée, et initialiser GP avec la loi PID-DE pour voir si GP peut l'améliorer.",
+  "measures": "θ, IAE, dépassement, erreur finale, énergie ; chatter et énergie sous bruit 0,1",
+  "origin": "nouveau",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 46.3,
+  "finished": "2026-12-12T07:28:05"
+}

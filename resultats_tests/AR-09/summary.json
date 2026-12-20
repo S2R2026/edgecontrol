@@ -1,0 +1,177 @@
+{
+  "headline": "12/12 valeurs de l'article reproduites à la précision publiée, 0 à moins de 1 %, 0 en écart",
+  "verdict": "REPRODUIT",
+  "comparison": [
+    {
+      "élément": "η = 0, φc = 10",
+      "grandeur": "H(K*) (s)",
+      "article": 40.0,
+      "campagne": 40.0,
+      "écart": 0.0,
+      "écart (%)": 0.0,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "η = 0, φc = 10",
+      "grandeur": "MC (s)",
+      "article": 30.0,
+      "campagne": 30.0,
+      "écart": 0.0,
+      "écart (%)": 0.0,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "η = 0, φc = 10",
+      "grandeur": "ΔH (s)",
+      "article": -10.0,
+      "campagne": -10.0,
+      "écart": 0.0,
+      "écart (%)": -0.0,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "η = 0,01, φc = 10",
+      "grandeur": "H(K*) (s)",
+      "article": 49.5,
+      "campagne": 49.5022,
+      "écart": 0.0022,
+      "écart (%)": 0.0,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "η = 0,01, φc = 10",
+      "grandeur": "MC (s)",
+      "article": 35.7,
+      "campagne": 35.6977,
+      "écart": -0.0023,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "η = 0,01, φc = 10",
+      "grandeur": "ΔH (s)",
+      "article": -13.8,
+      "campagne": -13.8,
+      "écart": 0.0,
+      "écart (%)": -0.0,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "η = 0,05, p = 0,9",
+      "grandeur": "H(K*) (s)",
+      "article": 39.08,
+      "campagne": 39.0779,
+      "écart": -0.0021,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "η = 0,05, p = 0,9",
+      "grandeur": "MC (s)",
+      "article": 42.63,
+      "campagne": 42.6331,
+      "écart": 0.0031,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "η = 0,05, p = 0,9",
+      "grandeur": "ΔH (s)",
+      "article": 3.55,
+      "campagne": 3.55,
+      "écart": 0.0,
+      "écart (%)": 0.0,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "η = 0,05, p = 0",
+      "grandeur": "H(K*) (s)",
+      "article": 41.63,
+      "campagne": 41.6326,
+      "écart": 0.0026,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "η = 0,05, p = 0",
+      "grandeur": "MC (s)",
+      "article": 93.03,
+      "campagne": 93.0281,
+      "écart": -0.0019,
+      "écart (%)": -0.0,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "η = 0,05, p = 0",
+      "grandeur": "ΔH (s)",
+      "article": 51.4,
+      "campagne": 51.4,
+      "écart": 0.0,
+      "écart (%)": 0.0,
+      "statut": "REPRODUIT"
+    }
+  ],
+  "markdown": "| Élément | Grandeur | Article | Campagne | Écart | Écart (%) | Statut |\n|---|---|---|---|---|---|---|\n| η = 0, φc = 10 | H(K*) (s) | 40 | 40 | 0 | 0 | REPRODUIT |\n| η = 0, φc = 10 | MC (s) | 30 | 30 | 0 | 0 | REPRODUIT |\n| η = 0, φc = 10 | ΔH (s) | -10 | -10 | 0 | -0 | REPRODUIT |\n| η = 0,01, φc = 10 | H(K*) (s) | 49.5 | 49.5022 | 0.0022 | 0 | REPRODUIT |\n| η = 0,01, φc = 10 | MC (s) | 35.7 | 35.6977 | -0.0023 | -0.01 | REPRODUIT |\n| η = 0,01, φc = 10 | ΔH (s) | -13.8 | -13.8 | 0 | -0 | REPRODUIT |\n| η = 0,05, p = 0,9 | H(K*) (s) | 39.08 | 39.0779 | -0.0021 | -0.01 | REPRODUIT |\n| η = 0,05, p = 0,9 | MC (s) | 42.63 | 42.6331 | 0.0031 | 0.01 | REPRODUIT |\n| η = 0,05, p = 0,9 | ΔH (s) | 3.55 | 3.55 | 0 | 0 | REPRODUIT |\n| η = 0,05, p = 0 | H(K*) (s) | 41.63 | 41.6326 | 0.0026 | 0.01 | REPRODUIT |\n| η = 0,05, p = 0 | MC (s) | 93.03 | 93.0281 | -0.0019 | -0 | REPRODUIT |\n| η = 0,05, p = 0 | ΔH (s) | 51.4 | 51.4 | 0 | 0 | REPRODUIT |",
+  "plot": {
+    "kind": "ar_bars",
+    "labels": [
+      "η = 0, φc = 10",
+      "η = 0,01, φc = 10",
+      "η = 0,05, p = 0,9",
+      "η = 0,05, p = 0"
+    ],
+    "article": [
+      40.0,
+      49.50215581759387,
+      39.077855070341506,
+      41.63258167300306
+    ],
+    "campagne": [
+      30.0,
+      35.69771649731288,
+      42.63313087577334,
+      93.02809089812374
+    ],
+    "ylabel": "Temps (s)",
+    "name": "modele_contre_mc",
+    "legend": [
+      "H(K*)",
+      "Monte-Carlo"
+    ]
+  },
+  "id": "AR-09",
+  "title": "Modèle contre Monte-Carlo (Table 11, Fig. 18)",
+  "domain": "AR",
+  "case": "réplication",
+  "objective": "Vérifier que le simulateur reproduit la Table 11 (quatre configurations).",
+  "measures": "H(K*), MC, ΔH",
+  "origin": "article (Table 11, Fig. 18)",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 2.1,
+  "finished": "2026-12-12T12:40:20"
+}

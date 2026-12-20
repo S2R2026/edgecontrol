@@ -1,0 +1,43 @@
+{
+  "headline": "loi identique 180/180, θ identique 180/180, 861 rollbacks et 1796 redémarrages exercés",
+  "verdict": "RÉUSSI",
+  "markdown": "| Contrôle | Résultat |\n|---|---|\n| Exécutions (η = 0,2, p ∈ {1 ; 0,5}) | 180 |\n| Rollbacks / redémarrages exercés | 861 / 1796 |\n| Loi finale identique à la référence sans panne | 180/180 |\n| θ final identique | 180/180 |\n| total = utiles + recalculées | 180/180 |",
+  "plot": {
+    "kind": "none"
+  },
+  "id": "GC-03",
+  "title": "Exactitude de la reprise de GP",
+  "domain": "GC",
+  "case": "validation",
+  "objective": "Prouver qu'après rollbacks et redémarrages, sous pannes fréquentes, GP retrouve exactement la loi et le θ de l'exécution sans panne.",
+  "measures": "loi et θ identiques, cohérence du comptage des évaluations (verdict)",
+  "origin": "nouveau (abstract de l'article)",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 558.8,
+  "finished": "2026-12-12T07:43:33"
+}

@@ -1,0 +1,5619 @@
+{
+  "headline": "Young : temps 24.8 ± 11.6 %, recalculs 72.9 ± 28.9 % ; par génération : temps -15.8 ± 12.2 % (300 runs)",
+  "verdict": "OK",
+  "markdown": "Temps sans panne : 11.92 ± 0.74 s.\n\n| Stratégie | Temps CVM ± IC95 (s) | Gain temps | Éval. recalculées | Gain recalculs | Plus lent que « aucun » | Loi identique |\n|---|---|---|---|---|---|---|\n| aucun | 21.20 ± 3.16 | — | 559 ± 175 | — | — | 300/300 |\n| young | 15.94 ± 1.19 | 24.8 ± 11.6 % | 152 ± 35 | 72.9 ± 28.9 % | 79 % des runs | 300/300 |\n| génération | 24.56 ± 1.82 | -15.8 ± 12.2 % | 91 ± 32 | 83.8 ± 31.2 % | 81 % des runs | 300/300 |\n\nValeurs annoncées dans l'abstract actuel : 56,73 % (temps) et 92,34 % (recalculs), sur 12 runs.",
+  "plot": {
+    "kind": "gc_f1",
+    "rows": [
+      {
+        "run": 0,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 1,
+        "strategy": "aucun",
+        "sim_time": 14.788974513695257,
+        "evaluations_recomputed": 380
+      },
+      {
+        "run": 2,
+        "strategy": "aucun",
+        "sim_time": 53.70524085904611,
+        "evaluations_recomputed": 1905
+      },
+      {
+        "run": 3,
+        "strategy": "aucun",
+        "sim_time": 11.764705882352938,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 4,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 5,
+        "strategy": "aucun",
+        "sim_time": 8.823529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 6,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 7,
+        "strategy": "aucun",
+        "sim_time": 18.377181248495848,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 8,
+        "strategy": "aucun",
+        "sim_time": 7.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 9,
+        "strategy": "aucun",
+        "sim_time": 212.30972328653277,
+        "evaluations_recomputed": 11960
+      },
+      {
+        "run": 10,
+        "strategy": "aucun",
+        "sim_time": 9.411764705882351,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 11,
+        "strategy": "aucun",
+        "sim_time": 18.94106938832596,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 12,
+        "strategy": "aucun",
+        "sim_time": 10.588235294117645,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 13,
+        "strategy": "aucun",
+        "sim_time": 21.76470588235295,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 14,
+        "strategy": "aucun",
+        "sim_time": 12.664084584766783,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 15,
+        "strategy": "aucun",
+        "sim_time": 17.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 16,
+        "strategy": "aucun",
+        "sim_time": 7.058823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 17,
+        "strategy": "aucun",
+        "sim_time": 20.000000000000004,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 18,
+        "strategy": "aucun",
+        "sim_time": 24.40414151495954,
+        "evaluations_recomputed": 740
+      },
+      {
+        "run": 19,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 20,
+        "strategy": "aucun",
+        "sim_time": 73.7876033866873,
+        "evaluations_recomputed": 3460
+      },
+      {
+        "run": 21,
+        "strategy": "aucun",
+        "sim_time": 19.202081224510053,
+        "evaluations_recomputed": 400
+      },
+      {
+        "run": 22,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 23,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 24,
+        "strategy": "aucun",
+        "sim_time": 40.963853941936996,
+        "evaluations_recomputed": 940
+      },
+      {
+        "run": 25,
+        "strategy": "aucun",
+        "sim_time": 31.993905030033172,
+        "evaluations_recomputed": 1050
+      },
+      {
+        "run": 26,
+        "strategy": "aucun",
+        "sim_time": 8.235294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 27,
+        "strategy": "aucun",
+        "sim_time": 9.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 28,
+        "strategy": "aucun",
+        "sim_time": 8.235294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 29,
+        "strategy": "aucun",
+        "sim_time": 21.73550435131846,
+        "evaluations_recomputed": 605
+      },
+      {
+        "run": 30,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 31,
+        "strategy": "aucun",
+        "sim_time": 10.588235294117645,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 32,
+        "strategy": "aucun",
+        "sim_time": 12.004798710896463,
+        "evaluations_recomputed": 380
+      },
+      {
+        "run": 33,
+        "strategy": "aucun",
+        "sim_time": 8.235294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 34,
+        "strategy": "aucun",
+        "sim_time": 7.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 35,
+        "strategy": "aucun",
+        "sim_time": 10.588235294117645,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 36,
+        "strategy": "aucun",
+        "sim_time": 8.080410256543823,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 37,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 38,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 39,
+        "strategy": "aucun",
+        "sim_time": 15.882352941176466,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 40,
+        "strategy": "aucun",
+        "sim_time": 124.2643649346984,
+        "evaluations_recomputed": 6455
+      },
+      {
+        "run": 41,
+        "strategy": "aucun",
+        "sim_time": 15.294117647058819,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 42,
+        "strategy": "aucun",
+        "sim_time": 9.266867549022217,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 43,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 44,
+        "strategy": "aucun",
+        "sim_time": 43.18392285516762,
+        "evaluations_recomputed": 1770
+      },
+      {
+        "run": 45,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 46,
+        "strategy": "aucun",
+        "sim_time": 12.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 47,
+        "strategy": "aucun",
+        "sim_time": 7.058823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 48,
+        "strategy": "aucun",
+        "sim_time": 9.776037250319996,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 49,
+        "strategy": "aucun",
+        "sim_time": 18.823529411764707,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 50,
+        "strategy": "aucun",
+        "sim_time": 8.752316754295594,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 51,
+        "strategy": "aucun",
+        "sim_time": 16.470588235294112,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 52,
+        "strategy": "aucun",
+        "sim_time": 24.135659556328278,
+        "evaluations_recomputed": 380
+      },
+      {
+        "run": 53,
+        "strategy": "aucun",
+        "sim_time": 7.058823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 54,
+        "strategy": "aucun",
+        "sim_time": 7.058823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 55,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 56,
+        "strategy": "aucun",
+        "sim_time": 10.588235294117645,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 57,
+        "strategy": "aucun",
+        "sim_time": 11.176470588235292,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 58,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 59,
+        "strategy": "aucun",
+        "sim_time": 14.057053001809368,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 60,
+        "strategy": "aucun",
+        "sim_time": 19.4371249567815,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 61,
+        "strategy": "aucun",
+        "sim_time": 11.764705882352938,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 62,
+        "strategy": "aucun",
+        "sim_time": 95.25749769904557,
+        "evaluations_recomputed": 4240
+      },
+      {
+        "run": 63,
+        "strategy": "aucun",
+        "sim_time": 7.058823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 64,
+        "strategy": "aucun",
+        "sim_time": 27.471006752388448,
+        "evaluations_recomputed": 605
+      },
+      {
+        "run": 65,
+        "strategy": "aucun",
+        "sim_time": 8.819359100219568,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 66,
+        "strategy": "aucun",
+        "sim_time": 19.153191556191246,
+        "evaluations_recomputed": 515
+      },
+      {
+        "run": 67,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 68,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 69,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 70,
+        "strategy": "aucun",
+        "sim_time": 30.00000000000003,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 71,
+        "strategy": "aucun",
+        "sim_time": 15.882352941176466,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 72,
+        "strategy": "aucun",
+        "sim_time": 107.01023534912832,
+        "evaluations_recomputed": 4660
+      },
+      {
+        "run": 73,
+        "strategy": "aucun",
+        "sim_time": 44.18404668174252,
+        "evaluations_recomputed": 1660
+      },
+      {
+        "run": 74,
+        "strategy": "aucun",
+        "sim_time": 79.61521680432003,
+        "evaluations_recomputed": 3950
+      },
+      {
+        "run": 75,
+        "strategy": "aucun",
+        "sim_time": 34.11881727311665,
+        "evaluations_recomputed": 1255
+      },
+      {
+        "run": 76,
+        "strategy": "aucun",
+        "sim_time": 35.7097783928525,
+        "evaluations_recomputed": 1055
+      },
+      {
+        "run": 77,
+        "strategy": "aucun",
+        "sim_time": 12.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 78,
+        "strategy": "aucun",
+        "sim_time": 14.099650150924012,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 79,
+        "strategy": "aucun",
+        "sim_time": 12.352941176470585,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 80,
+        "strategy": "aucun",
+        "sim_time": 18.408315287564708,
+        "evaluations_recomputed": 580
+      },
+      {
+        "run": 81,
+        "strategy": "aucun",
+        "sim_time": 30.100053186117584,
+        "evaluations_recomputed": 1120
+      },
+      {
+        "run": 82,
+        "strategy": "aucun",
+        "sim_time": 46.713177204866284,
+        "evaluations_recomputed": 1525
+      },
+      {
+        "run": 83,
+        "strategy": "aucun",
+        "sim_time": 22.265046694793046,
+        "evaluations_recomputed": 490
+      },
+      {
+        "run": 84,
+        "strategy": "aucun",
+        "sim_time": 15.410550784909441,
+        "evaluations_recomputed": 400
+      },
+      {
+        "run": 85,
+        "strategy": "aucun",
+        "sim_time": 27.636479521213506,
+        "evaluations_recomputed": 830
+      },
+      {
+        "run": 86,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 87,
+        "strategy": "aucun",
+        "sim_time": 12.352941176470585,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 88,
+        "strategy": "aucun",
+        "sim_time": 14.117647058823525,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 89,
+        "strategy": "aucun",
+        "sim_time": 8.235294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 90,
+        "strategy": "aucun",
+        "sim_time": 15.73853109462255,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 91,
+        "strategy": "aucun",
+        "sim_time": 26.695854493321683,
+        "evaluations_recomputed": 650
+      },
+      {
+        "run": 92,
+        "strategy": "aucun",
+        "sim_time": 45.407172234066955,
+        "evaluations_recomputed": 1835
+      },
+      {
+        "run": 93,
+        "strategy": "aucun",
+        "sim_time": 13.384031538955075,
+        "evaluations_recomputed": 245
+      },
+      {
+        "run": 94,
+        "strategy": "aucun",
+        "sim_time": 49.2665234306006,
+        "evaluations_recomputed": 1660
+      },
+      {
+        "run": 95,
+        "strategy": "aucun",
+        "sim_time": 12.266217905591365,
+        "evaluations_recomputed": 245
+      },
+      {
+        "run": 96,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 97,
+        "strategy": "aucun",
+        "sim_time": 8.235294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 98,
+        "strategy": "aucun",
+        "sim_time": 11.176470588235292,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 99,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 100,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 101,
+        "strategy": "aucun",
+        "sim_time": 34.79720423178384,
+        "evaluations_recomputed": 200
+      },
+      {
+        "run": 102,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 103,
+        "strategy": "aucun",
+        "sim_time": 8.235294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 104,
+        "strategy": "aucun",
+        "sim_time": 15.882352941176466,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 105,
+        "strategy": "aucun",
+        "sim_time": 7.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 106,
+        "strategy": "aucun",
+        "sim_time": 10.267696152751311,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 107,
+        "strategy": "aucun",
+        "sim_time": 21.573685376138346,
+        "evaluations_recomputed": 580
+      },
+      {
+        "run": 108,
+        "strategy": "aucun",
+        "sim_time": 12.352941176470585,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 109,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 110,
+        "strategy": "aucun",
+        "sim_time": 112.77862570861055,
+        "evaluations_recomputed": 5805
+      },
+      {
+        "run": 111,
+        "strategy": "aucun",
+        "sim_time": 7.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 112,
+        "strategy": "aucun",
+        "sim_time": 15.882352941176466,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 113,
+        "strategy": "aucun",
+        "sim_time": 7.058823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 114,
+        "strategy": "aucun",
+        "sim_time": 10.885816900323032,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 115,
+        "strategy": "aucun",
+        "sim_time": 14.117647058823525,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 116,
+        "strategy": "aucun",
+        "sim_time": 38.34448397581215,
+        "evaluations_recomputed": 1160
+      },
+      {
+        "run": 117,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 118,
+        "strategy": "aucun",
+        "sim_time": 30.00000000000003,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 119,
+        "strategy": "aucun",
+        "sim_time": 7.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 120,
+        "strategy": "aucun",
+        "sim_time": 8.206114512691189,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 121,
+        "strategy": "aucun",
+        "sim_time": 7.058823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 122,
+        "strategy": "aucun",
+        "sim_time": 8.823529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 123,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 124,
+        "strategy": "aucun",
+        "sim_time": 21.344144977112784,
+        "evaluations_recomputed": 560
+      },
+      {
+        "run": 125,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 126,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 127,
+        "strategy": "aucun",
+        "sim_time": 35.19908569280916,
+        "evaluations_recomputed": 1345
+      },
+      {
+        "run": 128,
+        "strategy": "aucun",
+        "sim_time": 8.235294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 129,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 130,
+        "strategy": "aucun",
+        "sim_time": 28.999428785180093,
+        "evaluations_recomputed": 895
+      },
+      {
+        "run": 131,
+        "strategy": "aucun",
+        "sim_time": 33.78946595735602,
+        "evaluations_recomputed": 1255
+      },
+      {
+        "run": 132,
+        "strategy": "aucun",
+        "sim_time": 15.559638049514477,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 133,
+        "strategy": "aucun",
+        "sim_time": 8.235294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 134,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 135,
+        "strategy": "aucun",
+        "sim_time": 16.470588235294112,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 136,
+        "strategy": "aucun",
+        "sim_time": 30.00000000000003,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 137,
+        "strategy": "aucun",
+        "sim_time": 43.893393130472575,
+        "evaluations_recomputed": 1840
+      },
+      {
+        "run": 138,
+        "strategy": "aucun",
+        "sim_time": 22.352941176470598,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 139,
+        "strategy": "aucun",
+        "sim_time": 17.80323565239978,
+        "evaluations_recomputed": 200
+      },
+      {
+        "run": 140,
+        "strategy": "aucun",
+        "sim_time": 49.929292836362556,
+        "evaluations_recomputed": 1660
+      },
+      {
+        "run": 141,
+        "strategy": "aucun",
+        "sim_time": 57.48844957527788,
+        "evaluations_recomputed": 2335
+      },
+      {
+        "run": 142,
+        "strategy": "aucun",
+        "sim_time": 25.862866729261267,
+        "evaluations_recomputed": 845
+      },
+      {
+        "run": 143,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 144,
+        "strategy": "aucun",
+        "sim_time": 15.294117647058819,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 145,
+        "strategy": "aucun",
+        "sim_time": 17.05882352941176,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 146,
+        "strategy": "aucun",
+        "sim_time": 14.117647058823525,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 147,
+        "strategy": "aucun",
+        "sim_time": 36.54158337351531,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 148,
+        "strategy": "aucun",
+        "sim_time": 54.54324094108516,
+        "evaluations_recomputed": 2515
+      },
+      {
+        "run": 149,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 150,
+        "strategy": "aucun",
+        "sim_time": 16.470588235294112,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 151,
+        "strategy": "aucun",
+        "sim_time": 14.705882352941172,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 152,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 153,
+        "strategy": "aucun",
+        "sim_time": 9.908527742825932,
+        "evaluations_recomputed": 200
+      },
+      {
+        "run": 154,
+        "strategy": "aucun",
+        "sim_time": 13.529411764705879,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 155,
+        "strategy": "aucun",
+        "sim_time": 12.51576554951788,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 156,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 157,
+        "strategy": "aucun",
+        "sim_time": 22.5787079249502,
+        "evaluations_recomputed": 715
+      },
+      {
+        "run": 158,
+        "strategy": "aucun",
+        "sim_time": 14.692304260531696,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 159,
+        "strategy": "aucun",
+        "sim_time": 18.878862595838804,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 160,
+        "strategy": "aucun",
+        "sim_time": 17.50730123809285,
+        "evaluations_recomputed": 535
+      },
+      {
+        "run": 161,
+        "strategy": "aucun",
+        "sim_time": 7.058823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 162,
+        "strategy": "aucun",
+        "sim_time": 24.372175542597212,
+        "evaluations_recomputed": 470
+      },
+      {
+        "run": 163,
+        "strategy": "aucun",
+        "sim_time": 14.705882352941172,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 164,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 165,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 166,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 167,
+        "strategy": "aucun",
+        "sim_time": 30.00000000000003,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 168,
+        "strategy": "aucun",
+        "sim_time": 9.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 169,
+        "strategy": "aucun",
+        "sim_time": 20.250041244410298,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 170,
+        "strategy": "aucun",
+        "sim_time": 10.588235294117645,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 171,
+        "strategy": "aucun",
+        "sim_time": 14.705882352941172,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 172,
+        "strategy": "aucun",
+        "sim_time": 9.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 173,
+        "strategy": "aucun",
+        "sim_time": 250.41059346288074,
+        "evaluations_recomputed": 13995
+      },
+      {
+        "run": 174,
+        "strategy": "aucun",
+        "sim_time": 11.764705882352938,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 175,
+        "strategy": "aucun",
+        "sim_time": 36.643244758996055,
+        "evaluations_recomputed": 1345
+      },
+      {
+        "run": 176,
+        "strategy": "aucun",
+        "sim_time": 11.343358852752722,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 177,
+        "strategy": "aucun",
+        "sim_time": 25.958694117368005,
+        "evaluations_recomputed": 895
+      },
+      {
+        "run": 178,
+        "strategy": "aucun",
+        "sim_time": 8.823529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 179,
+        "strategy": "aucun",
+        "sim_time": 77.41923788076988,
+        "evaluations_recomputed": 3745
+      },
+      {
+        "run": 180,
+        "strategy": "aucun",
+        "sim_time": 23.006712388508383,
+        "evaluations_recomputed": 650
+      },
+      {
+        "run": 181,
+        "strategy": "aucun",
+        "sim_time": 9.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 182,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 183,
+        "strategy": "aucun",
+        "sim_time": 18.256191160213103,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 184,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 185,
+        "strategy": "aucun",
+        "sim_time": 29.873991551030898,
+        "evaluations_recomputed": 1255
+      },
+      {
+        "run": 186,
+        "strategy": "aucun",
+        "sim_time": 14.117647058823525,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 187,
+        "strategy": "aucun",
+        "sim_time": 30.00000000000003,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 188,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 189,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 190,
+        "strategy": "aucun",
+        "sim_time": 9.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 191,
+        "strategy": "aucun",
+        "sim_time": 10.14749596528321,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 192,
+        "strategy": "aucun",
+        "sim_time": 42.67746130696275,
+        "evaluations_recomputed": 1905
+      },
+      {
+        "run": 193,
+        "strategy": "aucun",
+        "sim_time": 17.71816879651478,
+        "evaluations_recomputed": 400
+      },
+      {
+        "run": 194,
+        "strategy": "aucun",
+        "sim_time": 35.165889085435644,
+        "evaluations_recomputed": 1230
+      },
+      {
+        "run": 195,
+        "strategy": "aucun",
+        "sim_time": 15.294117647058819,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 196,
+        "strategy": "aucun",
+        "sim_time": 9.1970015319989,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 197,
+        "strategy": "aucun",
+        "sim_time": 122.6735022112016,
+        "evaluations_recomputed": 6145
+      },
+      {
+        "run": 198,
+        "strategy": "aucun",
+        "sim_time": 9.411764705882351,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 199,
+        "strategy": "aucun",
+        "sim_time": 34.39428184475227,
+        "evaluations_recomputed": 560
+      },
+      {
+        "run": 200,
+        "strategy": "aucun",
+        "sim_time": 31.985803541468368,
+        "evaluations_recomputed": 1055
+      },
+      {
+        "run": 201,
+        "strategy": "aucun",
+        "sim_time": 15.602877001141625,
+        "evaluations_recomputed": 515
+      },
+      {
+        "run": 202,
+        "strategy": "aucun",
+        "sim_time": 15.882352941176466,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 203,
+        "strategy": "aucun",
+        "sim_time": 28.18364369053535,
+        "evaluations_recomputed": 740
+      },
+      {
+        "run": 204,
+        "strategy": "aucun",
+        "sim_time": 8.823529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 205,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 206,
+        "strategy": "aucun",
+        "sim_time": 21.15554181603478,
+        "evaluations_recomputed": 625
+      },
+      {
+        "run": 207,
+        "strategy": "aucun",
+        "sim_time": 12.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 208,
+        "strategy": "aucun",
+        "sim_time": 10.547994319206188,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 209,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 210,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 211,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 212,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 213,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 214,
+        "strategy": "aucun",
+        "sim_time": 35.48142051506325,
+        "evaluations_recomputed": 1095
+      },
+      {
+        "run": 215,
+        "strategy": "aucun",
+        "sim_time": 12.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 216,
+        "strategy": "aucun",
+        "sim_time": 48.551221077881394,
+        "evaluations_recomputed": 2220
+      },
+      {
+        "run": 217,
+        "strategy": "aucun",
+        "sim_time": 69.55217450195745,
+        "evaluations_recomputed": 2955
+      },
+      {
+        "run": 218,
+        "strategy": "aucun",
+        "sim_time": 12.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 219,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 220,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 221,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 222,
+        "strategy": "aucun",
+        "sim_time": 9.411764705882351,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 223,
+        "strategy": "aucun",
+        "sim_time": 12.352941176470585,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 224,
+        "strategy": "aucun",
+        "sim_time": 23.529411764705895,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 225,
+        "strategy": "aucun",
+        "sim_time": 28.99921784603841,
+        "evaluations_recomputed": 1050
+      },
+      {
+        "run": 226,
+        "strategy": "aucun",
+        "sim_time": 7.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 227,
+        "strategy": "aucun",
+        "sim_time": 21.543014776654243,
+        "evaluations_recomputed": 650
+      },
+      {
+        "run": 228,
+        "strategy": "aucun",
+        "sim_time": 7.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 229,
+        "strategy": "aucun",
+        "sim_time": 7.058823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 230,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 231,
+        "strategy": "aucun",
+        "sim_time": 16.470588235294112,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 232,
+        "strategy": "aucun",
+        "sim_time": 15.115779271154635,
+        "evaluations_recomputed": 200
+      },
+      {
+        "run": 233,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 234,
+        "strategy": "aucun",
+        "sim_time": 14.117647058823525,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 235,
+        "strategy": "aucun",
+        "sim_time": 20.170075439780206,
+        "evaluations_recomputed": 605
+      },
+      {
+        "run": 236,
+        "strategy": "aucun",
+        "sim_time": 12.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 237,
+        "strategy": "aucun",
+        "sim_time": 8.823529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 238,
+        "strategy": "aucun",
+        "sim_time": 46.95914321679399,
+        "evaluations_recomputed": 2085
+      },
+      {
+        "run": 239,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 240,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 241,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 242,
+        "strategy": "aucun",
+        "sim_time": 23.618164661362577,
+        "evaluations_recomputed": 470
+      },
+      {
+        "run": 243,
+        "strategy": "aucun",
+        "sim_time": 22.982435611669693,
+        "evaluations_recomputed": 740
+      },
+      {
+        "run": 244,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 245,
+        "strategy": "aucun",
+        "sim_time": 11.764705882352938,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 246,
+        "strategy": "aucun",
+        "sim_time": 11.764705882352938,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 247,
+        "strategy": "aucun",
+        "sim_time": 187.34541788665615,
+        "evaluations_recomputed": 10300
+      },
+      {
+        "run": 248,
+        "strategy": "aucun",
+        "sim_time": 8.431836398701316,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 249,
+        "strategy": "aucun",
+        "sim_time": 66.48878994157553,
+        "evaluations_recomputed": 2645
+      },
+      {
+        "run": 250,
+        "strategy": "aucun",
+        "sim_time": 5.294117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 251,
+        "strategy": "aucun",
+        "sim_time": 6.470588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 252,
+        "strategy": "aucun",
+        "sim_time": 50.66029884293134,
+        "evaluations_recomputed": 2175
+      },
+      {
+        "run": 253,
+        "strategy": "aucun",
+        "sim_time": 24.96673631021255,
+        "evaluations_recomputed": 380
+      },
+      {
+        "run": 254,
+        "strategy": "aucun",
+        "sim_time": 9.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 255,
+        "strategy": "aucun",
+        "sim_time": 21.867074466713582,
+        "evaluations_recomputed": 560
+      },
+      {
+        "run": 256,
+        "strategy": "aucun",
+        "sim_time": 8.235294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 257,
+        "strategy": "aucun",
+        "sim_time": 12.352941176470585,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 258,
+        "strategy": "aucun",
+        "sim_time": 28.235294117647083,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 259,
+        "strategy": "aucun",
+        "sim_time": 30.00000000000003,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 260,
+        "strategy": "aucun",
+        "sim_time": 48.2898216380206,
+        "evaluations_recomputed": 2060
+      },
+      {
+        "run": 261,
+        "strategy": "aucun",
+        "sim_time": 27.058823529411786,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 262,
+        "strategy": "aucun",
+        "sim_time": 12.225687840851068,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 263,
+        "strategy": "aucun",
+        "sim_time": 15.882352941176466,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 264,
+        "strategy": "aucun",
+        "sim_time": 134.12464271625527,
+        "evaluations_recomputed": 7005
+      },
+      {
+        "run": 265,
+        "strategy": "aucun",
+        "sim_time": 7.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 266,
+        "strategy": "aucun",
+        "sim_time": 19.79475728794187,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 267,
+        "strategy": "aucun",
+        "sim_time": 12.179847346965683,
+        "evaluations_recomputed": 245
+      },
+      {
+        "run": 268,
+        "strategy": "aucun",
+        "sim_time": 9.411764705882351,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 269,
+        "strategy": "aucun",
+        "sim_time": 28.929817785034555,
+        "evaluations_recomputed": 1030
+      },
+      {
+        "run": 270,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 271,
+        "strategy": "aucun",
+        "sim_time": 17.05882352941176,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 272,
+        "strategy": "aucun",
+        "sim_time": 30.21472827338881,
+        "evaluations_recomputed": 785
+      },
+      {
+        "run": 273,
+        "strategy": "aucun",
+        "sim_time": 25.879846232761903,
+        "evaluations_recomputed": 560
+      },
+      {
+        "run": 274,
+        "strategy": "aucun",
+        "sim_time": 7.695121810969228,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 275,
+        "strategy": "aucun",
+        "sim_time": 51.92465739517756,
+        "evaluations_recomputed": 1685
+      },
+      {
+        "run": 276,
+        "strategy": "aucun",
+        "sim_time": 14.705882352941172,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 277,
+        "strategy": "aucun",
+        "sim_time": 7.961585502321866,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 278,
+        "strategy": "aucun",
+        "sim_time": 7.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 279,
+        "strategy": "aucun",
+        "sim_time": 8.823529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 280,
+        "strategy": "aucun",
+        "sim_time": 14.117647058823525,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 281,
+        "strategy": "aucun",
+        "sim_time": 21.1764705882353,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 282,
+        "strategy": "aucun",
+        "sim_time": 9.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 283,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 284,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 285,
+        "strategy": "aucun",
+        "sim_time": 12.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 286,
+        "strategy": "aucun",
+        "sim_time": 5.88235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 287,
+        "strategy": "aucun",
+        "sim_time": 14.108630989725643,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 288,
+        "strategy": "aucun",
+        "sim_time": 7.058823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 289,
+        "strategy": "aucun",
+        "sim_time": 12.340947076599338,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 290,
+        "strategy": "aucun",
+        "sim_time": 9.411764705882351,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 291,
+        "strategy": "aucun",
+        "sim_time": 14.84395358543285,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 292,
+        "strategy": "aucun",
+        "sim_time": 30.465399711583423,
+        "evaluations_recomputed": 695
+      },
+      {
+        "run": 293,
+        "strategy": "aucun",
+        "sim_time": 8.235294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 294,
+        "strategy": "aucun",
+        "sim_time": 34.52733480637365,
+        "evaluations_recomputed": 785
+      },
+      {
+        "run": 295,
+        "strategy": "aucun",
+        "sim_time": 8.823529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 296,
+        "strategy": "aucun",
+        "sim_time": 10.878682220958899,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 297,
+        "strategy": "aucun",
+        "sim_time": 30.361559507333013,
+        "evaluations_recomputed": 1030
+      },
+      {
+        "run": 298,
+        "strategy": "aucun",
+        "sim_time": 11.914666233010719,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 299,
+        "strategy": "aucun",
+        "sim_time": 63.97363814987487,
+        "evaluations_recomputed": 2355
+      },
+      {
+        "run": 0,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 1,
+        "strategy": "young",
+        "sim_time": 15.288974513695257,
+        "evaluations_recomputed": 380
+      },
+      {
+        "run": 2,
+        "strategy": "young",
+        "sim_time": 31.576465911510805,
+        "evaluations_recomputed": 360
+      },
+      {
+        "run": 3,
+        "strategy": "young",
+        "sim_time": 12.764705882352938,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 4,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 5,
+        "strategy": "young",
+        "sim_time": 9.323529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 6,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 7,
+        "strategy": "young",
+        "sim_time": 19.377181248495848,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 8,
+        "strategy": "young",
+        "sim_time": 8.147058823529411,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 9,
+        "strategy": "young",
+        "sim_time": 36.505250224389535,
+        "evaluations_recomputed": 270
+      },
+      {
+        "run": 10,
+        "strategy": "young",
+        "sim_time": 9.911764705882351,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 11,
+        "strategy": "young",
+        "sim_time": 19.941069388325964,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 12,
+        "strategy": "young",
+        "sim_time": 11.588235294117645,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 13,
+        "strategy": "young",
+        "sim_time": 23.764705882352956,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 14,
+        "strategy": "young",
+        "sim_time": 13.164084584766783,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 15,
+        "strategy": "young",
+        "sim_time": 19.147058823529417,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 16,
+        "strategy": "young",
+        "sim_time": 7.558823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 17,
+        "strategy": "young",
+        "sim_time": 22.00000000000001,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 18,
+        "strategy": "young",
+        "sim_time": 25.40414151495954,
+        "evaluations_recomputed": 695
+      },
+      {
+        "run": 19,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 20,
+        "strategy": "young",
+        "sim_time": 27.793106115996963,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 21,
+        "strategy": "young",
+        "sim_time": 20.202081224510057,
+        "evaluations_recomputed": 400
+      },
+      {
+        "run": 22,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 23,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 24,
+        "strategy": "young",
+        "sim_time": 44.00161552524814,
+        "evaluations_recomputed": 1010
+      },
+      {
+        "run": 25,
+        "strategy": "young",
+        "sim_time": 32.99390503003317,
+        "evaluations_recomputed": 1005
+      },
+      {
+        "run": 26,
+        "strategy": "young",
+        "sim_time": 8.735294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 27,
+        "strategy": "young",
+        "sim_time": 10.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 28,
+        "strategy": "young",
+        "sim_time": 8.735294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 29,
+        "strategy": "young",
+        "sim_time": 22.73550435131846,
+        "evaluations_recomputed": 560
+      },
+      {
+        "run": 30,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 31,
+        "strategy": "young",
+        "sim_time": 11.588235294117645,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 32,
+        "strategy": "young",
+        "sim_time": 12.504798710896463,
+        "evaluations_recomputed": 380
+      },
+      {
+        "run": 33,
+        "strategy": "young",
+        "sim_time": 8.735294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 34,
+        "strategy": "young",
+        "sim_time": 8.147058823529411,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 35,
+        "strategy": "young",
+        "sim_time": 11.588235294117645,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 36,
+        "strategy": "young",
+        "sim_time": 8.580410256543823,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 37,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 38,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 39,
+        "strategy": "young",
+        "sim_time": 17.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 40,
+        "strategy": "young",
+        "sim_time": 24.70439691388105,
+        "evaluations_recomputed": 315
+      },
+      {
+        "run": 41,
+        "strategy": "young",
+        "sim_time": 17.56491734901413,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 42,
+        "strategy": "young",
+        "sim_time": 9.766867549022217,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 43,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 44,
+        "strategy": "young",
+        "sim_time": 20.584338528290576,
+        "evaluations_recomputed": 270
+      },
+      {
+        "run": 45,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 46,
+        "strategy": "young",
+        "sim_time": 13.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 47,
+        "strategy": "young",
+        "sim_time": 7.558823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 48,
+        "strategy": "young",
+        "sim_time": 10.276037250319996,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 49,
+        "strategy": "young",
+        "sim_time": 20.323529411764714,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 50,
+        "strategy": "young",
+        "sim_time": 9.252316754295594,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 51,
+        "strategy": "young",
+        "sim_time": 20.23904054265192,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 52,
+        "strategy": "young",
+        "sim_time": 25.63565955632828,
+        "evaluations_recomputed": 380
+      },
+      {
+        "run": 53,
+        "strategy": "young",
+        "sim_time": 10.21074330015361,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 54,
+        "strategy": "young",
+        "sim_time": 7.558823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 55,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 56,
+        "strategy": "young",
+        "sim_time": 11.588235294117645,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 57,
+        "strategy": "young",
+        "sim_time": 12.176470588235292,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 58,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 59,
+        "strategy": "young",
+        "sim_time": 16.549291785872096,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 60,
+        "strategy": "young",
+        "sim_time": 20.937124956781503,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 61,
+        "strategy": "young",
+        "sim_time": 12.764705882352938,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 62,
+        "strategy": "young",
+        "sim_time": 76.15770731895361,
+        "evaluations_recomputed": 2765
+      },
+      {
+        "run": 63,
+        "strategy": "young",
+        "sim_time": 7.558823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 64,
+        "strategy": "young",
+        "sim_time": 29.64132993745929,
+        "evaluations_recomputed": 560
+      },
+      {
+        "run": 65,
+        "strategy": "young",
+        "sim_time": 9.319359100219568,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 66,
+        "strategy": "young",
+        "sim_time": 13.447309203250063,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 67,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 68,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 69,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 70,
+        "strategy": "young",
+        "sim_time": 34.36519611065862,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 71,
+        "strategy": "young",
+        "sim_time": 17.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 72,
+        "strategy": "young",
+        "sim_time": 72.43471246998962,
+        "evaluations_recomputed": 2245
+      },
+      {
+        "run": 73,
+        "strategy": "young",
+        "sim_time": 21.364520859485538,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 74,
+        "strategy": "young",
+        "sim_time": 25.601982983398532,
+        "evaluations_recomputed": 270
+      },
+      {
+        "run": 75,
+        "strategy": "young",
+        "sim_time": 23.207052567234282,
+        "evaluations_recomputed": 470
+      },
+      {
+        "run": 76,
+        "strategy": "young",
+        "sim_time": 34.35809412930317,
+        "evaluations_recomputed": 720
+      },
+      {
+        "run": 77,
+        "strategy": "young",
+        "sim_time": 13.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 78,
+        "strategy": "young",
+        "sim_time": 14.599650150924012,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 79,
+        "strategy": "young",
+        "sim_time": 13.352941176470585,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 80,
+        "strategy": "young",
+        "sim_time": 18.908315287564708,
+        "evaluations_recomputed": 580
+      },
+      {
+        "run": 81,
+        "strategy": "young",
+        "sim_time": 18.191806576335228,
+        "evaluations_recomputed": 360
+      },
+      {
+        "run": 82,
+        "strategy": "young",
+        "sim_time": 53.74328486190263,
+        "evaluations_recomputed": 1680
+      },
+      {
+        "run": 83,
+        "strategy": "young",
+        "sim_time": 23.26504669479305,
+        "evaluations_recomputed": 490
+      },
+      {
+        "run": 84,
+        "strategy": "young",
+        "sim_time": 15.910550784909441,
+        "evaluations_recomputed": 400
+      },
+      {
+        "run": 85,
+        "strategy": "young",
+        "sim_time": 17.224714815331126,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 86,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 87,
+        "strategy": "young",
+        "sim_time": 13.352941176470585,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 88,
+        "strategy": "young",
+        "sim_time": 15.117647058823525,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 89,
+        "strategy": "young",
+        "sim_time": 8.735294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 90,
+        "strategy": "young",
+        "sim_time": 16.23853109462255,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 91,
+        "strategy": "young",
+        "sim_time": 25.47307149669525,
+        "evaluations_recomputed": 495
+      },
+      {
+        "run": 92,
+        "strategy": "young",
+        "sim_time": 24.024679023162644,
+        "evaluations_recomputed": 630
+      },
+      {
+        "run": 93,
+        "strategy": "young",
+        "sim_time": 13.884031538955075,
+        "evaluations_recomputed": 245
+      },
+      {
+        "run": 94,
+        "strategy": "young",
+        "sim_time": 27.816714900435436,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 95,
+        "strategy": "young",
+        "sim_time": 12.766217905591365,
+        "evaluations_recomputed": 245
+      },
+      {
+        "run": 96,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 97,
+        "strategy": "young",
+        "sim_time": 8.735294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 98,
+        "strategy": "young",
+        "sim_time": 12.176470588235292,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 99,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 100,
+        "strategy": "young",
+        "sim_time": 6.748281677268559,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 101,
+        "strategy": "young",
+        "sim_time": 37.79720423178382,
+        "evaluations_recomputed": 200
+      },
+      {
+        "run": 102,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 103,
+        "strategy": "young",
+        "sim_time": 8.735294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 104,
+        "strategy": "young",
+        "sim_time": 17.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 105,
+        "strategy": "young",
+        "sim_time": 8.147058823529411,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 106,
+        "strategy": "young",
+        "sim_time": 10.767696152751311,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 107,
+        "strategy": "young",
+        "sim_time": 11.807488177309434,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 108,
+        "strategy": "young",
+        "sim_time": 13.352941176470585,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 109,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 110,
+        "strategy": "young",
+        "sim_time": 26.614669934629777,
+        "evaluations_recomputed": 360
+      },
+      {
+        "run": 111,
+        "strategy": "young",
+        "sim_time": 8.147058823529411,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 112,
+        "strategy": "young",
+        "sim_time": 17.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 113,
+        "strategy": "young",
+        "sim_time": 7.558823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 114,
+        "strategy": "young",
+        "sim_time": 11.385816900323032,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 115,
+        "strategy": "young",
+        "sim_time": 19.473635502040587,
+        "evaluations_recomputed": 270
+      },
+      {
+        "run": 116,
+        "strategy": "young",
+        "sim_time": 23.653656402501532,
+        "evaluations_recomputed": 220
+      },
+      {
+        "run": 117,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 118,
+        "strategy": "young",
+        "sim_time": 33.00000000000003,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 119,
+        "strategy": "young",
+        "sim_time": 8.147058823529411,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 120,
+        "strategy": "young",
+        "sim_time": 8.706114512691189,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 121,
+        "strategy": "young",
+        "sim_time": 7.558823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 122,
+        "strategy": "young",
+        "sim_time": 9.323529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 123,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 124,
+        "strategy": "young",
+        "sim_time": 17.97151412908909,
+        "evaluations_recomputed": 315
+      },
+      {
+        "run": 125,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 126,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 127,
+        "strategy": "young",
+        "sim_time": 17.85522080739871,
+        "evaluations_recomputed": 180
+      },
+      {
+        "run": 128,
+        "strategy": "young",
+        "sim_time": 8.735294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 129,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 130,
+        "strategy": "young",
+        "sim_time": 30.54481076241595,
+        "evaluations_recomputed": 850
+      },
+      {
+        "run": 131,
+        "strategy": "young",
+        "sim_time": 22.87770125147366,
+        "evaluations_recomputed": 425
+      },
+      {
+        "run": 132,
+        "strategy": "young",
+        "sim_time": 16.55963804951448,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 133,
+        "strategy": "young",
+        "sim_time": 8.735294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 134,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 135,
+        "strategy": "young",
+        "sim_time": 20.32659293623984,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 136,
+        "strategy": "young",
+        "sim_time": 33.00000000000003,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 137,
+        "strategy": "young",
+        "sim_time": 19.364417179801038,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 138,
+        "strategy": "young",
+        "sim_time": 24.352941176470605,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 139,
+        "strategy": "young",
+        "sim_time": 18.803235652399785,
+        "evaluations_recomputed": 200
+      },
+      {
+        "run": 140,
+        "strategy": "young",
+        "sim_time": 30.089539814285747,
+        "evaluations_recomputed": 225
+      },
+      {
+        "run": 141,
+        "strategy": "young",
+        "sim_time": 30.568873685588034,
+        "evaluations_recomputed": 360
+      },
+      {
+        "run": 142,
+        "strategy": "young",
+        "sim_time": 13.17009872340685,
+        "evaluations_recomputed": 200
+      },
+      {
+        "run": 143,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 144,
+        "strategy": "young",
+        "sim_time": 16.794117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 145,
+        "strategy": "young",
+        "sim_time": 18.558823529411768,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 146,
+        "strategy": "young",
+        "sim_time": 15.117647058823525,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 147,
+        "strategy": "young",
+        "sim_time": 39.541583373515294,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 148,
+        "strategy": "young",
+        "sim_time": 21.42167215109039,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 149,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 150,
+        "strategy": "young",
+        "sim_time": 17.97058823529412,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 151,
+        "strategy": "young",
+        "sim_time": 16.205882352941174,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 152,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 153,
+        "strategy": "young",
+        "sim_time": 10.408527742825932,
+        "evaluations_recomputed": 200
+      },
+      {
+        "run": 154,
+        "strategy": "young",
+        "sim_time": 14.529411764705879,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 155,
+        "strategy": "young",
+        "sim_time": 13.01576554951788,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 156,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 157,
+        "strategy": "young",
+        "sim_time": 23.0787079249502,
+        "evaluations_recomputed": 670
+      },
+      {
+        "run": 158,
+        "strategy": "young",
+        "sim_time": 15.692304260531696,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 159,
+        "strategy": "young",
+        "sim_time": 19.878862595838807,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 160,
+        "strategy": "young",
+        "sim_time": 18.00730123809285,
+        "evaluations_recomputed": 535
+      },
+      {
+        "run": 161,
+        "strategy": "young",
+        "sim_time": 7.558823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 162,
+        "strategy": "young",
+        "sim_time": 19.16629318965602,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 163,
+        "strategy": "young",
+        "sim_time": 16.205882352941174,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 164,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 165,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 166,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 167,
+        "strategy": "young",
+        "sim_time": 35.8606256838047,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 168,
+        "strategy": "young",
+        "sim_time": 10.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 169,
+        "strategy": "young",
+        "sim_time": 21.7500412444103,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 170,
+        "strategy": "young",
+        "sim_time": 11.588235294117645,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 171,
+        "strategy": "young",
+        "sim_time": 16.205882352941174,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 172,
+        "strategy": "young",
+        "sim_time": 10.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 173,
+        "strategy": "young",
+        "sim_time": 55.27076370064335,
+        "evaluations_recomputed": 1145
+      },
+      {
+        "run": 174,
+        "strategy": "young",
+        "sim_time": 12.764705882352938,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 175,
+        "strategy": "young",
+        "sim_time": 18.91435677118831,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 176,
+        "strategy": "young",
+        "sim_time": 11.843358852752722,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 177,
+        "strategy": "young",
+        "sim_time": 12.751127830672933,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 178,
+        "strategy": "young",
+        "sim_time": 9.323529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 179,
+        "strategy": "young",
+        "sim_time": 23.40952877271252,
+        "evaluations_recomputed": 225
+      },
+      {
+        "run": 180,
+        "strategy": "young",
+        "sim_time": 17.30083003556719,
+        "evaluations_recomputed": 225
+      },
+      {
+        "run": 181,
+        "strategy": "young",
+        "sim_time": 10.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 182,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 183,
+        "strategy": "young",
+        "sim_time": 19.756191160213106,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 184,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 185,
+        "strategy": "young",
+        "sim_time": 14.552783672048982,
+        "evaluations_recomputed": 315
+      },
+      {
+        "run": 186,
+        "strategy": "young",
+        "sim_time": 15.117647058823525,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 187,
+        "strategy": "young",
+        "sim_time": 33.00000000000003,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 188,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 189,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 190,
+        "strategy": "young",
+        "sim_time": 10.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 191,
+        "strategy": "young",
+        "sim_time": 10.647495965283209,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 192,
+        "strategy": "young",
+        "sim_time": 19.00962118413535,
+        "evaluations_recomputed": 315
+      },
+      {
+        "run": 193,
+        "strategy": "young",
+        "sim_time": 18.21816879651478,
+        "evaluations_recomputed": 400
+      },
+      {
+        "run": 194,
+        "strategy": "young",
+        "sim_time": 20.68048156885913,
+        "evaluations_recomputed": 380
+      },
+      {
+        "run": 195,
+        "strategy": "young",
+        "sim_time": 16.794117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 196,
+        "strategy": "young",
+        "sim_time": 9.6970015319989,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 197,
+        "strategy": "young",
+        "sim_time": 36.20938857121538,
+        "evaluations_recomputed": 495
+      },
+      {
+        "run": 198,
+        "strategy": "young",
+        "sim_time": 9.911764705882351,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 199,
+        "strategy": "young",
+        "sim_time": 29.688399491811097,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 200,
+        "strategy": "young",
+        "sim_time": 21.574038835585988,
+        "evaluations_recomputed": 270
+      },
+      {
+        "run": 201,
+        "strategy": "young",
+        "sim_time": 11.04635081186907,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 202,
+        "strategy": "young",
+        "sim_time": 18.55013840042985,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 203,
+        "strategy": "young",
+        "sim_time": 22.977761337594163,
+        "evaluations_recomputed": 315
+      },
+      {
+        "run": 204,
+        "strategy": "young",
+        "sim_time": 9.323529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 205,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 206,
+        "strategy": "young",
+        "sim_time": 21.65554181603478,
+        "evaluations_recomputed": 625
+      },
+      {
+        "run": 207,
+        "strategy": "young",
+        "sim_time": 13.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 208,
+        "strategy": "young",
+        "sim_time": 11.047994319206188,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 209,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 210,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 211,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 212,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 213,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 214,
+        "strategy": "young",
+        "sim_time": 20.161177525701817,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 215,
+        "strategy": "young",
+        "sim_time": 13.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 216,
+        "strategy": "young",
+        "sim_time": 17.307695361483447,
+        "evaluations_recomputed": 180
+      },
+      {
+        "run": 217,
+        "strategy": "young",
+        "sim_time": 38.86751002774233,
+        "evaluations_recomputed": 915
+      },
+      {
+        "run": 218,
+        "strategy": "young",
+        "sim_time": 13.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 219,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 220,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 221,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 222,
+        "strategy": "young",
+        "sim_time": 9.911764705882351,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 223,
+        "strategy": "young",
+        "sim_time": 13.352941176470585,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 224,
+        "strategy": "young",
+        "sim_time": 25.529411764705902,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 225,
+        "strategy": "young",
+        "sim_time": 13.98245714361341,
+        "evaluations_recomputed": 180
+      },
+      {
+        "run": 226,
+        "strategy": "young",
+        "sim_time": 8.147058823529411,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 227,
+        "strategy": "young",
+        "sim_time": 15.83713242371305,
+        "evaluations_recomputed": 225
+      },
+      {
+        "run": 228,
+        "strategy": "young",
+        "sim_time": 8.147058823529411,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 229,
+        "strategy": "young",
+        "sim_time": 7.558823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 230,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 231,
+        "strategy": "young",
+        "sim_time": 17.97058823529412,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 232,
+        "strategy": "young",
+        "sim_time": 16.115779271154636,
+        "evaluations_recomputed": 200
+      },
+      {
+        "run": 233,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 234,
+        "strategy": "young",
+        "sim_time": 15.117647058823525,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 235,
+        "strategy": "young",
+        "sim_time": 14.46419308683902,
+        "evaluations_recomputed": 225
+      },
+      {
+        "run": 236,
+        "strategy": "young",
+        "sim_time": 13.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 237,
+        "strategy": "young",
+        "sim_time": 9.323529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 238,
+        "strategy": "young",
+        "sim_time": 22.036442562289203,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 239,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 240,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 241,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 242,
+        "strategy": "young",
+        "sim_time": 20.22985390083013,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 243,
+        "strategy": "young",
+        "sim_time": 23.982435611669693,
+        "evaluations_recomputed": 695
+      },
+      {
+        "run": 244,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 245,
+        "strategy": "young",
+        "sim_time": 12.764705882352938,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 246,
+        "strategy": "young",
+        "sim_time": 12.764705882352938,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 247,
+        "strategy": "young",
+        "sim_time": 36.20558147931617,
+        "evaluations_recomputed": 360
+      },
+      {
+        "run": 248,
+        "strategy": "young",
+        "sim_time": 8.931836398701316,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 249,
+        "strategy": "young",
+        "sim_time": 33.73527983283057,
+        "evaluations_recomputed": 540
+      },
+      {
+        "run": 250,
+        "strategy": "young",
+        "sim_time": 5.794117647058823,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 251,
+        "strategy": "young",
+        "sim_time": 6.970588235294117,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 252,
+        "strategy": "young",
+        "sim_time": 21.607796675659205,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 253,
+        "strategy": "young",
+        "sim_time": 26.46673631021255,
+        "evaluations_recomputed": 380
+      },
+      {
+        "run": 254,
+        "strategy": "young",
+        "sim_time": 10.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 255,
+        "strategy": "young",
+        "sim_time": 16.161192113772394,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 256,
+        "strategy": "young",
+        "sim_time": 8.735294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 257,
+        "strategy": "young",
+        "sim_time": 13.352941176470585,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 258,
+        "strategy": "young",
+        "sim_time": 30.73529411764709,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 259,
+        "strategy": "young",
+        "sim_time": 33.00000000000003,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 260,
+        "strategy": "young",
+        "sim_time": 26.7125354446194,
+        "evaluations_recomputed": 605
+      },
+      {
+        "run": 261,
+        "strategy": "young",
+        "sim_time": 32.18962493381404,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 262,
+        "strategy": "young",
+        "sim_time": 12.725687840851066,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 263,
+        "strategy": "young",
+        "sim_time": 17.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 264,
+        "strategy": "young",
+        "sim_time": 36.30450801776183,
+        "evaluations_recomputed": 180
+      },
+      {
+        "run": 265,
+        "strategy": "young",
+        "sim_time": 8.147058823529411,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 266,
+        "strategy": "young",
+        "sim_time": 20.794757287941874,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 267,
+        "strategy": "young",
+        "sim_time": 12.679847346965683,
+        "evaluations_recomputed": 245
+      },
+      {
+        "run": 268,
+        "strategy": "young",
+        "sim_time": 9.911764705882351,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 269,
+        "strategy": "young",
+        "sim_time": 16.804714144288393,
+        "evaluations_recomputed": 315
+      },
+      {
+        "run": 270,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 271,
+        "strategy": "young",
+        "sim_time": 18.558823529411768,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 272,
+        "strategy": "young",
+        "sim_time": 25.976901916523612,
+        "evaluations_recomputed": 315
+      },
+      {
+        "run": 273,
+        "strategy": "young",
+        "sim_time": 20.673963879820715,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 274,
+        "strategy": "young",
+        "sim_time": 8.195121810969228,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 275,
+        "strategy": "young",
+        "sim_time": 57.590566465065336,
+        "evaluations_recomputed": 1730
+      },
+      {
+        "run": 276,
+        "strategy": "young",
+        "sim_time": 16.205882352941174,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 277,
+        "strategy": "young",
+        "sim_time": 8.461585502321867,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 278,
+        "strategy": "young",
+        "sim_time": 8.147058823529411,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 279,
+        "strategy": "young",
+        "sim_time": 9.323529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 280,
+        "strategy": "young",
+        "sim_time": 15.117647058823525,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 281,
+        "strategy": "young",
+        "sim_time": 23.176470588235308,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 282,
+        "strategy": "young",
+        "sim_time": 10.999999999999998,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 283,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 284,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 285,
+        "strategy": "young",
+        "sim_time": 13.941176470588232,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 286,
+        "strategy": "young",
+        "sim_time": 6.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 287,
+        "strategy": "young",
+        "sim_time": 14.608630989725643,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 288,
+        "strategy": "young",
+        "sim_time": 7.558823529411764,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 289,
+        "strategy": "young",
+        "sim_time": 12.840947076599338,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 290,
+        "strategy": "young",
+        "sim_time": 9.911764705882351,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 291,
+        "strategy": "young",
+        "sim_time": 15.34395358543285,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 292,
+        "strategy": "young",
+        "sim_time": 26.515866449369003,
+        "evaluations_recomputed": 270
+      },
+      {
+        "run": 293,
+        "strategy": "young",
+        "sim_time": 8.735294117647058,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 294,
+        "strategy": "young",
+        "sim_time": 34.187201586651696,
+        "evaluations_recomputed": 585
+      },
+      {
+        "run": 295,
+        "strategy": "young",
+        "sim_time": 9.323529411764705,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 296,
+        "strategy": "young",
+        "sim_time": 11.378682220958899,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 297,
+        "strategy": "young",
+        "sim_time": 19.449794801450636,
+        "evaluations_recomputed": 245
+      },
+      {
+        "run": 298,
+        "strategy": "young",
+        "sim_time": 12.414666233010719,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 299,
+        "strategy": "young",
+        "sim_time": 46.1833139137951,
+        "evaluations_recomputed": 990
+      },
+      {
+        "run": 0,
+        "strategy": "génération",
+        "sim_time": 12.179238061166672,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 1,
+        "strategy": "génération",
+        "sim_time": 23.00601444218636,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 2,
+        "strategy": "génération",
+        "sim_time": 44.84117179386371,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 3,
+        "strategy": "génération",
+        "sim_time": 22.385921467265412,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 4,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 5,
+        "strategy": "génération",
+        "sim_time": 17.22373309028871,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 6,
+        "strategy": "génération",
+        "sim_time": 10.348263447604024,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 7,
+        "strategy": "génération",
+        "sim_time": 52.8742682802985,
+        "evaluations_recomputed": 1010
+      },
+      {
+        "run": 8,
+        "strategy": "génération",
+        "sim_time": 13.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 9,
+        "strategy": "génération",
+        "sim_time": 58.03778137765717,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 10,
+        "strategy": "génération",
+        "sim_time": 18.026923589710506,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 11,
+        "strategy": "génération",
+        "sim_time": 25.704843585511846,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 12,
+        "strategy": "génération",
+        "sim_time": 19.08823529411765,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 13,
+        "strategy": "génération",
+        "sim_time": 39.76470588235294,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 14,
+        "strategy": "génération",
+        "sim_time": 13.399378702413843,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 15,
+        "strategy": "génération",
+        "sim_time": 32.14705882352943,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 16,
+        "strategy": "génération",
+        "sim_time": 12.558823529411763,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 17,
+        "strategy": "génération",
+        "sim_time": 72.6069952209979,
+        "evaluations_recomputed": 1370
+      },
+      {
+        "run": 18,
+        "strategy": "génération",
+        "sim_time": 34.904141514959534,
+        "evaluations_recomputed": 425
+      },
+      {
+        "run": 19,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 20,
+        "strategy": "génération",
+        "sim_time": 45.94016493952635,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 21,
+        "strategy": "génération",
+        "sim_time": 18.72076964533251,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 22,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 23,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 24,
+        "strategy": "génération",
+        "sim_time": 45.196136110141516,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 25,
+        "strategy": "génération",
+        "sim_time": 36.36666865768688,
+        "evaluations_recomputed": 470
+      },
+      {
+        "run": 26,
+        "strategy": "génération",
+        "sim_time": 14.735294117647056,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 27,
+        "strategy": "génération",
+        "sim_time": 19.408141239795732,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 28,
+        "strategy": "génération",
+        "sim_time": 14.735294117647056,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 29,
+        "strategy": "génération",
+        "sim_time": 31.23550435131847,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 30,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 31,
+        "strategy": "génération",
+        "sim_time": 19.08823529411765,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 32,
+        "strategy": "génération",
+        "sim_time": 11.726910233673461,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 33,
+        "strategy": "génération",
+        "sim_time": 16.684183966392833,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 34,
+        "strategy": "génération",
+        "sim_time": 29.37204568894714,
+        "evaluations_recomputed": 560
+      },
+      {
+        "run": 35,
+        "strategy": "génération",
+        "sim_time": 19.08823529411765,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 36,
+        "strategy": "génération",
+        "sim_time": 12.080410256543823,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 37,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 38,
+        "strategy": "génération",
+        "sim_time": 12.732324086286479,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 39,
+        "strategy": "génération",
+        "sim_time": 28.882352941176485,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 40,
+        "strategy": "génération",
+        "sim_time": 33.23380867858694,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 41,
+        "strategy": "génération",
+        "sim_time": 28.947270290190616,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 42,
+        "strategy": "génération",
+        "sim_time": 11.844183545087663,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 43,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 44,
+        "strategy": "génération",
+        "sim_time": 28.43727970476117,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 45,
+        "strategy": "génération",
+        "sim_time": 11.470588235294116,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 46,
+        "strategy": "génération",
+        "sim_time": 24.642971447112984,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 47,
+        "strategy": "génération",
+        "sim_time": 12.558823529411763,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 48,
+        "strategy": "génération",
+        "sim_time": 15.849264157660759,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 49,
+        "strategy": "génération",
+        "sim_time": 34.32352941176472,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 50,
+        "strategy": "génération",
+        "sim_time": 13.252316754295594,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 51,
+        "strategy": "génération",
+        "sim_time": 31.533158189710758,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 52,
+        "strategy": "génération",
+        "sim_time": 38.135659556328264,
+        "evaluations_recomputed": 245
+      },
+      {
+        "run": 53,
+        "strategy": "génération",
+        "sim_time": 13.887213888388903,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 54,
+        "strategy": "génération",
+        "sim_time": 12.558823529411763,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 55,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 56,
+        "strategy": "génération",
+        "sim_time": 20.486643409816903,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 57,
+        "strategy": "génération",
+        "sim_time": 21.637195701655617,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 58,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 59,
+        "strategy": "génération",
+        "sim_time": 21.65699500640332,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 60,
+        "strategy": "génération",
+        "sim_time": 29.848889662663865,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 61,
+        "strategy": "génération",
+        "sim_time": 21.264705882352946,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 62,
+        "strategy": "génération",
+        "sim_time": 94.62931120092342,
+        "evaluations_recomputed": 1460
+      },
+      {
+        "run": 63,
+        "strategy": "génération",
+        "sim_time": 12.558823529411763,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 64,
+        "strategy": "génération",
+        "sim_time": 42.64132993745926,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 65,
+        "strategy": "génération",
+        "sim_time": 10.231123806101923,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 66,
+        "strategy": "génération",
+        "sim_time": 19.62377979148536,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 67,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 68,
+        "strategy": "génération",
+        "sim_time": 11.470588235294116,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 69,
+        "strategy": "génération",
+        "sim_time": 21.16359728278813,
+        "evaluations_recomputed": 380
+      },
+      {
+        "run": 70,
+        "strategy": "génération",
+        "sim_time": 56.8705140063238,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 71,
+        "strategy": "génération",
+        "sim_time": 28.882352941176485,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 72,
+        "strategy": "génération",
+        "sim_time": 59.50807198119158,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 73,
+        "strategy": "génération",
+        "sim_time": 68.89026762055505,
+        "evaluations_recomputed": 1370
+      },
+      {
+        "run": 74,
+        "strategy": "génération",
+        "sim_time": 37.45898263100974,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 75,
+        "strategy": "génération",
+        "sim_time": 44.22394937916017,
+        "evaluations_recomputed": 740
+      },
+      {
+        "run": 76,
+        "strategy": "génération",
+        "sim_time": 41.85809412930315,
+        "evaluations_recomputed": 180
+      },
+      {
+        "run": 77,
+        "strategy": "génération",
+        "sim_time": 23.441176470588243,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 78,
+        "strategy": "génération",
+        "sim_time": 24.36655298574956,
+        "evaluations_recomputed": 335
+      },
+      {
+        "run": 79,
+        "strategy": "génération",
+        "sim_time": 22.352941176470594,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 80,
+        "strategy": "génération",
+        "sim_time": 14.0377761409665,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 81,
+        "strategy": "génération",
+        "sim_time": 22.103571282217587,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 82,
+        "strategy": "génération",
+        "sim_time": 41.95606222699231,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 83,
+        "strategy": "génération",
+        "sim_time": 21.966608066662264,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 84,
+        "strategy": "génération",
+        "sim_time": 11.538429701801,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 85,
+        "strategy": "génération",
+        "sim_time": 27.25412658003702,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 86,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 87,
+        "strategy": "génération",
+        "sim_time": 24.830203310164155,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 88,
+        "strategy": "génération",
+        "sim_time": 25.61764705882354,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 89,
+        "strategy": "génération",
+        "sim_time": 26.78526459348339,
+        "evaluations_recomputed": 380
+      },
+      {
+        "run": 90,
+        "strategy": "génération",
+        "sim_time": 19.57415129171859,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 91,
+        "strategy": "génération",
+        "sim_time": 31.0613067908129,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 92,
+        "strategy": "génération",
+        "sim_time": 25.67173784669205,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 93,
+        "strategy": "génération",
+        "sim_time": 16.20756095071978,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 94,
+        "strategy": "génération",
+        "sim_time": 44.610832547494226,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 95,
+        "strategy": "génération",
+        "sim_time": 15.044063886376605,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 96,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 97,
+        "strategy": "génération",
+        "sim_time": 14.735294117647056,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 98,
+        "strategy": "génération",
+        "sim_time": 20.176470588235297,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 99,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 100,
+        "strategy": "génération",
+        "sim_time": 10.0129875596215,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 101,
+        "strategy": "génération",
+        "sim_time": 58.79129122509679,
+        "evaluations_recomputed": 135
+      },
+      {
+        "run": 102,
+        "strategy": "génération",
+        "sim_time": 10.911443607388184,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 103,
+        "strategy": "génération",
+        "sim_time": 14.735294117647056,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 104,
+        "strategy": "génération",
+        "sim_time": 28.882352941176485,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 105,
+        "strategy": "génération",
+        "sim_time": 14.214769672615606,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 106,
+        "strategy": "génération",
+        "sim_time": 16.267696152751313,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 107,
+        "strategy": "génération",
+        "sim_time": 18.572194059662376,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 108,
+        "strategy": "génération",
+        "sim_time": 22.352941176470594,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 109,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 110,
+        "strategy": "génération",
+        "sim_time": 36.93666047641658,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 111,
+        "strategy": "génération",
+        "sim_time": 13.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 112,
+        "strategy": "génération",
+        "sim_time": 28.882352941176485,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 113,
+        "strategy": "génération",
+        "sim_time": 12.558823529411763,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 114,
+        "strategy": "génération",
+        "sim_time": 27.027519212717124,
+        "evaluations_recomputed": 515
+      },
+      {
+        "run": 115,
+        "strategy": "génération",
+        "sim_time": 49.584669613320706,
+        "evaluations_recomputed": 920
+      },
+      {
+        "run": 116,
+        "strategy": "génération",
+        "sim_time": 39.79395327460481,
+        "evaluations_recomputed": 330
+      },
+      {
+        "run": 117,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 118,
+        "strategy": "génération",
+        "sim_time": 55.35746672885681,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 119,
+        "strategy": "génération",
+        "sim_time": 13.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 120,
+        "strategy": "génération",
+        "sim_time": 12.206114512691189,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 121,
+        "strategy": "génération",
+        "sim_time": 12.558823529411763,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 122,
+        "strategy": "génération",
+        "sim_time": 15.823529411764703,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 123,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 124,
+        "strategy": "génération",
+        "sim_time": 24.66708779569228,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 125,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 126,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 127,
+        "strategy": "génération",
+        "sim_time": 25.208161983869303,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 128,
+        "strategy": "génération",
+        "sim_time": 14.735294117647056,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 129,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 130,
+        "strategy": "génération",
+        "sim_time": 24.355313968703538,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 131,
+        "strategy": "génération",
+        "sim_time": 26.064154773061475,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 132,
+        "strategy": "génération",
+        "sim_time": 27.9547327934972,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 133,
+        "strategy": "génération",
+        "sim_time": 14.735294117647056,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 134,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 135,
+        "strategy": "génération",
+        "sim_time": 30.53247528918103,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 136,
+        "strategy": "génération",
+        "sim_time": 57.67907003774132,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 137,
+        "strategy": "génération",
+        "sim_time": 30.393828944506932,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 138,
+        "strategy": "génération",
+        "sim_time": 40.85294117647059,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 139,
+        "strategy": "génération",
+        "sim_time": 24.626765064164495,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 140,
+        "strategy": "génération",
+        "sim_time": 44.707186873109244,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 141,
+        "strategy": "génération",
+        "sim_time": 42.98063839147035,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 142,
+        "strategy": "génération",
+        "sim_time": 13.668013420717543,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 143,
+        "strategy": "génération",
+        "sim_time": 11.470588235294116,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 144,
+        "strategy": "génération",
+        "sim_time": 28.875519150503933,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 145,
+        "strategy": "génération",
+        "sim_time": 31.058823529411782,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 146,
+        "strategy": "génération",
+        "sim_time": 25.61764705882354,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 147,
+        "strategy": "génération",
+        "sim_time": 64.87422591656664,
+        "evaluations_recomputed": 290
+      },
+      {
+        "run": 148,
+        "strategy": "génération",
+        "sim_time": 33.71578979814922,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 149,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 150,
+        "strategy": "génération",
+        "sim_time": 34.99530351702358,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 151,
+        "strategy": "génération",
+        "sim_time": 51.76211879896186,
+        "evaluations_recomputed": 965
+      },
+      {
+        "run": 152,
+        "strategy": "génération",
+        "sim_time": 12.211141621859102,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 153,
+        "strategy": "génération",
+        "sim_time": 11.300262161224364,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 154,
+        "strategy": "génération",
+        "sim_time": 26.850245828787795,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 155,
+        "strategy": "génération",
+        "sim_time": 20.741601386352375,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 156,
+        "strategy": "génération",
+        "sim_time": 11.470588235294116,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 157,
+        "strategy": "génération",
+        "sim_time": 18.32733860270381,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 158,
+        "strategy": "génération",
+        "sim_time": 24.69230426053171,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 159,
+        "strategy": "génération",
+        "sim_time": 26.618524777386952,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 160,
+        "strategy": "génération",
+        "sim_time": 12.814547415143528,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 161,
+        "strategy": "génération",
+        "sim_time": 12.558823529411763,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 162,
+        "strategy": "génération",
+        "sim_time": 32.40254591001417,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 163,
+        "strategy": "génération",
+        "sim_time": 26.705882352941188,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 164,
+        "strategy": "génération",
+        "sim_time": 11.470588235294116,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 165,
+        "strategy": "génération",
+        "sim_time": 10.869813629203314,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 166,
+        "strategy": "génération",
+        "sim_time": 10.011464230962726,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 167,
+        "strategy": "génération",
+        "sim_time": 58.28822994759368,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 168,
+        "strategy": "génération",
+        "sim_time": 19.355926172091507,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 169,
+        "strategy": "génération",
+        "sim_time": 36.80766337435428,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 170,
+        "strategy": "génération",
+        "sim_time": 19.08823529411765,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 171,
+        "strategy": "génération",
+        "sim_time": 26.705882352941188,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 172,
+        "strategy": "génération",
+        "sim_time": 18.0,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 173,
+        "strategy": "génération",
+        "sim_time": 60.01281108271651,
+        "evaluations_recomputed": 180
+      },
+      {
+        "run": 174,
+        "strategy": "génération",
+        "sim_time": 22.83609085199033,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 175,
+        "strategy": "génération",
+        "sim_time": 28.355533241776556,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 176,
+        "strategy": "génération",
+        "sim_time": 14.800395888508325,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 177,
+        "strategy": "génération",
+        "sim_time": 19.515833713025877,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 178,
+        "strategy": "génération",
+        "sim_time": 15.823529411764703,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 179,
+        "strategy": "génération",
+        "sim_time": 36.25564256876898,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 180,
+        "strategy": "génération",
+        "sim_time": 23.889065329684847,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 181,
+        "strategy": "génération",
+        "sim_time": 18.0,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 182,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 183,
+        "strategy": "génération",
+        "sim_time": 27.667955866095472,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 184,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 185,
+        "strategy": "génération",
+        "sim_time": 18.052783672048985,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 186,
+        "strategy": "génération",
+        "sim_time": 26.295384110108365,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 187,
+        "strategy": "génération",
+        "sim_time": 56.40345046505098,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 188,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 189,
+        "strategy": "génération",
+        "sim_time": 11.470588235294116,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 190,
+        "strategy": "génération",
+        "sim_time": 20.53627523692317,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 191,
+        "strategy": "génération",
+        "sim_time": 14.597685509142247,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 192,
+        "strategy": "génération",
+        "sim_time": 24.862562360605946,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 193,
+        "strategy": "génération",
+        "sim_time": 21.034734535390534,
+        "evaluations_recomputed": 155
+      },
+      {
+        "run": 194,
+        "strategy": "génération",
+        "sim_time": 21.55107182964488,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 195,
+        "strategy": "génération",
+        "sim_time": 27.794117647058837,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 196,
+        "strategy": "génération",
+        "sim_time": 10.608766237881255,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 197,
+        "strategy": "génération",
+        "sim_time": 49.426334099603686,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 198,
+        "strategy": "génération",
+        "sim_time": 17.927369537400878,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 199,
+        "strategy": "génération",
+        "sim_time": 45.36487008004636,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 200,
+        "strategy": "génération",
+        "sim_time": 30.426980012056585,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 201,
+        "strategy": "génération",
+        "sim_time": 13.634586105986717,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 202,
+        "strategy": "génération",
+        "sim_time": 30.432491341606337,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 203,
+        "strategy": "génération",
+        "sim_time": 31.477761337594167,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 204,
+        "strategy": "génération",
+        "sim_time": 15.823529411764703,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 205,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 206,
+        "strategy": "génération",
+        "sim_time": 12.908836644029753,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 207,
+        "strategy": "génération",
+        "sim_time": 25.44137705989694,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 208,
+        "strategy": "génération",
+        "sim_time": 16.547994319206186,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 209,
+        "strategy": "génération",
+        "sim_time": 11.470588235294116,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 210,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 211,
+        "strategy": "génération",
+        "sim_time": 12.58503152439088,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 212,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 213,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 214,
+        "strategy": "génération",
+        "sim_time": 31.013454818798465,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 215,
+        "strategy": "génération",
+        "sim_time": 23.441176470588243,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 216,
+        "strategy": "génération",
+        "sim_time": 25.050180325170757,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 217,
+        "strategy": "génération",
+        "sim_time": 37.37043354357885,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 218,
+        "strategy": "génération",
+        "sim_time": 23.441176470588243,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 219,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 220,
+        "strategy": "génération",
+        "sim_time": 12.3616123507294,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 221,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 222,
+        "strategy": "génération",
+        "sim_time": 18.314416416278505,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 223,
+        "strategy": "génération",
+        "sim_time": 22.352941176470594,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 224,
+        "strategy": "génération",
+        "sim_time": 84.93667511176939,
+        "evaluations_recomputed": 1640
+      },
+      {
+        "run": 225,
+        "strategy": "génération",
+        "sim_time": 19.97342367343261,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 226,
+        "strategy": "génération",
+        "sim_time": 13.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 227,
+        "strategy": "génération",
+        "sim_time": 21.425367717830706,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 228,
+        "strategy": "génération",
+        "sim_time": 17.793467805338217,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 229,
+        "strategy": "génération",
+        "sim_time": 12.558823529411763,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 230,
+        "strategy": "génération",
+        "sim_time": 11.470588235294116,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 231,
+        "strategy": "génération",
+        "sim_time": 29.970588235294134,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 232,
+        "strategy": "génération",
+        "sim_time": 27.216498545605504,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 233,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 234,
+        "strategy": "génération",
+        "sim_time": 26.56980740619929,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 235,
+        "strategy": "génération",
+        "sim_time": 19.052428380956673,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 236,
+        "strategy": "génération",
+        "sim_time": 23.441176470588243,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 237,
+        "strategy": "génération",
+        "sim_time": 15.823529411764703,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 238,
+        "strategy": "génération",
+        "sim_time": 26.082667833360127,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 239,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 240,
+        "strategy": "génération",
+        "sim_time": 11.470588235294116,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 241,
+        "strategy": "génération",
+        "sim_time": 11.470588235294116,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 242,
+        "strategy": "génération",
+        "sim_time": 30.759265665536024,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 243,
+        "strategy": "génération",
+        "sim_time": 34.84600274851331,
+        "evaluations_recomputed": 470
+      },
+      {
+        "run": 244,
+        "strategy": "génération",
+        "sim_time": 9.294117647058822,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 245,
+        "strategy": "génération",
+        "sim_time": 21.264705882352946,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 246,
+        "strategy": "génération",
+        "sim_time": 21.981586845360184,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 247,
+        "strategy": "génération",
+        "sim_time": 53.35264030284556,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 248,
+        "strategy": "génération",
+        "sim_time": 9.84360110458367,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 249,
+        "strategy": "génération",
+        "sim_time": 45.08822100930113,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 250,
+        "strategy": "génération",
+        "sim_time": 9.803555047621817,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 251,
+        "strategy": "génération",
+        "sim_time": 11.470588235294116,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 252,
+        "strategy": "génération",
+        "sim_time": 33.99014961683568,
+        "evaluations_recomputed": 110
+      },
+      {
+        "run": 253,
+        "strategy": "génération",
+        "sim_time": 40.87431507469397,
+        "evaluations_recomputed": 200
+      },
+      {
+        "run": 254,
+        "strategy": "génération",
+        "sim_time": 32.45616303790972,
+        "evaluations_recomputed": 515
+      },
+      {
+        "run": 255,
+        "strategy": "génération",
+        "sim_time": 24.95025405718586,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 256,
+        "strategy": "génération",
+        "sim_time": 14.735294117647056,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 257,
+        "strategy": "génération",
+        "sim_time": 23.804366405809297,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 258,
+        "strategy": "génération",
+        "sim_time": 55.73723846657361,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 259,
+        "strategy": "génération",
+        "sim_time": 54.49999999999997,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 260,
+        "strategy": "génération",
+        "sim_time": 26.376805421425185,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 261,
+        "strategy": "génération",
+        "sim_time": 51.553862816697915,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 262,
+        "strategy": "génération",
+        "sim_time": 19.725687840851073,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 263,
+        "strategy": "génération",
+        "sim_time": 28.882352941176485,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 264,
+        "strategy": "génération",
+        "sim_time": 57.8605791020023,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 265,
+        "strategy": "génération",
+        "sim_time": 13.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 266,
+        "strategy": "génération",
+        "sim_time": 26.560293335095743,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 267,
+        "strategy": "génération",
+        "sim_time": 15.410434841473537,
+        "evaluations_recomputed": 90
+      },
+      {
+        "run": 268,
+        "strategy": "génération",
+        "sim_time": 16.91176470588235,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 269,
+        "strategy": "génération",
+        "sim_time": 21.3047141442884,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 270,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 271,
+        "strategy": "génération",
+        "sim_time": 31.058823529411782,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 272,
+        "strategy": "génération",
+        "sim_time": 37.53156770227886,
+        "evaluations_recomputed": 180
+      },
+      {
+        "run": 273,
+        "strategy": "génération",
+        "sim_time": 31.350434468056022,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 274,
+        "strategy": "génération",
+        "sim_time": 12.573767939346528,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 275,
+        "strategy": "génération",
+        "sim_time": 115.15635364943294,
+        "evaluations_recomputed": 2425
+      },
+      {
+        "run": 276,
+        "strategy": "génération",
+        "sim_time": 27.98761860329534,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 277,
+        "strategy": "génération",
+        "sim_time": 12.475406422293597,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 278,
+        "strategy": "génération",
+        "sim_time": 13.64705882352941,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 279,
+        "strategy": "génération",
+        "sim_time": 17.66964311991363,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 280,
+        "strategy": "génération",
+        "sim_time": 27.975063673211224,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 281,
+        "strategy": "génération",
+        "sim_time": 38.6764705882353,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 282,
+        "strategy": "génération",
+        "sim_time": 18.0,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 283,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 284,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 285,
+        "strategy": "génération",
+        "sim_time": 23.441176470588243,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 286,
+        "strategy": "génération",
+        "sim_time": 10.38235294117647,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 287,
+        "strategy": "génération",
+        "sim_time": 16.42303449023766,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 288,
+        "strategy": "génération",
+        "sim_time": 12.558823529411763,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 289,
+        "strategy": "génération",
+        "sim_time": 20.41338055087739,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 290,
+        "strategy": "génération",
+        "sim_time": 18.17190313316901,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 291,
+        "strategy": "génération",
+        "sim_time": 16.688027350020985,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 292,
+        "strategy": "génération",
+        "sim_time": 37.01586644936899,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 293,
+        "strategy": "génération",
+        "sim_time": 14.735294117647056,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 294,
+        "strategy": "génération",
+        "sim_time": 108.26313498163535,
+        "evaluations_recomputed": 2445
+      },
+      {
+        "run": 295,
+        "strategy": "génération",
+        "sim_time": 15.823529411764703,
+        "evaluations_recomputed": 0
+      },
+      {
+        "run": 296,
+        "strategy": "génération",
+        "sim_time": 17.3786822209589,
+        "evaluations_recomputed": 65
+      },
+      {
+        "run": 297,
+        "strategy": "génération",
+        "sim_time": 23.551059476315796,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 298,
+        "strategy": "génération",
+        "sim_time": 11.649960350657778,
+        "evaluations_recomputed": 45
+      },
+      {
+        "run": 299,
+        "strategy": "génération",
+        "sim_time": 55.09507861967745,
+        "evaluations_recomputed": 90
+      }
+    ],
+    "agg": [
+      {
+        "strategy": "aucun",
+        "time": {
+          "mean": 21.204639528009483,
+          "sd": 27.90627170811273,
+          "ci95": 3.157891922620513,
+          "n": 300
+        },
+        "recomputed": {
+          "mean": 559.4166666666666,
+          "sd": 1544.483573264053,
+          "ci95": 174.77476932945936,
+          "n": 300
+        },
+        "lost": {
+          "mean": 7.353659135852605,
+          "sd": 20.282558440275306,
+          "ci95": 2.2951875527680636,
+          "n": 300
+        },
+        "checkpoints": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 300
+        },
+        "failures": {
+          "mean": 0.9666666666666667,
+          "sd": 2.0312497320126743,
+          "ci95": 0.22985754559549904,
+          "n": 300
+        },
+        "save_failures": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 300
+        },
+        "restore_failures": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0,
+          "n": 300
+        },
+        "slower_share_pct": null,
+        "gain_time": null,
+        "gain_recomputed": null,
+        "same_law": 300,
+        "runs": 300
+      },
+      {
+        "strategy": "young",
+        "time": {
+          "mean": 15.943365218020046,
+          "sd": 10.544168259609267,
+          "ci95": 1.193184963080959,
+          "n": 300
+        },
+        "recomputed": {
+          "mean": 151.56666666666666,
+          "sd": 311.7316704101106,
+          "ci95": 35.27575930993697,
+          "n": 300
+        },
+        "lost": {
+          "mean": 2.1073848258631824,
+          "sd": 4.239585320575442,
+          "ci95": 0.4797542423129769,
+          "n": 300
+        },
+        "checkpoints": {
+          "mean": 2.11,
+          "sd": 1.5051416893491198,
+          "ci95": 0.1703228160647915,
+          "n": 300
+        },
+        "failures": {
+          "mean": 0.7566666666666667,
+          "sd": 1.1350845542837182,
+          "ci95": 0.12844690910186346,
+          "n": 300
+        },
+        "save_failures": {
+          "mean": 0.05333333333333334,
+          "sd": 0.2250727616773127,
+          "ci95": 0.025469380630163196,
+          "n": 300
+        },
+        "restore_failures": {
+          "mean": 0.03666666666666667,
+          "sd": 0.1882560935128119,
+          "ci95": 0.021303182428177022,
+          "n": 300
+        },
+        "slower_share_pct": 79.0,
+        "gain_time": {
+          "gain_pct": 24.811901673875436,
+          "ci95_pct": 11.643227731618593,
+          "n": 300
+        },
+        "gain_recomputed": {
+          "gain_pct": 72.90630120661403,
+          "ci95_pct": 28.905167800299083,
+          "n": 300
+        },
+        "same_law": 300,
+        "runs": 300
+      },
+      {
+        "strategy": "génération",
+        "time": {
+          "mean": 24.555086461115078,
+          "sd": 16.07761791336927,
+          "ci95": 1.8193537379214924,
+          "n": 300
+        },
+        "recomputed": {
+          "mean": 90.9,
+          "sd": 285.1568071820735,
+          "ci95": 32.26853044001357,
+          "n": 300
+        },
+        "lost": {
+          "mean": 1.475772735624879,
+          "sd": 3.866656273576649,
+          "ci95": 0.43755334792099376,
+          "n": 300
+        },
+        "checkpoints": {
+          "mean": 20.583333333333332,
+          "sd": 13.667689686266996,
+          "ci95": 1.546644686635038,
+          "n": 300
+        },
+        "failures": {
+          "mean": 1.24,
+          "sd": 1.4197837698668263,
+          "ci95": 0.16066365817784006,
+          "n": 300
+        },
+        "save_failures": {
+          "mean": 0.59,
+          "sd": 0.8588901604351442,
+          "ci95": 0.09719257120498406,
+          "n": 300
+        },
+        "restore_failures": {
+          "mean": 0.10666666666666667,
+          "sd": 0.34980485083512136,
+          "ci95": 0.039584145259524854,
+          "n": 300
+        },
+        "slower_share_pct": 81.0,
+        "gain_time": {
+          "gain_pct": -15.800537088498691,
+          "ci95_pct": 12.240575302555555,
+          "n": 300
+        },
+        "gain_recomputed": {
+          "gain_pct": 83.75093102934605,
+          "ci95_pct": 31.21175538745417,
+          "n": 300
+        },
+        "same_law": 300,
+        "runs": 300
+      }
+    ],
+    "ref_time": {
+      "mean": 11.91764705882353,
+      "sd": 6.505790175372538,
+      "ci95": 0.7361994629723412,
+      "n": 300
+    }
+  },
+  "id": "GC-04",
+  "title": "GP sous pannes : configuration de référence",
+  "domain": "GC",
+  "case": "pannes",
+  "objective": "Mesurer le bénéfice principal annoncé par l'article : réduction du temps CVM et des évaluations recalculées, sur des runs appariés (sans checkpoint, Young, une sauvegarde par génération).",
+  "measures": "temps CVM, évaluations recalculées, travail perdu, gains appariés, distribution, loi identique",
+  "origin": "article (abstract : 56,73 % et 92,34 %)",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 780.8,
+  "finished": "2026-12-12T07:56:34"
+}

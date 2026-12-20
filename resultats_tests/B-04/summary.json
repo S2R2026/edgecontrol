@@ -1,0 +1,146 @@
+{
+  "headline": "conclusion indépendante du réglage pour 3/5 paramètres (rl_epsilon, cbl_k, cbl_fraction)",
+  "verdict": "OK",
+  "markdown": "Un paramètre varié à la fois autour du réglage nominal (en gras dans le plan), 15 graines ; GP standard sur les mêmes graines : θ médian 0.0993. « Indépendante du réglage » = la variante reste du même côté de GP pour toutes les valeurs.\n\n| Variante | Paramètre | Valeur | θ médian | Δ vs GP | Évaluations médianes |\n|---|---|---|---|---|---|\n| GP-M | memetic_period | 2 | 0.1089 | +9.6 % | 1835 |\n| GP-M | memetic_period | 5 | 0.0945 | -4.9 % | 1130 |\n| GP-M | memetic_period | 10 | 0.0998 | +0.4 % | 725 |\n| GP-M | memetic_budget | 30 | 0.0976 | -1.8 % | 875 |\n| GP-M | memetic_budget | 60 | 0.0945 | -4.9 % | 1130 |\n| GP-M | memetic_budget | 120 | 0.1011 | +1.8 % | 1250 |\n| GP-R | rl_epsilon | 0.05 | 0.1052 | +5.9 % | 740 |\n| GP-R | rl_epsilon | 0.15 | 0.1106 | +11.3 % | 740 |\n| GP-R | rl_epsilon | 0.3 | 0.1195 | +20.3 % | 650 |\n| GP-C | cbl_k | 1 | 0.0932 | -6.2 % | 605 |\n| GP-C | cbl_k | 3 | 0.0906 | -8.8 % | 785 |\n| GP-C | cbl_k | 5 | 0.0937 | -5.7 % | 650 |\n| GP-C | cbl_fraction | 0.25 | 0.0971 | -2.3 % | 560 |\n| GP-C | cbl_fraction | 0.5 | 0.0906 | -8.8 % | 785 |\n| GP-C | cbl_fraction | 0.75 | 0.0934 | -6.0 % | 695 |",
+  "plot": {
+    "kind": "bars",
+    "title": "Sensibilité aux hyperparamètres (θ médian ; tirets : GP)",
+    "panels": [
+      {
+        "title": "GP-M : memetic_period",
+        "categories": [
+          "2",
+          "5",
+          "10"
+        ],
+        "series": {
+          "θ médian": {
+            "values": [
+              0.1088701020723633,
+              0.09450444556181825,
+              0.09975835655939835
+            ]
+          }
+        },
+        "hline": 0.09933937117273309,
+        "hlabel": "GP",
+        "ylabel": "θ"
+      },
+      {
+        "title": "GP-M : memetic_budget",
+        "categories": [
+          "30",
+          "60",
+          "120"
+        ],
+        "series": {
+          "θ médian": {
+            "values": [
+              0.09758358229146305,
+              0.09450444556181825,
+              0.10108367476935881
+            ]
+          }
+        },
+        "hline": 0.09933937117273309,
+        "hlabel": "GP",
+        "ylabel": "θ"
+      },
+      {
+        "title": "GP-R : rl_epsilon",
+        "categories": [
+          "0.05",
+          "0.15",
+          "0.3"
+        ],
+        "series": {
+          "θ médian": {
+            "values": [
+              0.10522347018144891,
+              0.11056766797873283,
+              0.11953475846382536
+            ]
+          }
+        },
+        "hline": 0.09933937117273309,
+        "hlabel": "GP",
+        "ylabel": "θ"
+      },
+      {
+        "title": "GP-C : cbl_k",
+        "categories": [
+          "1",
+          "3",
+          "5"
+        ],
+        "series": {
+          "θ médian": {
+            "values": [
+              0.09316721180356843,
+              0.09060736355975221,
+              0.09365875535453674
+            ]
+          }
+        },
+        "hline": 0.09933937117273309,
+        "hlabel": "GP",
+        "ylabel": "θ"
+      },
+      {
+        "title": "GP-C : cbl_fraction",
+        "categories": [
+          "0.25",
+          "0.5",
+          "0.75"
+        ],
+        "series": {
+          "θ médian": {
+            "values": [
+              0.09708447176096424,
+              0.09060736355975221,
+              0.0933903675097402
+            ]
+          }
+        },
+        "hline": 0.09933937117273309,
+        "hlabel": "GP",
+        "ylabel": "θ"
+      }
+    ]
+  },
+  "id": "B-04",
+  "title": "Sensibilité aux hyperparamètres des variantes",
+  "domain": "B",
+  "case": "qualité",
+  "objective": "Vérifier que le gain d'une variante ne tient pas à un réglage particulier : un paramètre varié à la fois autour du réglage nominal (M : période et budget DE ; R : exploration ε ; C : nombre de cas k et part de la population issue des cas).",
+  "measures": "θ médian et évaluations pour chaque réglage",
+  "origin": "M : période {2, 5, 10}, budget {30, 60, 120} ; R : ε {0,05 ; 0,15 ; 0,3} ; C : k {1, 3, 5}, part {0,25 ; 0,5 ; 0,75}",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 141.8,
+  "finished": "2026-12-12T12:54:36"
+}

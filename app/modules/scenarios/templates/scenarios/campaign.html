@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Campagne #{{ c.id }}{% endblock %}
+{% block content %}
+<div class="actions" style="justify-content:space-between">
+  <div>
+    <h1>{{ c.name }} <span class="badge {{ c.status }}" id="status">{{ c.status }}</span></h1>
+    <p class="sub">Plant <a href="{{ url_for('plants.detail', plant_id=c.plant_id) }}">{{ c.plant_name }}</a> · {{ definition.laws|length }} lois × {{ definition.scenarios|length }} scénarios · par {{ c.owner }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn ghost" id="csv" href="{{ url_for('scenarios.campaign_csv', cid=c.id) }}" hidden>Exporter CSV</a>
+    <form method="post" action="{{ url_for('scenarios.campaign_delete', cid=c.id) }}" class="inline" onsubmit="return confirm('Supprimer ?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn danger">Supprimer</button></form>
+  </div>
+</div>
+<div class="card" id="progress-card"><div class="actions" style="justify-content:space-between"><span id="ptext">En attente…</span></div><div class="progress"><div id="pbar" style="width:0"></div></div></div>
+<p class="err-msg" id="error"></p>
+
+<div id="results" hidden>
+  <div class="grid-2">
+    <div>
+      <h2>Classement</h2>
+      <div class="table-wrap"><table id="ranking"></table></div>
+      <p class="muted">Score global = moyenne des scores par scénario ; « victoires » = scénarios où la loi obtient le meilleur score ; « échecs » = scénarios terminés à plus de 20 % de la référence (ou divergence), notés 0.</p>
+    </div>
+    <div>
+      <h2>Profil par scénario</h2>
+      <div class="card"><canvas id="radar" class="plot"></canvas><div id="radar-lg"></div></div>
+    </div>
+  </div>
+
+  <h2>Carte des scores (cliquez une case)</h2>
+  <div class="table-wrap"><table class="heat" id="heat"></table></div>
+
+  <h2 id="detail-title">Détail</h2>
+  <div class="actions" style="margin-bottom:10px">
+    <select id="scen-select" style="width:auto"></select>
+    <span class="muted" id="scen-desc"></span>
+  </div>
+  <div class="grid-2">
+    <div class="card"><canvas id="p-y" class="plot"></canvas><div id="lg-y"></div></div>
+    <div class="card"><canvas id="p-s" class="plot"></canvas><div class="muted" style="font-size:12px">Zones rouges : CVM en panne.</div></div>
+  </div>
+  <div class="table-wrap" style="margin-top:12px"><table id="mtable"></table></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='plots.js') }}"></script>
+<script>
+const DEF = {{ definition|tojson }};
+const CATS = {{ categories|tojson }};
+const URL_ = "{{ url_for('scenarios.campaign_data', cid=c.id) }}";
+const SIM = "{{ url_for('simulator.index') }}";
+const PLANT = {{ c.plant_id }};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+const fmt = v => v == null ? '—' : (Math.abs(v) >= 1e4 || (Math.abs(v) < 1e-3 && v !== 0) ? (+v).toExponential(2) : (+v).toPrecision(3));
+const heat = s => s == null ? 'transparent' : `hsla(${Math.round(s * 1.2)}, 62%, 46%, 0.28)`;
+let R = null, selLaw = 0, selScen = 0;
+
+function simLink(li, si) {
+  const law = DEF.laws[li], sc = DEF.scenarios[si], q = new URLSearchParams({plant_id: PLANT, scenario: sc.id});
+  if (law.source === 'expr') q.set('expr_a', law.expression); else q.set('law_a', law.source);
+  return SIM + '?' + q;
+}
+function renderRanking() {
+  const rows = R.ranking.map(r => `<tr><td class="${r.rank === 1 ? 'rank-1' : ''}">${r.rank}</td><td>${esc(r.label)}</td>
+    <td style="min-width:140px"><div class="progress"><div style="width:${r.score}%"></div></div></td><td class="num"><strong>${r.score}</strong></td>
+    <td class="num">${r.wins}</td><td class="num">${r.failed || '—'}</td></tr>`).join('');
+  $('ranking').innerHTML = `<tr><th>#</th><th>Loi</th><th>Score</th><th class="num">/100</th><th class="num">Victoires</th><th class="num">Échecs</th></tr>` + rows;
+}
+function renderRadar() {
+  const axes = DEF.scenarios.map(s => s.label);
+  const series = DEF.laws.map((l, li) => ({label: l.label, values: DEF.scenarios.map((_, si) => R.cells[`${li}|${si}`].score ?? 0)}));
+  radarPlot($('radar'), axes, series, {height: 340});
+  $('radar-lg').innerHTML = legendHTML(series);
+}
+function renderHeat() {
+  const head = `<tr><th>Loi \\ scénario</th>${DEF.scenarios.map(s => `<th class="rot" title="${esc(CATS[s.category] || s.category)}">${esc(s.label)}</th>`).join('')}</tr>`;
+  const rows = DEF.laws.map((l, li) => `<tr><td>${esc(l.label)}</td>${DEF.scenarios.map((s, si) => {
+    const cell = R.cells[`${li}|${si}`], m = s.measures[0];
+    const sub = cell.diverged ? 'diverge' : cell.failed ? 'échec du suivi' : `${R.metric_info[m].label.split(' ')[0]} ${fmt(cell.metrics[m])}`;
+    return `<td class="cell ${li === selLaw && si === selScen ? 'sel' : ''}" data-l="${li}" data-s="${si}" style="background:${heat(cell.score)}">${cell.score ?? '—'}<small>${esc(sub)}</small></td>`;
+  }).join('')}</tr>`).join('');
+  $('heat').innerHTML = head + rows;
+  document.querySelectorAll('#heat td.cell').forEach(td => td.onclick = () => { selLaw = +td.dataset.l; selScen = +td.dataset.s; $('scen-select').value = selScen; renderHeat(); renderDetail(); });
+}
+function renderDetail() {
+  const si = selScen, sc = DEF.scenarios[si];
+  $('detail-title').textContent = 'Détail : ' + sc.label;
+  $('scen-desc').textContent = (CATS[sc.category] || sc.category) + ' · ' + sc.definition.repetitions + ' répétition(s) · durée ' + sc.definition.duration.toFixed(1) + ' s';
+  const trajs = DEF.laws.map((_, li) => R.traj[`${li}|${si}`]);
+  const t0 = trajs[0], shade = [];
+  let start = null; t0.down.forEach((d, i) => { if (d && start === null) start = i; if (!d && start !== null) { shade.push([start, i]); start = null; } });
+  if (start !== null) shade.push([start, t0.down.length - 1]);
+  const ys = trajs.map((t, li) => ({label: DEF.laws[li].label, data: t.y, width: li === selLaw ? 3 : 1.6}));
+  ys.push({label: 'ϑ', data: t0.ref, color: '--muted', dash: [6, 4], width: 1.5});
+  linePlot($('p-y'), ys, {dt: t0.dt, title: 'Sortie α₀ et référence ϑ', shade, height: 280});
+  $('lg-y').innerHTML = legendHTML(ys);
+  linePlot($('p-s'), trajs.map((t, li) => ({label: DEF.laws[li].label, data: t.s, width: li === selLaw ? 2.5 : 1.2})), {dt: t0.dt, title: 'Commande σ', shade, height: 280});
+  const ms = sc.measures, best = {};
+  ms.forEach(m => { const vals = DEF.laws.map((_, li) => R.cells[`${li}|${si}`]).filter(c => !c.failed).map(c => c.metrics[m]).filter(v => v != null); best[m] = vals.length ? ((R.metric_info[m] || {}).better === 'higher' ? Math.max(...vals) : Math.min(...vals)) : null; });
+  $('mtable').innerHTML = `<tr><th>Loi</th><th class="num">Score</th>${ms.map(m => `<th class="num">${esc(R.metric_info[m].label)}${R.metric_info[m].unit ? ' (' + R.metric_info[m].unit + ')' : ''}${R.metric_info[m].better === 'higher' ? ' ↑' : ''}</th>`).join('')}<th class="num">θ</th><th></th></tr>` +
+    DEF.laws.map((l, li) => { const cell = R.cells[`${li}|${si}`];
+      return `<tr><td>${li === selLaw ? '<strong>' : ''}${esc(l.label)}${li === selLaw ? '</strong>' : ''}${cell.failed ? ' <span class="badge failed">échec</span>' : ''}</td><td class="num">${cell.score ?? '—'}</td>${ms.map(m => {
+        const v = cell.metrics[m], sd = cell.std[m];
+        return `<td class="num ${v != null && !cell.failed && v === best[m] && DEF.laws.length > 1 ? 'better' : ''}">${fmt(v)}${sd ? ' <span class="muted">± ' + fmt(sd) + '</span>' : ''}</td>`; }).join('')}
+        <td class="num">${fmt(cell.theta)}</td><td><a class="btn small ghost" href="${simLink(li, si)}">Simulateur</a></td></tr>`; }).join('');
+}
+async function refresh() {
+  const d = await (await fetch(URL_)).json();
+  const st = $('status'); st.textContent = d.status; st.className = 'badge ' + d.status;
+  const pct = d.total ? Math.round(100 * d.progress / d.total) : 0;
+  $('pbar').style.width = (d.status === 'done' ? 100 : pct) + '%';
+  $('ptext').textContent = d.status === 'done' ? `Terminé : ${d.total} simulations.` : `${d.progress} / ${d.total || '…'} simulations`;
+  $('error').textContent = d.error || '';
+  if (d.status === 'done' && d.results) {
+    R = d.results; $('results').hidden = false; $('csv').hidden = false;
+    $('scen-select').innerHTML = DEF.scenarios.map((s, i) => `<option value="${i}">${esc(s.label)}</option>`).join('');
+    $('scen-select').onchange = () => { selScen = +$('scen-select').value; renderHeat(); renderDetail(); };
+    selLaw = R.ranking[0].law;
+    renderRanking(); renderRadar(); renderHeat(); renderDetail();
+    window.onresize = () => { renderRadar(); renderDetail(); };
+  } else if (['queued', 'running'].includes(d.status)) setTimeout(refresh, 700);
+}
+refresh();
+</script>
+{% endblock %}

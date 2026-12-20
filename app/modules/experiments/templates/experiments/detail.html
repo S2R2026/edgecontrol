@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Expérience #{{ exp.id }}{% endblock %}
+{% block content %}
+<div class="actions" style="justify-content:space-between">
+  <div>
+    <h1>Expérience #{{ exp.id }} <span class="badge {{ exp.status }}" id="status">{{ exp.status }}</span></h1>
+    <p class="sub"><a href="{{ url_for('plants.detail', plant_id=exp.plant_id) }}">{{ exp.plant_name }}</a> · <code>{{ exp.plant_idp }}</code> · {{ exp.cvm_name or 'CVM libérée' }} · coût <code>{{ exp.cost_fn }}</code>, ε = {{ exp.epsilon }} · par {{ exp.owner }}</p>
+  </div>
+  <div class="actions">
+    {% if exp.status in ('queued', 'running') %}
+    <form method="post" action="{{ url_for('experiments.cancel', exp_id=exp.id) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn danger">Annuler</button></form>
+    {% else %}
+    <form method="post" action="{{ url_for('experiments.delete', exp_id=exp.id) }}" class="inline" onsubmit="return confirm('Supprimer ?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn danger">Supprimer</button></form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card stat"><div class="label">Meilleur θ</div><div class="value" id="best">—</div></div>
+  <div class="card stat"><div class="label">Génération</div><div class="value" id="gen">—</div></div>
+  <div class="card stat"><div class="label">Checkpoints / pannes</div><div class="value" id="ck">—</div></div>
+  <div class="card stat"><div class="label">Rollbacks / restarts</div><div class="value" id="rb">—</div></div>
+</div>
+
+<h2>Loi de commande σ = C(α)</h2>
+<div class="law" id="law">en cours d'apprentissage…</div>
+<p class="muted" id="reason"></p>
+
+<div class="grid-2">
+  <div><h2>Convergence du GP</h2><div class="card"><div class="chart-box"><canvas id="conv"></canvas></div></div></div>
+  <div><h2>Réponse du plant avec la meilleure loi</h2><div class="card"><div class="chart-box"><canvas id="traj"></canvas></div></div></div>
+</div>
+
+<div class="grid-2">
+  <div>
+    <h2>Bilan d'exécution sur la CVM</h2>
+    <div class="card"><dl class="kv" id="stats"><dt class="muted">Disponible à la fin de l'expérience.</dt><dd></dd></dl></div>
+  </div>
+  <div>
+    <h2>Événements (temps simulé)</h2>
+    <div class="card"><div class="timeline" id="events"><span class="muted">—</span></div></div>
+  </div>
+</div>
+
+<h2>Paramètres</h2>
+<div class="grid-2">
+  <div class="card"><strong>GP</strong><dl class="kv">{% for k, v in gp.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl></div>
+  <div class="card"><strong>Checkpoint</strong><dl class="kv"><dt>lg</dt><dd>{{ exp.task_length }} M instr.</dd>{% for k, v in ck.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const url = "{{ url_for('experiments.data', exp_id=exp.id) }}";
+const fmt = x => x == null ? '—' : (Math.abs(x) < 1e-3 || Math.abs(x) >= 1e4 ? x.toExponential(3) : (+x).toPrecision(4));
+const conv = mkChart('conv', {type: 'line',
+  data: {labels: [], datasets: [
+    {label: 'Meilleur θ', data: [], borderColor: C('--accent'), pointRadius: 0, borderWidth: 2},
+    {label: 'θ moyen', data: [], borderColor: C('--muted'), pointRadius: 0, borderWidth: 1.5, borderDash: [4,3]}]},
+  options: {scales: {x: {title: {display: true, text: 'génération'}}, y: {type: 'logarithmic', title: {display: true, text: 'θ (log)'}}}}});
+const traj = mkChart('traj', {type: 'line', data: {labels: [], datasets: []},
+  options: {scales: {x: {title: {display: true, text: 't (s)'}, ticks: {maxTicksLimit: 8}},
+                     y: {title: {display: true, text: 'α₀'}}, y1: {position: 'right', grid: {drawOnChartArea: false}, title: {display: true, text: 'σ'}}}}});
+const labels = {sim_time: 'Temps total (s)', useful_time: 'Travail utile (s)', lost_time: 'Travail perdu (s)',
+  checkpoint_time: 'Temps de sauvegarde (s)', recovery_time: 'Temps de reprise (s)', interval: 'Intervalle I (s)',
+  theta_alpha: 'θα (sans bruit)', theta_sigma: 'θσ (sans bruit)', theta_noiseless: 'θ (sans bruit)',
+  evaluations: 'Évaluations', generations: 'Générations'};
+let done = false;
+async function refresh() {
+  const d = await (await fetch(url)).json();
+  const st = document.getElementById('status'); st.textContent = d.status; st.className = 'badge ' + d.status;
+  const g = d.generations;
+  if (conv) {
+    conv.data.labels = g.map(x => x.generation);
+    conv.data.datasets[0].data = g.map(x => Math.max(x.best, 1e-9));
+    conv.data.datasets[1].data = g.map(x => x.mean == null ? null : Math.max(x.mean, 1e-9));
+    conv.update();
+  }
+  if (g.length) {
+    const last = g[g.length - 1];
+    document.getElementById('gen').textContent = last.generation;
+    document.getElementById('best').textContent = fmt(d.best_cost ?? last.best);
+    document.getElementById('law').textContent = 'σ = ' + (d.best_law || last.best_law);
+  }
+  const n = k => d.events.filter(e => e.kind === k).length;
+  document.getElementById('ck').textContent = n('checkpoint') + ' / ' + n('failure');
+  document.getElementById('rb').textContent = n('rollback') + ' / ' + n('restart');
+  const ev = document.getElementById('events');
+  ev.innerHTML = d.events.length ? d.events.slice(-120).map(e => `<span class="ev ${e.kind}">${e.kind} @${(+e.t).toFixed(1)}</span>`).join('') : '<span class="muted">—</span>';
+  if (d.stop_reason) document.getElementById('reason').textContent = 'Arrêt : ' + d.stop_reason;
+  if (d.error) document.getElementById('reason').textContent = 'Erreur : ' + d.error;
+  if (d.trajectory && traj) {
+    const t = d.trajectory.alpha.map((_, i) => ((i + 1) * d.dt).toFixed(2));
+    traj.data.labels = t;
+    traj.data.datasets = [
+      {label: 'ϑ', data: t.map(() => d.reference), borderColor: C('--muted'), borderDash: [6,4], pointRadius: 0, borderWidth: 1.5},
+      {label: 'α₀', data: d.trajectory.alpha, borderColor: C('--accent'), pointRadius: 0, borderWidth: 2},
+      {label: 'σ', data: d.trajectory.sigma, borderColor: C('--warn'), pointRadius: 0, borderWidth: 1, yAxisID: 'y1'}];
+    traj.update();
+  }
+  if (d.stats) {
+    document.getElementById('stats').innerHTML = Object.keys(labels).filter(k => k in d.stats)
+      .map(k => `<dt>${labels[k]}</dt><dd>${typeof d.stats[k] === 'number' && !Number.isInteger(d.stats[k]) ? fmt(d.stats[k]) : d.stats[k]}</dd>`).join('');
+  }
+  done = !['queued', 'running', 'cancelling'].includes(d.status);
+  if (!done) setTimeout(refresh, 1000);
+}
+refresh();
+</script>
+{% endblock %}

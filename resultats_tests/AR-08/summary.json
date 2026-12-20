@@ -1,0 +1,248 @@
+{
+  "headline": "20/20 valeurs de l'article reproduites à la précision publiée, 0 à moins de 1 %, 0 en écart",
+  "verdict": "REPRODUIT",
+  "comparison": [
+    {
+      "élément": "p = 0.0",
+      "grandeur": "H(K*) (s)",
+      "article": 41.63,
+      "campagne": 41.6326,
+      "écart": 0.0026,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.0",
+      "grandeur": "MC avec (s)",
+      "article": 93.03,
+      "campagne": 93.0281,
+      "écart": -0.0019,
+      "écart (%)": -0.0,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.0",
+      "grandeur": "MC sans (s)",
+      "article": 77.08,
+      "campagne": 77.0751,
+      "écart": -0.0049,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.0",
+      "grandeur": "Travail perdu (s)",
+      "article": 47.47,
+      "campagne": 47.4656,
+      "écart": -0.0044,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.0",
+      "grandeur": "Gain (%)",
+      "article": -20.69,
+      "campagne": -20.6928,
+      "écart": -0.0028,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.5",
+      "grandeur": "H(K*) (s)",
+      "article": 40.21,
+      "campagne": 40.2133,
+      "écart": 0.0033,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.5",
+      "grandeur": "MC avec (s)",
+      "article": 61.77,
+      "campagne": 61.7715,
+      "écart": 0.0015,
+      "écart (%)": 0.0,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.5",
+      "grandeur": "MC sans (s)",
+      "article": 77.08,
+      "campagne": 77.0751,
+      "écart": -0.0049,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.5",
+      "grandeur": "Travail perdu (s)",
+      "article": 22.74,
+      "campagne": 22.739,
+      "écart": -0.001,
+      "écart (%)": -0.0,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.5",
+      "grandeur": "Gain (%)",
+      "article": 19.86,
+      "campagne": 19.8625,
+      "écart": 0.0025,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.9",
+      "grandeur": "H(K*) (s)",
+      "article": 39.08,
+      "campagne": 39.0779,
+      "écart": -0.0021,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.9",
+      "grandeur": "MC avec (s)",
+      "article": 42.63,
+      "campagne": 42.6331,
+      "écart": 0.0031,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.9",
+      "grandeur": "MC sans (s)",
+      "article": 77.08,
+      "campagne": 77.0751,
+      "écart": -0.0049,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.9",
+      "grandeur": "Travail perdu (s)",
+      "article": 7.5,
+      "campagne": 7.5006,
+      "écart": 0.0006,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 0.9",
+      "grandeur": "Gain (%)",
+      "article": 44.69,
+      "campagne": 44.6938,
+      "écart": 0.0038,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 1.0",
+      "grandeur": "H(K*) (s)",
+      "article": 38.79,
+      "campagne": 38.794,
+      "écart": 0.004,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 1.0",
+      "grandeur": "MC avec (s)",
+      "article": 38.84,
+      "campagne": 38.838,
+      "écart": -0.002,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 1.0",
+      "grandeur": "MC sans (s)",
+      "article": 77.08,
+      "campagne": 77.0751,
+      "écart": -0.0049,
+      "écart (%)": -0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 1.0",
+      "grandeur": "Travail perdu (s)",
+      "article": 4.44,
+      "campagne": 4.4405,
+      "écart": 0.0005,
+      "écart (%)": 0.01,
+      "statut": "REPRODUIT"
+    },
+    {
+      "élément": "p = 1.0",
+      "grandeur": "Gain (%)",
+      "article": 49.61,
+      "campagne": 49.6108,
+      "écart": 0.0008,
+      "écart (%)": 0.0,
+      "statut": "REPRODUIT"
+    }
+  ],
+  "markdown": "| Élément | Grandeur | Article | Campagne | Écart | Écart (%) | Statut |\n|---|---|---|---|---|---|---|\n| p = 0.0 | H(K*) (s) | 41.63 | 41.6326 | 0.0026 | 0.01 | REPRODUIT |\n| p = 0.0 | MC avec (s) | 93.03 | 93.0281 | -0.0019 | -0 | REPRODUIT |\n| p = 0.0 | MC sans (s) | 77.08 | 77.0751 | -0.0049 | -0.01 | REPRODUIT |\n| p = 0.0 | Travail perdu (s) | 47.47 | 47.4656 | -0.0044 | -0.01 | REPRODUIT |\n| p = 0.0 | Gain (%) | -20.69 | -20.6928 | -0.0028 | 0.01 | REPRODUIT |\n| p = 0.5 | H(K*) (s) | 40.21 | 40.2133 | 0.0033 | 0.01 | REPRODUIT |\n| p = 0.5 | MC avec (s) | 61.77 | 61.7715 | 0.0015 | 0 | REPRODUIT |\n| p = 0.5 | MC sans (s) | 77.08 | 77.0751 | -0.0049 | -0.01 | REPRODUIT |\n| p = 0.5 | Travail perdu (s) | 22.74 | 22.739 | -0.001 | -0 | REPRODUIT |\n| p = 0.5 | Gain (%) | 19.86 | 19.8625 | 0.0025 | 0.01 | REPRODUIT |\n| p = 0.9 | H(K*) (s) | 39.08 | 39.0779 | -0.0021 | -0.01 | REPRODUIT |\n| p = 0.9 | MC avec (s) | 42.63 | 42.6331 | 0.0031 | 0.01 | REPRODUIT |\n| p = 0.9 | MC sans (s) | 77.08 | 77.0751 | -0.0049 | -0.01 | REPRODUIT |\n| p = 0.9 | Travail perdu (s) | 7.5 | 7.5006 | 0.0006 | 0.01 | REPRODUIT |\n| p = 0.9 | Gain (%) | 44.69 | 44.6938 | 0.0038 | 0.01 | REPRODUIT |\n| p = 1.0 | H(K*) (s) | 38.79 | 38.794 | 0.004 | 0.01 | REPRODUIT |\n| p = 1.0 | MC avec (s) | 38.84 | 38.838 | -0.002 | -0.01 | REPRODUIT |\n| p = 1.0 | MC sans (s) | 77.08 | 77.0751 | -0.0049 | -0.01 | REPRODUIT |\n| p = 1.0 | Travail perdu (s) | 4.44 | 4.4405 | 0.0005 | 0.01 | REPRODUIT |\n| p = 1.0 | Gain (%) | 49.61 | 49.6108 | 0.0008 | 0 | REPRODUIT |",
+  "plot": {
+    "kind": "ar_lines",
+    "x": [
+      0.0,
+      0.5,
+      0.9,
+      1.0
+    ],
+    "xlabel": "Probabilité de restauration p",
+    "series": {
+      "H(K*)": [
+        41.63258167300306,
+        40.21328911596886,
+        39.077855070341506,
+        38.79399655893467
+      ],
+      "MC avec checkpoint": [
+        93.02809089812374,
+        61.77150478569101,
+        42.63313087577334,
+        38.83799853776278
+      ]
+    },
+    "ylabel": "Temps (s)",
+    "name": "fiabilite_restauration"
+  },
+  "id": "AR-08",
+  "title": "Fiabilité de la restauration (Table 10, Fig. 17)",
+  "domain": "AR",
+  "case": "réplication",
+  "objective": "Vérifier que le simulateur reproduit la Table 10 (p de 0 à 1).",
+  "measures": "H(K*), MC avec et sans, travail perdu, gain",
+  "origin": "article (Table 10, Fig. 17)",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 3.2,
+  "finished": "2026-12-12T12:40:17"
+}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Checkpoints{% endblock %}
+{% block content %}
+<h1>Calculateur de checkpoints</h1>
+<p class="sub">Choisir le nombre K et l'intervalle I des sauvegardes : comparer le temps attendu H (éq. 10) à une simulation Monte-Carlo de l'Algorithme 3 (200 exécutions).</p>
+<form method="post" class="stack">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <fieldset><legend>Tâche et pannes</legend>
+    <div class="row">
+      <div><label>lg (M instructions)</label><input name="lg" type="number" step="any" value="{{ f.lg }}"></div>
+      <div><label>MIPS de la CVM</label><input name="mips" type="number" step="any" value="{{ f.mips }}"></div>
+      <div><label>Unités de travail (granularité, recommandé ≥ 60)</label><input name="units" type="number" min="1" value="{{ f.units }}"></div>
+      <div><label>η (1/s)</label><input name="eta" type="number" step="any" value="{{ f.eta }}"></div>
+      <div><label>φc (s)</label><input name="phi_c" type="number" step="any" value="{{ f.phi_c }}"></div>
+      <div><label>p</label><input name="p_rollback" type="number" step="any" min="0" max="1" value="{{ f.p_rollback }}"></div>
+      <div><label>ε rollback (s)</label><input name="rollback_cost" type="number" step="any" value="{{ f.rollback_cost }}"></div>
+      <div><label>δ restart (s)</label><input name="restart_cost" type="number" step="any" value="{{ f.restart_cost }}"></div>
+    </div>
+  </fieldset>
+  <p class="muted">Les sauvegardes ne sont possibles qu’entre deux unités. Choisissez assez d’unités pour permettre plusieurs checkpoints pendant la tâche. Le calculateur exclut la sauvegarde finale inutile d’une tâche terminée.</p>
+  <button class="btn">Calculer</button>
+</form>
+
+{% if r %}
+<div class="grid" style="margin-top:20px">
+  <div class="card stat"><div class="label">φ = lg / MIPS</div><div class="value">{{ '%.2f'|format(r.work) }} s</div></div>
+  <div class="card stat"><div class="label">K optimal (min H)</div><div class="value">{{ r.k_opt }}</div></div>
+  <div class="card stat"><div class="label">I = φ / K*</div><div class="value">{{ '%.2f'|format(r.i_opt) }} s</div></div>
+  <div class="card stat"><div class="label">I* Young √(2φc/η)</div><div class="value">{{ '%.2f'|format(r.i_young) }} s</div></div>
+  <div class="card stat"><div class="label">Stratégie conseillée (modèle)</div><div class="value">{% if r.k_best == 0 %}sans checkpoint{% else %}K = {{ r.k_best }}{% endif %}</div></div>
+</div>
+
+<div class="grid-2">
+  <div><h2>H(K) — temps attendu</h2><div class="card"><div class="chart-box"><canvas id="h"></canvas></div></div></div>
+  <div><h2>Monte-Carlo (Algorithme 3)</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Stratégie</th><th class="num">Temps moyen ± IC95</th><th class="num">Gain apparié</th><th class="num">Ckpts</th><th class="num">Pannes</th><th class="num">Perdu</th><th class="num">Rollback</th><th class="num">Restart</th><th class="num">Échecs</th></tr>
+      {% for label, m, g in [('Intervalle de Young', r.mc_young, r.gain_young), ('Intervalle φ/K*', r.mc_kopt, r.gain_kopt), ('Sans checkpoint', r.mc_none, none)] %}
+      <tr><td>{{ label }}</td>
+        {% if m.mean_time is not none %}
+        <td class="num">{{ '%.2f'|format(m.mean_time) }} ± {{ '%.2f'|format(m.ci95) }} s</td>
+        <td class="num">{% if g %}{{ '%.1f'|format(g.gain_pct) }} ± {{ '%.1f'|format(g.ci95_pct) }} %{% else %}—{% endif %}</td>
+        <td class="num">{{ '%.1f'|format(m.checkpoints) }}</td>
+        <td class="num">{{ '%.1f'|format(m.failures) }}</td><td class="num">{{ '%.2f'|format(m.lost_time) }} s</td><td class="num">{{ '%.1f'|format(m.rollbacks) }}</td><td class="num">{{ '%.1f'|format(m.restarts) }}</td>
+        {% else %}<td class="num" colspan="7">n'aboutit pas</td>{% endif %}
+        <td class="num">{{ m.aborted }}</td></tr>
+      {% endfor %}
+      <tr><td>H analytique (K*)</td><td class="num">{{ '%.2f'|format(r.h_opt) }} s</td><td colspan="7"></td></tr>
+      <tr><td>H analytique sans checkpoint (K = 0)</td><td class="num">{{ '%.2f'|format(r.h_none) }} s</td><td colspan="7"></td></tr>
+    </table></div>
+    <p class="muted">H(K) est une approximation analytique ; la simulation est discrète et tient compte des rollbacks et redémarrages. Les deux modèles peuvent différer, notamment lorsque le rollback échoue. Moyennes sur {{ r.mc_none.runs }} runs ; ± = demi-largeur de l'intervalle de confiance à 95 %. Les stratégies utilisent les mêmes graines (runs appariés) : le gain est calculé run par run par rapport à « sans checkpoint ». Sans checkpoint, chaque panne fait repartir la tâche du début : le temps explose quand φ dépasse le MTBF 1/η.</p>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if r %}
+<script>
+  const c = {{ r.curve|tojson }};
+  mkChart('h', {type: 'line',
+    data: {labels: c.map(x => x.k), datasets: [{label: 'H(K)', data: c.map(x => x.H), borderColor: C('--accent'), pointRadius: 2, borderWidth: 2}]},
+    options: {scales: {x: {title: {display: true, text: 'K (nombre de checkpoints)'}}, y: {title: {display: true, text: 'H (s)'}}}}});
+</script>
+{% endif %}
+{% endblock %}

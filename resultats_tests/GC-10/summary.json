@@ -1,0 +1,106 @@
+{
+  "headline": "η = 0.05 : erreur de suivi supplémentaire due au délai de déploiement 9.85 ± 3.84 sans checkpoint, 7.44 ± 3.13 avec (gain 24.4 ± 12.7 %)",
+  "verdict": "OK",
+  "markdown": "Loi de repli `σ = 2*e` jusqu'au déploiement de la loi GP, puis loi GP. Pour chaque paire de runs, les trois simulations (déploiement immédiat, sans checkpoint, avec checkpoint) couvrent le même horizon max(T) + 20 s ; erreur supplémentaire = IAE avec délai − IAE avec déploiement immédiat. Temps de déploiement = temps CVM mesuré par GC-05 (mêmes runs appariés).\n\n| η (s⁻¹) | Erreur supplémentaire sans checkpoint | Avec checkpoint (Young) | Gain apparié | 99ᵉ centile sans | 99ᵉ centile avec |\n|---|---|---|---|---|---|\n| 0.01 | 6.55 ± 3.53 | 6.51 ± 3.54 | 0.6 ± 2.3 % | 25.5 | 26.1 |\n| 0.02 | 7.21 ± 3.63 | 6.80 ± 3.13 | 5.7 ± 8.0 % | 38.5 | 29.1 |\n| 0.05 | 9.85 ± 3.84 | 7.44 ± 3.13 | 24.4 ± 12.7 % | 101.7 | 29.1 |\n| 0.1 | 16.06 ± 4.72 | 7.95 ± 1.42 | 50.5 ± 22.9 % | 191.2 | 45.4 |\n| 0.2 | 102.49 ± 44.38 | 9.63 ± 1.85 | 90.6 ± 42.8 % | 2269.4 | 60.4 |",
+  "plot": {
+    "kind": "gc_b1",
+    "etas": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "series": {
+      "aucun": [
+        {
+          "mean": 6.546545980291143,
+          "ci": 3.534881413021877,
+          "p99": 25.530189027756535
+        },
+        {
+          "mean": 7.209414020968793,
+          "ci": 3.6318949832399623,
+          "p99": 38.53689704108782
+        },
+        {
+          "mean": 9.846099324859699,
+          "ci": 3.8419590957540692,
+          "p99": 101.74684509148238
+        },
+        {
+          "mean": 16.06048712871516,
+          "ci": 4.720982375036639,
+          "p99": 191.23918789530904
+        },
+        {
+          "mean": 102.49101958619137,
+          "ci": 44.37500137916777,
+          "p99": 2269.3618087378454
+        }
+      ],
+      "young": [
+        {
+          "mean": 6.510385764149996,
+          "ci": 3.536321389224915,
+          "p99": 26.051400810128758
+        },
+        {
+          "mean": 6.795963422628881,
+          "ci": 3.130412148709883,
+          "p99": 29.087863297609047
+        },
+        {
+          "mean": 7.4395595660539975,
+          "ci": 3.128759912001958,
+          "p99": 29.087863297609047
+        },
+        {
+          "mean": 7.951004951634612,
+          "ci": 1.416957141380714,
+          "p99": 45.42733638967569
+        },
+        {
+          "mean": 9.633630284443738,
+          "ci": 1.8457957765441952,
+          "p99": 60.42812869738056
+        }
+      ]
+    }
+  },
+  "id": "GC-10",
+  "title": "Effet du checkpoint sur la commande en boucle fermée",
+  "domain": "GC",
+  "case": "pannes",
+  "objective": "Traduire le gain de calcul en qualité de commande : erreur de suivi supplémentaire due au délai de déploiement de la loi GP (loi de repli jusqu'au déploiement), avec et sans checkpoint.",
+  "measures": "erreur de suivi supplémentaire (IAE), gain apparié, 99ᵉ centile, selon η",
+  "origin": "nouveau (section 5.5)",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 37.7,
+  "finished": "2026-12-19T12:51:05"
+}

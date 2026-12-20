@@ -1,0 +1,634 @@
+{% extends "base.html" %}
+{% block title %}Simulateur{% endblock %}
+{% block content %}
+<h1>Simulateur</h1>
+<p class="sub">Rejouez un plant commandé par une loi, chargez un scénario expérimental, injectez des perturbations ou des pannes de CVM pendant la lecture, et comparez deux lois côte à côte.</p>
+
+<div class="sim-layout">
+  <aside class="sim-tools">
+    <details open class="card"><summary><strong>Plant</strong></summary>
+      <label>Système</label>
+      <select id="plant">
+        {% for p in plants %}<option value="{{ p.id }}" {{ 'selected' if p.id == plant_id }}>{{ p.name }} ({{ p.dynamics }})</option>{% endfor %}
+        <option value="" {{ 'selected' if not plant_id and not plants }}>Bac à sable (sans plant enregistré)</option>
+      </select>
+      <div id="sandbox" hidden>
+        <label>Dynamique</label><select id="sb-dyn">{% for n, d in dynamics.items() %}<option value="{{ n }}">{{ d.label }}</option>{% endfor %}</select>
+        <p class="muted" id="sb-desc"></p>
+        <div class="row" id="sb-params"></div>
+      </div>
+    </details>
+
+    <details open class="card"><summary><strong>Lois de commande</strong></summary>
+      <label>Loi A</label>
+      <select id="law-a-src"></select>
+      <input id="law-a-expr" placeholder="ex. 4*e + 1.2*ie + 0.8*de" hidden>
+      <label class="check"><input type="checkbox" id="cmp"> Comparer avec une loi B</label>
+      <div id="law-b" hidden>
+        <select id="law-b-src"></select>
+        <input id="law-b-expr" placeholder="ex. 2*e" hidden>
+      </div>
+      <p class="muted">Variables : <code>e</code> (ϑ − α0), <code>ie</code> (∫e), <code>de</code> (de/dt), <code>a0</code>, <code>a1</code>… Fonctions : sin cos exp log tan.</p>
+    </details>
+
+    <details open class="card"><summary><strong>Scénario</strong></summary>
+      <div id="scen-tools" hidden>
+        <label>Charger un scénario</label>
+        <select id="scen-load"><option value="">— scénarios prédéfinis et personnels —</option></select>
+        <p class="muted" id="scen-desc"></p>
+      </div>
+      <div class="row">
+        <div><label>Durée (s)</label><input id="duration" type="number" step="any" min="0.5"></div>
+        <div><label>dt (s)</label><input id="dt" type="number" step="any" min="0.001"></div>
+        <div><label>Référence ϑ</label><input id="reference" type="number" step="any"></div>
+        <div><label>Bruit capteurs</label><input id="noise" type="number" step="any" min="0"></div>
+        <div><label>Saturation |σ|</label><input id="sigma_limit" type="number" step="any" min="0.01" value="50"></div>
+        <div><label>Panne CVM : σ</label><select id="fail_mode"><option value="hold">maintenue</option><option value="zero">mise à 0</option></select></div>
+      </div>
+      <div class="ev-editor" data-list="ref_steps" data-cols="t:Instant (s),value:Nouvelle ϑ"><strong>Échelons de référence</strong></div>
+      <div class="ev-editor" data-list="disturbances" data-cols="t:Instant (s),amplitude:Choc sur α0"><strong>Perturbations</strong></div>
+      <div class="ev-editor" data-list="failures" data-cols="t:Début (s),duration:Durée (s)"><strong>Pannes de CVM</strong></div>
+      <button class="btn small ghost" id="scen-save" type="button" hidden style="margin-top:10px"><span class="ico" style="--i:url({{ url_for('static', filename='icons/save.svg') }})"></span> Enregistrer le scénario</button>
+    </details>
+
+    <details class="card" id="display-card"><summary><strong>Affichage et images</strong></summary>
+      <div class="row">
+        <div><label>Style</label><select id="style"><option value="illustrated">Illustré</option><option value="schema">Schéma</option></select></div>
+        <div><label>Arrière-plan</label><select id="bg">
+          <option value="scene">Scène intégrée</option><option value="none">Aucun</option>
+          {% for im in images %}<option value="img:{{ im.id }}">Image : {{ im.name }}</option>{% endfor %}
+        </select></div>
+      </div>
+      <label>Opacité de l'arrière-plan</label><input type="range" id="bg-opacity" min="0" max="100" value="45">
+      <label class="check"><input type="checkbox" id="trail" checked> Traînée (positions précédentes)</label>
+      <label class="check"><input type="checkbox" id="edge-chain" checked> Chaîne capteurs → CVM → actionneurs</label>
+      <hr class="sep">
+      <form method="post" action="{{ url_for('simulator.image_upload') }}" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="plant_id" value="{{ plant_id or '' }}">
+        <label>Ajouter une image (PNG, JPEG, GIF, WebP · 2 Mo)</label>
+        <input type="file" name="image" accept="image/png,image/jpeg,image/gif,image/webp" required>
+        <input name="name" placeholder="Nom (ex. photo de l'atelier)" style="margin-top:6px">
+        <button class="btn small" style="margin-top:6px"><span class="ico" style="--i:url({{ url_for('static', filename='icons/image.svg') }})"></span> Téléverser</button>
+      </form>
+      {% if images %}
+      <div class="img-list">
+        {% for im in images %}
+        <div class="img-item"><img src="{{ url_for('simulator.image_get', image_id=im.id) }}" alt="{{ im.name }}"><span>{{ im.name }}</span>
+          <form method="post" action="{{ url_for('simulator.image_delete', image_id=im.id) }}" onsubmit="return confirm('Supprimer cette image ?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small danger" title="Supprimer">×</button></form></div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </details>
+
+    <button class="btn wide" id="run">Simuler</button>
+    <p class="err-msg" id="sim-error"></p>
+  </aside>
+
+  <section class="sim-main">
+    <div class="card sim-stage" id="stage">
+      <div class="sim-toolbar">
+        <button class="btn small" id="play" title="Lecture / pause">▶</button>
+        <button class="btn small ghost" id="restart" title="Revenir au début">⏮</button>
+        <select id="speed" title="Vitesse"><option value="0.5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select>
+        <input type="range" id="scrub" min="0" max="0" value="0">
+        <span class="mono" id="clock">t = 0.00 s</span>
+        <button class="btn small ghost" id="snap" title="Capture PNG"><span class="ico" style="--i:url({{ url_for('static', filename='icons/camera.svg') }})"></span></button>
+        <button class="btn small ghost" id="full" title="Plein écran"><span class="ico" style="--i:url({{ url_for('static', filename='icons/expand.svg') }})"></span></button>
+      </div>
+      <canvas id="scene" height="360"></canvas>
+      <canvas id="timeline" height="58" title="Cliquez pour vous déplacer dans le temps"></canvas>
+      <div class="sim-toolbar inject">
+        <span class="muted">Maintenant :</span>
+        <button class="btn small ghost" id="inj-dist">Perturbation</button>
+        <input id="inj-dist-amp" type="number" step="any" value="0.5" title="amplitude">
+        <button class="btn small ghost" id="inj-fail">Panne CVM</button>
+        <input id="inj-fail-dur" type="number" step="any" value="2" title="durée (s)">
+        <button class="btn small ghost" id="inj-ref">Référence →</button>
+        <input id="inj-ref-val" type="number" step="any" value="1.5" title="nouvelle ϑ">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card"><strong>Instruments</strong><canvas id="instruments" class="plot" height="170"></canvas></div>
+      <div class="card"><strong id="phase-title">Portrait de phase</strong><canvas id="phase" class="plot" height="170"></canvas></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card"><canvas id="ch-y" class="plot"></canvas><div id="lg-y"></div></div>
+      <div class="card"><canvas id="ch-s" class="plot"></canvas><div id="lg-s"></div></div>
+    </div>
+
+    <div class="actions" style="justify-content:space-between;margin-top:16px">
+      <h2 style="margin:0">Indicateurs</h2>
+      <button class="btn small ghost" id="csv">Exporter CSV</button>
+    </div>
+    <div class="table-wrap" style="margin-top:10px"><table id="metrics"><tbody><tr><td class="muted">Lancez une simulation.</td></tr></tbody></table></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='plots.js') }}"></script>
+<script>
+const LIB = {{ library|tojson }};
+const DYN = {{ dynamics|tojson }};
+const PLANTS = {{ plant_info|tojson }};
+const LAW_A = {{ law_a|tojson }};
+const EXPR_A = {{ expr_a|tojson }};
+const SCEN_ID = {{ scenario_id|tojson }};
+const API = "{{ url_for('simulator.api_run') }}";
+const SCEN_API = "{{ url_for('simulator.index') }}".replace(/simulator\/$/, 'scenarios/api/');
+const IMG_URL = id => "{{ url_for('simulator.image_get', image_id=0) }}".replace(/0$/, id);
+const SCENE_URL = "{{ url_for('simulator.static', filename='scenes/') }}";
+const CSRF = "{{ csrf_token() }}";
+const $ = id => document.getElementById(id);
+const fmt = x => x == null ? '—' : (Math.abs(x) < 1e-3 && x !== 0 || Math.abs(x) >= 1e4 ? (+x).toExponential(2) : (+x).toPrecision(4));
+const scenario = {ref_steps: [], disturbances: [], failures: []};
+let sim = null, frame = 0, playing = false, lastTs = null, accum = 0, scenOptions = [];
+const prefs = (() => { try { return JSON.parse(localStorage.getItem('sim-prefs') || '{}'); } catch (e) { return {}; } })();
+const savePrefs = () => { try { localStorage.setItem('sim-prefs', JSON.stringify({style: $('style').value, bg: $('bg').value, op: $('bg-opacity').value, trail: $('trail').checked, edge: $('edge-chain').checked})); } catch (e) {} };
+
+/* ======================================================================= outils du panneau */
+function fillLawSelect(sel, chosen) {
+  sel.innerHTML = '';
+  const add = (v, l) => { const o = document.createElement('option'); o.value = v; o.textContent = l; if (v === chosen) o.selected = true; sel.appendChild(o); };
+  add('none', 'Boucle ouverte (σ = 0)');
+  add('expr', 'Écrire une loi…');
+  const pid = +$('plant').value;
+  LIB.forEach(l => add(l.id, (l.plant_id === pid ? '' : '↗ ') + l.label));
+}
+function syncExpr(src, expr) { $(expr).hidden = $(src).value !== 'expr'; }
+function syncPlant() {
+  const pid = $('plant').value;
+  $('sandbox').hidden = !!pid;
+  const info = pid ? PLANTS[pid] : {reference: 1, dt: 0.05, duration: 10, noise: 0};
+  ['reference', 'dt', 'duration', 'noise'].forEach(k => $(k).value = info[k]);
+  const a = EXPR_A ? 'expr' : (LAW_A && LIB.some(l => l.id === LAW_A) ? LAW_A : (LIB.find(l => l.plant_id === +pid) || {}).id || 'expr');
+  fillLawSelect($('law-a-src'), a);
+  fillLawSelect($('law-b-src'), 'expr');
+  if (EXPR_A) $('law-a-expr').value = EXPR_A;
+  if ($('law-a-src').value === 'expr' && !$('law-a-expr').value) $('law-a-expr').value = '4*e + 1*ie + 0.5*de';
+  if (!$('law-b-expr').value) $('law-b-expr').value = '2*e';
+  syncExpr('law-a-src', 'law-a-expr'); syncExpr('law-b-src', 'law-b-expr');
+  syncSandbox(); loadScenarios();
+}
+function syncSandbox() {
+  const d = DYN[$('sb-dyn').value];
+  $('sb-desc').textContent = d.description;
+  $('sb-params').innerHTML = Object.entries(d.defaults).map(([k, v]) =>
+    `<div><label>${k}</label><input type="number" step="any" data-param="${k}" value="${v}"></div>`).join('');
+}
+function renderEditors() {
+  document.querySelectorAll('.ev-editor').forEach(box => {
+    const list = box.dataset.list, cols = box.dataset.cols.split(',').map(c => c.split(':'));
+    box.querySelectorAll('.ev-row, .ev-add').forEach(n => n.remove());
+    scenario[list].forEach((row, i) => {
+      const r = document.createElement('div'); r.className = 'ev-row';
+      cols.forEach(([k, lbl]) => {
+        const inp = document.createElement('input'); inp.type = 'number'; inp.step = 'any'; inp.title = lbl; inp.placeholder = lbl; inp.value = row[k];
+        inp.addEventListener('input', () => row[k] = +inp.value); r.appendChild(inp);
+      });
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'btn small danger'; del.textContent = '×';
+      del.addEventListener('click', () => { scenario[list].splice(i, 1); renderEditors(); }); r.appendChild(del);
+      box.appendChild(r);
+    });
+    const add = document.createElement('button'); add.type = 'button'; add.className = 'btn small ghost ev-add'; add.textContent = '+ ajouter';
+    add.addEventListener('click', () => {
+      const t = Math.round((+$('duration').value || 10) / 2 * 10) / 10;
+      scenario[list].push(list === 'ref_steps' ? {t, value: 1.5} : list === 'disturbances' ? {t, amplitude: 0.5} : {t, duration: 2});
+      renderEditors();
+    });
+    box.appendChild(add);
+  });
+}
+
+/* ======================================================================= scénarios (module scenarios) */
+async function loadScenarios() {
+  const pid = $('plant').value;
+  $('scen-save').hidden = false;
+  if (!pid) { $('scen-tools').hidden = true; return; }
+  try {
+    const r = await fetch(SCEN_API + 'list?plant_id=' + pid);
+    if (!r.ok) throw new Error();
+    scenOptions = (await r.json()).scenarios;
+    $('scen-load').innerHTML = '<option value="">— scénarios prédéfinis et personnels —</option>' +
+      scenOptions.map(s => `<option value="${s.id}">${s.label.replace(/</g, '&lt;')}</option>`).join('');
+    $('scen-tools').hidden = false;
+    if (SCEN_ID && scenOptions.some(s => s.id === SCEN_ID) && !loadScenarios.done) { $('scen-load').value = SCEN_ID; applyScenario(SCEN_ID); loadScenarios.done = true; runSim(false).then(() => setPlaying(true)); }
+  } catch (e) { $('scen-tools').hidden = true; $('scen-save').hidden = true; }
+}
+function applyScenario(id) {
+  const s = scenOptions.find(x => x.id === id); if (!s) return;
+  const d = s.definition;
+  $('duration').value = +d.duration.toFixed(3); $('reference').value = d.reference; $('noise').value = d.noise;
+  $('sigma_limit').value = d.sigma_limit; $('fail_mode').value = d.fail_mode;
+  scenario.ref_steps = d.ref_steps.map(x => ({t: +x.t.toFixed(3), value: x.value}));
+  scenario.disturbances = d.disturbances.map(x => ({t: +x.t.toFixed(3), amplitude: x.amplitude}));
+  scenario.failures = d.failures.map(x => ({t: +x.t.toFixed(3), duration: +x.duration.toFixed(3)}));
+  $('scen-desc').textContent = s.description + (d.repetitions > 1 ? ` (${d.repetitions} répétitions en campagne)` : '');
+  renderEditors();
+}
+async function saveScenario() {
+  const name = prompt('Nom du scénario :', 'Mon scénario'); if (!name) return;
+  const p = payload().scenario;
+  const r = await fetch(SCEN_API + 'save', {method: 'POST', headers: {'content-type': 'application/json', 'X-CSRF-Token': CSRF},
+    body: JSON.stringify({name, scenario: {...p, measures: ['iae', 'recovery_time', 'peak_deviation']}})});
+  const d = await r.json();
+  if (!r.ok) { $('sim-error').textContent = d.error || 'Erreur'; return; }
+  await loadScenarios(); $('scen-load').value = d.id;
+}
+
+/* ======================================================================= simulation */
+function payload() {
+  const law = (s, e) => ({source: $(s).value, expression: $(e).value});
+  const p = {laws: [law('law-a-src', 'law-a-expr')], scenario: {
+    duration: +$('duration').value, dt: +$('dt').value, reference: +$('reference').value, noise: +$('noise').value,
+    sigma_limit: +$('sigma_limit').value, fail_mode: $('fail_mode').value,
+    ref_steps: scenario.ref_steps, disturbances: scenario.disturbances, failures: scenario.failures}};
+  if ($('cmp').checked) p.laws.push(law('law-b-src', 'law-b-expr'));
+  if ($('plant').value) p.plant_id = +$('plant').value;
+  else p.sandbox = {dynamics: $('sb-dyn').value, params: Object.fromEntries([...document.querySelectorAll('[data-param]')].map(i => [i.dataset.param, +i.value]))};
+  return p;
+}
+async function runSim(keepFrame) {
+  $('sim-error').textContent = '';
+  $('run').disabled = true;
+  try {
+    const r = await fetch(API, {method: 'POST', headers: {'content-type': 'application/json', 'X-CSRF-Token': CSRF}, body: JSON.stringify(payload())});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'Erreur');
+    sim = d; prepare();
+    frame = keepFrame ? Math.min(frame, sim.steps - 1) : 0;
+    $('scrub').max = sim.steps - 1;
+    loadBackground(); renderMetrics(); draw(true);
+  } catch (e) { $('sim-error').textContent = e.message; }
+  finally { $('run').disabled = false; }
+}
+function prepare() {
+  const all = [0];
+  sim.runs.forEach(r => {
+    r.y = r.alpha.map(a => a[0]); r.y.forEach(v => { if (Math.abs(v) < 1e5) all.push(v); }); r.ref.forEach(v => all.push(v));
+    r.v = r.alpha.map(a => a[1] ?? null);
+    r.de = r.error.map((e, i) => i ? (e - r.error[i - 1]) / sim.dt : 0);
+  });
+  const lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * 0.1 || 1;
+  sim.lo = lo - pad; sim.hi = hi + pad;
+  sim.smax = Math.max(1e-6, ...sim.runs.flatMap(r => r.sigma.map(Math.abs)));
+  sim.emax = Math.max(1e-6, ...sim.runs.flatMap(r => r.error.filter(e => Math.abs(e) < 1e5).map(Math.abs)));
+  sim.stride = Math.max(1, Math.ceil(sim.steps / 1200));
+  sim.shade = []; let s0 = null;
+  sim.runs[0].cvm_down.forEach((d, i) => { if (d && s0 === null) s0 = i; if (!d && s0 !== null) { sim.shade.push([s0, i]); s0 = null; } });
+  if (s0 !== null) sim.shade.push([s0, sim.steps - 1]);
+}
+
+/* ======================================================================= arrière-plans */
+const SCENES = {tank: 'factory.svg', cart: 'lab.svg', heater: 'furnace.svg', beam: 'bench.svg', gauge: 'panel.svg'};
+const imgCache = {};
+let bgImage = null;
+function loadImage(url) {
+  if (!imgCache[url]) { const im = new Image(); im.onload = () => draw(); im.src = url; imgCache[url] = im; }
+  return imgCache[url];
+}
+function loadBackground() {
+  const v = $('bg').value;
+  bgImage = v === 'none' || !sim ? null : v === 'scene' ? loadImage(SCENE_URL + (SCENES[sim.visual.kind] || 'panel.svg')) : loadImage(IMG_URL(v.slice(4)));
+}
+function drawBackground(c, b) {
+  if (!bgImage || !bgImage.complete || !bgImage.naturalWidth) return;
+  const r = Math.max(b.w / bgImage.naturalWidth, b.h / bgImage.naturalHeight), w = bgImage.naturalWidth * r, h = bgImage.naturalHeight * r;
+  c.save(); c.beginPath(); c.rect(b.x, b.y, b.w, b.h); c.clip();
+  c.globalAlpha = +$('bg-opacity').value / 100;
+  c.drawImage(bgImage, b.x + (b.w - w) / 2, b.y + (b.h - h) / 2, w, h);
+  c.restore();
+}
+
+/* ======================================================================= rendus du plant */
+const RENDERERS = {};
+const ill = () => $('style').value === 'illustrated';
+function norm(v) { return (v - sim.lo) / (sim.hi - sim.lo); }
+function txt(c, s, x, y, o = {}) { c.fillStyle = o.color || C('--ink'); c.font = `${o.weight || 400} ${o.size || 13}px IBM Plex Sans, system-ui, sans-serif`; c.textAlign = o.align || 'left'; c.fillText(s, x, y); }
+function roundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function alphaC(name, a) { const el = document.createElement('div'); el.style.color = C(name); document.body.appendChild(el); const rgb = getComputedStyle(el).color; el.remove(); return rgb.replace('rgb(', 'rgba(').replace(')', `, ${a})`); }
+function grad(c, x0, y0, x1, y1, stops) { const g = c.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; }
+
+RENDERERS.tank = (c, b, f, ghost) => {
+  const tw = Math.min(b.w * 0.36, 180), tx = b.x + b.w / 2 - tw / 2, ty = b.y + 40, th = b.h - 70;
+  const lvl = Math.max(0, Math.min(1, norm(f.y)));
+  if (ghost) { c.strokeStyle = C('--info'); c.beginPath(); c.moveTo(tx, ty + th * (1 - lvl)); c.lineTo(tx + tw, ty + th * (1 - lvl)); c.stroke(); return; }
+  if (ill()) { c.fillStyle = grad(c, tx, 0, tx + tw, 0, [[0, alphaC('--muted', .25)], [.5, alphaC('--surface', .9)], [1, alphaC('--muted', .25)]]); c.fillRect(tx, ty, tw, th); }
+  const wy = ty + th * (1 - lvl);
+  c.fillStyle = ill() ? grad(c, 0, wy, 0, ty + th, [[0, alphaC('--info', .45)], [1, alphaC('--info', .8)]]) : alphaC('--info', 0.35);
+  c.fillRect(tx, wy, tw, th * lvl);
+  if (ill() && lvl > 0.05) { c.fillStyle = alphaC('--surface', .7); for (let i = 0; i < 7; i++) { const bx = tx + 12 + ((i * 37 + frame * (1 + i % 3)) % (tw - 24)), by = ty + th - ((frame * 2 + i * 41) % Math.max(th * lvl, 1)); c.beginPath(); c.arc(bx, by, 2 + i % 3, 0, 7); c.fill(); } }
+  c.strokeStyle = C('--ink'); c.lineWidth = ill() ? 3 : 2; c.beginPath(); c.moveTo(tx, ty); c.lineTo(tx, ty + th); c.lineTo(tx + tw, ty + th); c.lineTo(tx + tw, ty); c.stroke();
+  const ry = ty + th * (1 - norm(f.ref)); c.setLineDash([6, 4]); c.strokeStyle = C('--muted'); c.lineWidth = 1.5; c.beginPath(); c.moveTo(tx - 10, ry); c.lineTo(tx + tw + 10, ry); c.stroke(); c.setLineDash([]);
+  txt(c, 'ϑ', tx + tw + 14, ry + 4, {color: C('--muted')});
+  const flow = Math.max(0, f.s) / sim.sigma_limit;
+  c.strokeStyle = C('--ink'); c.lineWidth = 6; c.beginPath(); c.moveTo(b.x + 20, ty - 18); c.lineTo(tx + tw * 0.3, ty - 18); c.stroke();
+  if (ill()) { c.fillStyle = f.down ? C('--danger') : C('--accent'); c.beginPath(); c.arc(tx + tw * 0.3 - 30, ty - 18, 9, 0, 7); c.fill(); }
+  if (flow > 0.001) { c.fillStyle = alphaC('--info', 0.6); c.fillRect(tx + tw * 0.3 - 3 - flow * 10, ty - 15, 6 + flow * 20, wy - ty + 15); }
+  const out = Math.sqrt(Math.max(f.y, 0));
+  c.strokeStyle = C('--ink'); c.lineWidth = 6; c.beginPath(); c.moveTo(tx + tw, ty + th - 8); c.lineTo(tx + tw + 40, ty + th - 8); c.stroke();
+  if (out > 0.01) { c.fillStyle = alphaC('--info', 0.6); c.fillRect(tx + tw + 36, ty + th - 6, 4 + Math.min(out, 3) * 2, 22); }
+  txt(c, 'vanne σ', b.x + 20, ty - 28, {color: C('--muted'), size: 12});
+};
+RENDERERS.cart = (c, b, f, ghost) => {
+  const gy = b.y + b.h - 40, x0 = b.x + 40, span = b.w - 140;
+  const px = x0 + 40 + norm(f.y) * span, rx = x0 + 40 + norm(f.ref) * span;
+  if (ghost) { c.strokeStyle = C('--accent'); c.lineWidth = 1.5; roundRect(c, px - 30, gy - 52, 60, 48, 6); c.stroke(); return; }
+  c.strokeStyle = C('--ink'); c.lineWidth = 2; c.beginPath(); c.moveTo(b.x + 10, gy); c.lineTo(b.x + b.w - 10, gy); c.stroke();
+  if (ill()) { c.strokeStyle = C('--line'); for (let x = b.x + 10; x < b.x + b.w; x += 14) { c.beginPath(); c.moveTo(x, gy); c.lineTo(x - 8, gy + 10); c.stroke(); } }
+  c.fillStyle = ill() ? grad(c, x0 - 12, 0, x0, 0, [[0, alphaC('--muted', .5)], [1, alphaC('--muted', .2)]]) : C('--line'); c.fillRect(x0 - 12, gy - 90, 12, 90);
+  c.strokeStyle = C('--muted'); c.lineWidth = ill() ? 2.5 : 2; c.beginPath(); c.moveTo(x0, gy - 25);
+  const n = 14; for (let i = 1; i <= n; i++) c.lineTo(x0 + (px - 30 - x0) * i / n, gy - 25 + (i % 2 ? -10 : 10) * (i < n ? 1 : 0)); c.stroke();
+  c.fillStyle = ill() ? grad(c, 0, gy - 52, 0, gy - 4, [[0, alphaC('--accent', .45)], [1, alphaC('--accent', .2)]]) : alphaC('--accent', 0.25);
+  c.strokeStyle = C('--accent'); c.lineWidth = 2; roundRect(c, px - 30, gy - 52, 60, 44, 6); c.fill(); c.stroke();
+  if (ill()) { c.fillStyle = C('--ink'); [px - 16, px + 16].forEach(wx => { c.beginPath(); c.arc(wx, gy - 5, 6, 0, 7); c.fill(); }); }
+  txt(c, 'm', px, gy - 24, {align: 'center', weight: 600});
+  c.fillStyle = C('--muted'); c.beginPath(); c.moveTo(rx, gy + 4); c.lineTo(rx - 7, gy + 16); c.lineTo(rx + 7, gy + 16); c.fill(); txt(c, 'ϑ', rx, gy + 30, {align: 'center', color: C('--muted')});
+  const L = f.s / sim.sigma_limit * 120;
+  if (Math.abs(L) > 1) { c.strokeStyle = C('--warn'); c.fillStyle = C('--warn'); c.lineWidth = 3; const y = gy - 70;
+    c.beginPath(); c.moveTo(px, y); c.lineTo(px + L, y); c.stroke(); c.beginPath(); c.moveTo(px + L, y); c.lineTo(px + L - Math.sign(L) * 9, y - 6); c.lineTo(px + L - Math.sign(L) * 9, y + 6); c.fill();
+    txt(c, 'σ', px + L + Math.sign(L) * 8, y - 8, {color: C('--warn'), align: 'center'}); }
+};
+RENDERERS.heater = (c, b, f, ghost) => {
+  const cx = b.x + b.w / 2, ty = b.y + 40, th = b.h - 110;
+  const lvl = Math.max(0, Math.min(1, norm(f.y)));
+  if (ghost) return;
+  if (ill()) { const heat = Math.min(1, Math.abs(f.s) / sim.smax);
+    const g = c.createRadialGradient(cx + 120, ty + th - 10, 5, cx + 120, ty + th - 10, 90); g.addColorStop(0, alphaC('--warn', 0.15 + 0.5 * heat)); g.addColorStop(1, alphaC('--warn', 0));
+    c.fillStyle = g; c.fillRect(cx + 20, ty - 20, 200, th + 60); }
+  c.strokeStyle = C('--ink'); c.lineWidth = 2; roundRect(c, cx - 14, ty, 28, th, 14); c.stroke();
+  c.fillStyle = C('--danger'); c.beginPath(); c.arc(cx, ty + th + 16, 22, 0, 7); c.fill();
+  c.fillRect(cx - 7, ty + 6 + (th - 6) * (1 - lvl), 14, (th - 6) * lvl + 10);
+  if (ill()) { c.strokeStyle = C('--muted'); c.lineWidth = 1; for (let i = 0; i <= 10; i++) { const y = ty + 6 + (th - 6) * i / 10; c.beginPath(); c.moveTo(cx - 24, y); c.lineTo(cx - (i % 5 ? 18 : 30), y); c.stroke(); } }
+  const ry = ty + 6 + (th - 6) * (1 - norm(f.ref)); c.strokeStyle = C('--muted'); c.setLineDash([5, 4]); c.beginPath(); c.moveTo(cx - 40, ry); c.lineTo(cx + 40, ry); c.stroke(); c.setLineDash([]);
+  txt(c, 'ϑ', cx + 46, ry + 4, {color: C('--muted')});
+  const heat = Math.max(0, Math.min(1, Math.abs(f.s) / sim.sigma_limit * 3));
+  const hx = cx + 80, hy = ty + th - 20;
+  c.strokeStyle = f.s >= 0 ? alphaC('--warn', 0.3 + 0.7 * heat) : alphaC('--info', 0.3 + 0.7 * heat); c.lineWidth = 5;
+  c.beginPath(); for (let i = 0; i <= 8; i++) c.lineTo(hx + i * 10, hy + (i % 2 ? -14 : 14)); c.stroke();
+  txt(c, f.s >= 0 ? 'chauffe σ' : 'refroidit σ', hx, hy + 34, {color: C('--muted'), size: 12});
+};
+RENDERERS.beam = (c, b, f, ghost) => {
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2 + 30, L = Math.min(b.w * 0.7, 360);
+  const ang = -Math.max(-1, Math.min(1, f.s / sim.sigma_limit)) * 0.35, bx = (norm(f.y) - 0.5) * L;
+  c.save(); c.translate(cx, cy); c.rotate(ang);
+  if (ghost) { c.strokeStyle = C('--accent'); c.lineWidth = 1.5; c.beginPath(); c.arc(Math.max(-L / 2, Math.min(L / 2, bx)), -15, 12, 0, 7); c.stroke(); c.restore(); return; }
+  c.restore();
+  c.fillStyle = ill() ? C('--muted') : C('--line'); c.beginPath(); c.moveTo(cx, cy + 4); c.lineTo(cx - 16, cy + 40); c.lineTo(cx + 16, cy + 40); c.fill();
+  c.save(); c.translate(cx, cy); c.rotate(ang);
+  c.fillStyle = ill() ? grad(c, 0, -4, 0, 4, [[0, alphaC('--warn', .6)], [1, alphaC('--warn', .35)]]) : C('--ink'); c.fillRect(-L / 2, -4, L, 8);
+  if (ill()) { c.strokeStyle = C('--ink'); c.lineWidth = 1; c.strokeRect(-L / 2, -4, L, 8); }
+  const rx = (norm(f.ref) - 0.5) * L;
+  c.fillStyle = C('--muted'); c.fillRect(rx - 1, -16, 2, 13); txt(c, 'ϑ', rx, -20, {align: 'center', color: C('--muted')});
+  const X = Math.max(-L / 2, Math.min(L / 2, bx));
+  if (ill()) { const g = c.createRadialGradient(X - 4, -19, 2, X, -15, 12); g.addColorStop(0, alphaC('--surface', .9)); g.addColorStop(1, C('--accent')); c.fillStyle = g; } else c.fillStyle = C('--accent');
+  c.beginPath(); c.arc(X, -15, 12, 0, 7); c.fill();
+  c.restore();
+};
+RENDERERS.gauge = (c, b, f, ghost) => {
+  if (ghost) return;
+  const cx = b.x + b.w / 2, cy = b.y + b.h - 50, R = Math.min(b.w / 2.6, b.h - 90);
+  c.lineWidth = 14; c.strokeStyle = C('--line'); c.beginPath(); c.arc(cx, cy, R, Math.PI, 0); c.stroke();
+  const a = Math.PI + Math.max(0, Math.min(1, norm(f.y))) * Math.PI, ar = Math.PI + norm(f.ref) * Math.PI;
+  c.strokeStyle = C('--accent'); c.beginPath(); c.arc(cx, cy, R, Math.PI, a); c.stroke();
+  c.lineWidth = 2; c.strokeStyle = C('--muted'); c.beginPath(); c.moveTo(cx + Math.cos(ar) * (R - 16), cy + Math.sin(ar) * (R - 16)); c.lineTo(cx + Math.cos(ar) * (R + 16), cy + Math.sin(ar) * (R + 16)); c.stroke();
+  if (ill()) { c.strokeStyle = C('--ink'); c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * (R - 22), cy + Math.sin(a) * (R - 22)); c.stroke(); c.fillStyle = C('--ink'); c.beginPath(); c.arc(cx, cy, 6, 0, 7); c.fill(); }
+};
+
+function drawEdge(c, b, f, t) {
+  const y = b.y + 8, h = 26, w = 92, gap = (b.w - 3 * w) / 4;
+  const xs = [b.x + gap, b.x + 2 * gap + w, b.x + 3 * gap + 2 * w];
+  const names = ['Capteurs', f.down ? 'CVM en panne' : 'CVM', 'Actionneurs'];
+  c.lineWidth = 1.5;
+  for (let i = 0; i < 2; i++) {
+    const x1 = xs[i] + w, x2 = xs[i + 1]; c.strokeStyle = f.down ? C('--line') : C('--muted');
+    c.setLineDash(f.down ? [3, 4] : []); c.beginPath(); c.moveTo(x1, y + h / 2); c.lineTo(x2, y + h / 2); c.stroke(); c.setLineDash([]);
+    if (!f.down) { const p = ((t * 1.5 + i * 0.5) % 1); c.fillStyle = C('--accent'); c.beginPath(); c.arc(x1 + (x2 - x1) * p, y + h / 2, 3.5, 0, 7); c.fill(); }
+  }
+  names.forEach((n, i) => {
+    const bad = i === 1 && f.down;
+    c.fillStyle = bad ? alphaC('--danger', 0.15) : C('--surface'); c.strokeStyle = bad ? C('--danger') : (i === 1 ? C('--accent') : C('--line'));
+    roundRect(c, xs[i], y, w, h, 6); c.fill(); c.stroke();
+    txt(c, n, xs[i] + w / 2, y + 17, {align: 'center', size: 11.5, weight: i === 1 ? 600 : 400, color: bad ? C('--danger') : C('--ink')});
+  });
+}
+
+/* ======================================================================= scène, chronologie, instruments, phase */
+function frameOf(r, i) { i = Math.min(i, r.y.length - 1); return {y: r.y[i], s: r.sigma[i], ref: r.ref[i], down: r.cvm_down[i], v: r.v[i], e: r.error[i]}; }
+function drawScene(cv, H) {
+  const c = cv.getContext('2d'), dpr = window.devicePixelRatio || 1, W = cv.clientWidth;
+  if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  if (!sim) { txt(c, 'Réglez le scénario puis cliquez « Simuler ».', W / 2, H / 2, {align: 'center', color: C('--muted')}); return; }
+  const n = sim.runs.length, pw = W / n, t = frame * sim.dt;
+  sim.runs.forEach((r, k) => {
+    const f = frameOf(r, frame), b = {x: k * pw + 8, y: 0, w: pw - 16, h: H};
+    const render = RENDERERS[sim.visual.kind] || RENDERERS.gauge, area = {x: b.x, y: b.y + 40, w: b.w, h: H - 80};
+    drawBackground(c, {x: k * pw, y: 0, w: pw, h: H - 44});
+    if (k) { c.strokeStyle = C('--line'); c.beginPath(); c.moveTo(k * pw, 10); c.lineTo(k * pw, H - 10); c.stroke(); }
+    if ($('trail').checked) { c.save(); for (let g = 6; g >= 1; g--) { const i = frame - g * Math.max(2, Math.round(0.25 / sim.dt)); if (i < 0) continue; c.globalAlpha = 0.05 + 0.04 * (6 - g); render(c, area, frameOf(r, i), true); } c.restore(); }
+    if ($('edge-chain').checked) drawEdge(c, b, f, t);
+    render(c, area, f, false);
+    txt(c, (n > 1 ? (k ? 'B · ' : 'A · ') : '') + r.label, b.x + 4, H - 30, {weight: 600, size: 12.5});
+    const lab = sim.visual.labels[0] || 'α0';
+    txt(c, `${lab} = ${fmt(f.y)}   ϑ = ${fmt(f.ref)}   σ = ${fmt(f.s)}${f.down ? '  (' + ($('fail_mode').value === 'hold' ? 'σ maintenue' : 'σ = 0') + ')' : ''}${r.diverged && frame >= r.y.length - 1 ? '   DIVERGENCE' : ''}`,
+        b.x + 4, H - 12, {size: 12, color: r.diverged ? C('--danger') : C('--muted')});
+  });
+}
+function evIcon(c, kind, x, y) {
+  c.save(); c.translate(x, y); c.lineWidth = 2; c.lineJoin = 'round';
+  if (kind === 'failure') { c.fillStyle = C('--danger'); c.beginPath(); c.moveTo(2, -9); c.lineTo(-5, 1); c.lineTo(0, 1); c.lineTo(-2, 9); c.lineTo(5, -1); c.lineTo(0, -1); c.closePath(); c.fill(); }
+  if (kind === 'dist') { c.strokeStyle = C('--warn'); c.beginPath(); c.moveTo(-8, 0); c.lineTo(-4, 0); c.lineTo(-2, -7); c.lineTo(2, 7); c.lineTo(4, 0); c.lineTo(8, 0); c.stroke(); }
+  if (kind === 'ref') { c.strokeStyle = C('--info'); c.fillStyle = C('--info'); c.beginPath(); c.moveTo(-4, 9); c.lineTo(-4, -8); c.stroke(); c.beginPath(); c.moveTo(-4, -8); c.lineTo(6, -5); c.lineTo(-4, -1); c.fill(); }
+  c.restore();
+}
+function drawTimeline() {
+  const cv = $('timeline'), c = cv.getContext('2d'), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = 58;
+  if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  if (!sim) return;
+  const T = sim.steps * sim.dt, X = t => 12 + (W - 24) * t / T, y = 30;
+  sim.shade.forEach(([a, b]) => { c.fillStyle = alphaC('--danger', 0.15); c.fillRect(X(a * sim.dt), 14, X(b * sim.dt) - X(a * sim.dt), 32); });
+  c.strokeStyle = C('--line'); c.lineWidth = 2; c.beginPath(); c.moveTo(12, y); c.lineTo(W - 12, y); c.stroke();
+  c.fillStyle = C('--muted'); c.font = '11px IBM Plex Sans, system-ui, sans-serif'; c.textAlign = 'center';
+  const step = [0.5, 1, 2, 5, 10, 20, 50, 100].find(s => T / s <= 10) || 200;
+  for (let t = 0; t <= T + 1e-9; t += step) { c.fillRect(X(t) - 0.5, y - 4, 1, 8); c.fillText(t.toFixed(step < 1 ? 1 : 0) + ' s', X(t), H - 3); }
+  scenario.failures.forEach(f => evIcon(c, 'failure', X(f.t), y - 14));
+  scenario.disturbances.forEach(d => evIcon(c, 'dist', X(d.t), y - 14));
+  scenario.ref_steps.forEach(r => evIcon(c, 'ref', X(r.t), y - 14));
+  const px = X(frame * sim.dt);
+  c.fillStyle = C('--danger'); c.beginPath(); c.moveTo(px, y - 6); c.lineTo(px - 6, y - 14); c.lineTo(px + 6, y - 14); c.fill(); c.fillRect(px - 1, y - 6, 2, 16);
+}
+function dial(c, cx, cy, R, value, max, label, col) {
+  const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, v = Math.max(-1, Math.min(1, value / max));
+  c.lineWidth = 8; c.lineCap = 'round'; c.strokeStyle = C('--line'); c.beginPath(); c.arc(cx, cy, R, a0, a1); c.stroke();
+  const mid = (a0 + a1) / 2; c.strokeStyle = C(col); c.beginPath(); v >= 0 ? c.arc(cx, cy, R, mid, mid + v * (a1 - mid)) : c.arc(cx, cy, R, mid + v * (mid - a0), mid); c.stroke();
+  c.lineCap = 'butt';
+  txt(c, fmt(value), cx, cy + 5, {align: 'center', weight: 600, size: 13});
+  txt(c, label, cx, cy + R + 18, {align: 'center', size: 11.5, color: C('--muted')});
+}
+function lamp(c, x, y, on, label, col) {
+  c.fillStyle = on ? C(col) : C('--line'); c.beginPath(); c.arc(x, y, 7, 0, 7); c.fill();
+  if (on) { c.fillStyle = alphaC(col, .25); c.beginPath(); c.arc(x, y, 12, 0, 7); c.fill(); }
+  txt(c, label, x + 16, y + 4, {size: 12, color: C('--ink')});
+}
+function drawInstruments() {
+  const cv = $('instruments'), c = cv.getContext('2d'), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = 170;
+  if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  if (!sim) return;
+  const r = sim.runs[0], f = frameOf(r, frame), R = Math.min(34, W / 12);
+  dial(c, W * 0.12, 62, R, f.s, sim.smax, 'commande σ', '--warn');
+  dial(c, W * 0.37, 62, R, f.e, sim.emax, 'erreur e', '--danger');
+  dial(c, W * 0.62, 62, R, f.y, Math.max(Math.abs(sim.hi), Math.abs(sim.lo)), sim.visual.labels[0] || 'α0', '--accent');
+  const band = Math.abs(f.e) <= 0.05 * Math.max(Math.abs(f.ref), 0.1);
+  lamp(c, W * 0.78, 34, !f.down, f.down ? 'CVM en panne' : 'CVM active', f.down ? '--danger' : '--ok');
+  lamp(c, W * 0.78, 64, band, band ? 'dans la bande ±5 %' : 'hors bande ±5 %', '--ok');
+  lamp(c, W * 0.78, 94, Math.abs(f.s) >= sim.sigma_limit - 1e-9, 'σ saturée', '--warn');
+  if (sim.runs.length > 1) { const fb = frameOf(sim.runs[1], frame); txt(c, `B : σ = ${fmt(fb.s)} · e = ${fmt(fb.e)}`, W * 0.78 - 7, 130, {size: 12, color: C('--muted')}); }
+}
+function drawPhase() {
+  const cv = $('phase'), c = cv.getContext('2d'), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = 170;
+  if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  if (!sim) return;
+  const two = sim.visual.dims >= 2;
+  $('phase-title').textContent = two ? `Portrait de phase : ${sim.visual.labels[0]} / ${sim.visual.labels[1]}` : 'Portrait de phase : erreur e / variation de/dt';
+  const xs = r => (two ? r.y : r.error), ys = r => (two ? r.v : r.de);
+  const pts = sim.runs.flatMap(r => xs(r).map((x, i) => [x, ys(r)[i]])).filter(([x, y]) => isFinite(x) && isFinite(y) && Math.abs(x) < 1e5 && Math.abs(y) < 1e5);
+  if (!pts.length) return;
+  let [x0, x1] = [Math.min(...pts.map(p => p[0])), Math.max(...pts.map(p => p[0]))], [y0, y1] = [Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[1]))];
+  const px = (x1 - x0) * 0.1 || 1, py = (y1 - y0) * 0.1 || 1; x0 -= px; x1 += px; y0 -= py; y1 += py;
+  const X = v => 30 + (W - 44) * (v - x0) / (x1 - x0), Y = v => 10 + (H - 30) * (1 - (v - y0) / (y1 - y0));
+  c.strokeStyle = C('--line'); c.lineWidth = 1;
+  if (x0 < 0 && x1 > 0) { c.beginPath(); c.moveTo(X(0), 10); c.lineTo(X(0), H - 20); c.stroke(); }
+  if (y0 < 0 && y1 > 0) { c.beginPath(); c.moveTo(30, Y(0)); c.lineTo(W - 14, Y(0)); c.stroke(); }
+  const target = two ? [sim.runs[0].ref[Math.min(frame, sim.runs[0].ref.length - 1)], 0] : [0, 0];
+  c.strokeStyle = C('--muted'); c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(target[0]) - 6, Y(target[1])); c.lineTo(X(target[0]) + 6, Y(target[1])); c.moveTo(X(target[0]), Y(target[1]) - 6); c.lineTo(X(target[0]), Y(target[1]) + 6); c.stroke();
+  sim.runs.forEach((r, k) => {
+    const col = C(k ? '--warn' : '--accent'), xv = xs(r), yv = ys(r);
+    c.globalAlpha = 0.2; c.strokeStyle = col; c.lineWidth = 1; c.beginPath();
+    xv.forEach((x, i) => { if (!isFinite(yv[i])) return; i ? c.lineTo(X(x), Y(yv[i])) : c.moveTo(X(x), Y(yv[i])); }); c.stroke();
+    c.globalAlpha = 1; c.lineWidth = 2; c.beginPath();
+    const last = Math.min(frame, xv.length - 1);
+    for (let i = 0; i <= last; i++) { if (!isFinite(yv[i])) continue; i ? c.lineTo(X(xv[i]), Y(yv[i])) : c.moveTo(X(xv[i]), Y(yv[i])); } c.stroke();
+    c.fillStyle = col; c.beginPath(); c.arc(X(xv[last]), Y(yv[last]), 5, 0, 7); c.fill();
+  });
+  txt(c, two ? sim.visual.labels[0] : 'e', W - 14, H - 6, {align: 'right', size: 11, color: C('--muted')});
+  txt(c, two ? sim.visual.labels[1] : 'de/dt', 32, 20, {size: 11, color: C('--muted')});
+}
+function drawCharts() {
+  if (!sim) return;
+  const idx = []; for (let i = 0; i < sim.steps; i += sim.stride) idx.push(i);
+  const pick = arr => idx.map(i => arr[i] ?? null), multi = sim.runs.length > 1;
+  const ph = Math.floor(frame / sim.stride), shade = sim.shade.map(([a, b]) => [Math.floor(a / sim.stride), Math.floor(b / sim.stride)]);
+  const ys = [{label: 'ϑ', data: pick(sim.runs[0].ref), color: '--muted', dash: [6, 4], width: 1.5},
+    ...sim.runs.map((r, k) => ({label: (multi ? (k ? 'B ' : 'A ') : '') + 'α₀', data: pick(r.y), color: k ? '--warn' : '--accent'}))];
+  linePlot($('ch-y'), ys, {dt: sim.dt * sim.stride, title: 'Sortie α₀ et référence ϑ', shade, playhead: ph, height: 260, ymin: sim.lo, ymax: sim.hi});
+  const ss = sim.runs.map((r, k) => ({label: (multi ? (k ? 'B ' : 'A ') : '') + 'σ', data: pick(r.sigma), color: k ? '--warn' : '--accent', width: 1.5}));
+  linePlot($('ch-s'), ss, {dt: sim.dt * sim.stride, title: 'Commande σ (zones rouges : CVM en panne)', shade, playhead: ph, height: 260});
+  $('lg-y').innerHTML = legendHTML(ys); $('lg-s').innerHTML = legendHTML(ss);
+}
+let lastHeavy = 0;
+function draw(force) {
+  drawScene($('scene'), $('scene').clientHeight || 360); drawTimeline(); drawInstruments();
+  const now = performance.now();
+  if (force || now - lastHeavy > 150) { drawPhase(); drawCharts(); lastHeavy = now; }
+  if (sim) { $('clock').textContent = `t = ${(frame * sim.dt).toFixed(2)} s / ${(sim.steps * sim.dt).toFixed(1)} s`; $('scrub').value = frame; }
+}
+function renderMetrics() {
+  const keys = Object.keys(sim.metric_info), rs = sim.runs;
+  const head = `<tr><th>Indicateur</th>${rs.map((r, k) => `<th class="num">${rs.length > 1 ? (k ? 'B' : 'A') + ' · ' : ''}${r.label.replace(/</g, '&lt;')}</th>`).join('')}</tr>`;
+  const lawRow = `<tr><td>Loi</td>${rs.map(r => `<td class="mono">${r.law.replace(/</g, '&lt;')}</td>`).join('')}</tr>`;
+  const thetaRow = `<tr><td>θ (quadratique, ε = 0,01)</td>${rs.map(r => `<td class="num">${fmt(r.theta)}</td>`).join('')}</tr>`;
+  const rows = keys.map(k => {
+    const vals = rs.map(r => r.metrics[k]);
+    const best = rs.length > 1 && vals.every(v => v != null) ? (vals[0] <= vals[1] ? 0 : 1) : -1;
+    const u = sim.metric_info[k].unit;
+    return `<tr><td>${sim.metric_info[k].label}</td>${vals.map((v, j) => `<td class="num ${j === best && vals[0] !== vals[1] ? 'better' : ''}">${fmt(v)}${v != null && u ? ' ' + u : ''}</td>`).join('')}</tr>`;
+  }).join('');
+  $('metrics').innerHTML = head + lawRow + thetaRow + rows;
+}
+
+/* ======================================================================= lecture et outils */
+function tick(ts) {
+  if (!playing || !sim) { lastTs = null; return; }
+  if (lastTs != null) { accum += (ts - lastTs) / 1000 * +$('speed').value / sim.dt; const adv = Math.floor(accum); accum -= adv; frame = Math.min(frame + adv, sim.steps - 1); }
+  lastTs = ts; draw();
+  if (frame >= sim.steps - 1) { setPlaying(false); draw(true); return; }
+  requestAnimationFrame(tick);
+}
+function setPlaying(p) { playing = p && !!sim; $('play').textContent = playing ? '❚❚' : '▶'; if (playing) { if (frame >= sim.steps - 1) frame = 0; lastTs = null; requestAnimationFrame(tick); } }
+function inject(list, item) {
+  if (!sim) return;
+  scenario[list].push({t: +(frame * sim.dt).toFixed(3), ...item});
+  renderEditors();
+  const was = playing; setPlaying(false);
+  runSim(true).then(() => setPlaying(was));
+}
+function exportCsv() {
+  if (!sim) return;
+  const cols = ['t', 'reference', 'cvm_down', ...sim.runs.flatMap((r, k) => [`${k ? 'B' : 'A'}_alpha0`, `${k ? 'B' : 'A'}_sigma`])];
+  const lines = [cols.join(',')];
+  for (let i = 0; i < sim.steps; i++) { const r0 = sim.runs[0]; lines.push([(i * sim.dt).toFixed(4), r0.ref[i] ?? '', r0.cvm_down[i] ? 1 : 0, ...sim.runs.flatMap(r => [r.y[i] ?? '', r.sigma[i] ?? ''])].join(',')); }
+  download(URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})), 'simulation.csv');
+}
+function download(href, name) { const a = document.createElement('a'); a.href = href; a.download = name; a.click(); }
+function snapshot() {
+  if (!sim) return;
+  const parts = ['scene', 'timeline', 'instruments', 'phase'].map($), dpr = window.devicePixelRatio || 1;
+  const W = parts[0].width, gap = 8 * dpr;
+  const H = parts[0].height + parts[1].height + Math.max(parts[2].height, parts[3].height) + 3 * gap;
+  const out = document.createElement('canvas'); out.width = W; out.height = H;
+  const c = out.getContext('2d'); c.fillStyle = getComputedStyle(document.body).backgroundColor; c.fillRect(0, 0, W, H);
+  c.drawImage(parts[0], 0, 0); c.drawImage(parts[1], 0, parts[0].height + gap);
+  const y = parts[0].height + parts[1].height + 2 * gap;
+  c.drawImage(parts[2], 0, y, W / 2 - gap / 2, parts[2].height * (W / 2 - gap / 2) / parts[2].width);
+  c.drawImage(parts[3], W / 2 + gap / 2, y, W / 2 - gap / 2, parts[3].height * (W / 2 - gap / 2) / parts[3].width);
+  download(out.toDataURL('image/png'), `simulation_t${(frame * sim.dt).toFixed(1)}s.png`);
+}
+function seekFromTimeline(ev) {
+  if (!sim) return;
+  const r = $('timeline').getBoundingClientRect(), x = ev.clientX - r.left;
+  frame = Math.max(0, Math.min(sim.steps - 1, Math.round((x - 12) / (r.width - 24) * (sim.steps - 1))));
+  draw(true);
+}
+
+/* ======================================================================= branchements */
+$('plant').addEventListener('change', syncPlant);
+$('sb-dyn').addEventListener('change', syncSandbox);
+$('law-a-src').addEventListener('change', () => syncExpr('law-a-src', 'law-a-expr'));
+$('law-b-src').addEventListener('change', () => syncExpr('law-b-src', 'law-b-expr'));
+$('cmp').addEventListener('change', () => $('law-b').hidden = !$('cmp').checked);
+$('scen-load').addEventListener('change', () => { applyScenario($('scen-load').value); });
+$('scen-save').addEventListener('click', saveScenario);
+$('run').addEventListener('click', () => { setPlaying(false); runSim(false).then(() => setPlaying(true)); });
+$('play').addEventListener('click', () => setPlaying(!playing));
+$('restart').addEventListener('click', () => { frame = 0; draw(true); });
+$('scrub').addEventListener('input', () => { frame = +$('scrub').value; draw(true); });
+$('inj-dist').addEventListener('click', () => inject('disturbances', {amplitude: +$('inj-dist-amp').value}));
+$('inj-fail').addEventListener('click', () => inject('failures', {duration: +$('inj-fail-dur').value}));
+$('inj-ref').addEventListener('click', () => inject('ref_steps', {value: +$('inj-ref-val').value}));
+$('csv').addEventListener('click', exportCsv);
+$('snap').addEventListener('click', snapshot);
+$('full').addEventListener('click', () => { const s = $('stage'); document.fullscreenElement ? document.exitFullscreen() : (s.requestFullscreen && s.requestFullscreen()); });
+document.addEventListener('fullscreenchange', () => draw(true));
+let dragging = false;
+$('timeline').addEventListener('mousedown', e => { dragging = true; seekFromTimeline(e); });
+window.addEventListener('mousemove', e => { if (dragging) seekFromTimeline(e); });
+window.addEventListener('mouseup', () => dragging = false);
+['style', 'bg', 'bg-opacity', 'trail', 'edge-chain'].forEach(id => $(id).addEventListener('input', () => { savePrefs(); loadBackground(); draw(true); }));
+window.addEventListener('resize', () => draw(true));
+if (prefs.style) $('style').value = prefs.style;
+const bgParam = new URLSearchParams(location.search).get('bg');
+if (bgParam && [...$('bg').options].some(o => o.value === 'img:' + bgParam)) $('bg').value = 'img:' + bgParam;
+else if (prefs.bg && [...$('bg').options].some(o => o.value === prefs.bg)) $('bg').value = prefs.bg;
+if (prefs.op) $('bg-opacity').value = prefs.op;
+if (prefs.trail === false) $('trail').checked = false;
+if (prefs.edge === false) $('edge-chain').checked = false;
+syncPlant(); renderEditors(); draw(true);
+if ((LAW_A || EXPR_A) && !SCEN_ID) runSim(false);
+</script>
+{% endblock %}

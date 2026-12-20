@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Plant enregistré{% endblock %}
+{% block content %}
+<h1>Plant enregistré</h1>
+<p class="sub">Identité pseudonyme : <code>{{ plant.idp }}</code></p>
+<div class="card">
+  <strong>Clé privée du plant</strong>
+  <p class="muted">Elle n'est affichée qu'une seule fois. Une copie chiffrée est conservée en SVM pour signer les commandes envoyées aux actionneurs.</p>
+  <pre class="key">{{ private_pem }}</pre>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('plants.detail', plant_id=plant.id) }}">Voir le plant</a>
+    <a class="btn ghost" href="{{ url_for('experiments.new', plant_id=plant.id) }}">Apprendre sa loi de commande</a>
+  </div>
+</div>
+{% endblock %}

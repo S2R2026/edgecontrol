@@ -1,0 +1,75 @@
+{
+  "headline": "transfert négatif significatif : aucun ; C n'apporte plus rien à partir de k × 1.1",
+  "verdict": "OK",
+  "ratio": {
+    "1.1": 1.0166229278103203,
+    "1.5": 1.0065284810046302,
+    "2.0": 0.9678079947685045,
+    "3.0": 0.993665120320722
+  },
+  "markdown": "Procédé cible k = 2 × f ; base de cas A-03 seule (sans l'historique du plant). Budget égal de 3000 évaluations, 30 runs. Rapport = θ final médian GP-C / GP. Transfert négatif = rapport > 1 avec p < 0,05.\n\n| Procédé cible | Distance du cas le plus proche | θ GP | θ GP-C | Rapport | p | Év. jusqu'à la cible GP | Év. GP-C |\n|---|---|---|---|---|---|---|---|\n| k × 1.1 | 0.106 | 0.0916 | 0.0931 | 1.017 | 0.951 | 2973 | 3001 |\n| k × 1.5 | 0.158 | 0.1227 | 0.1235 | 1.007 | 0.565 | 2928 | 3001 |\n| k × 2.0 | 0.248 | 0.1754 | 0.1697 | 0.968 | 5.48e-06 | 2928 | 762 |\n| k × 3.0 | 0.450 | 0.2887 | 0.2869 | 0.994 | 3.26e-05 | 2928 | 1145 |",
+  "plot": {
+    "kind": "lines",
+    "panels": [
+      {
+        "title": "Effet de la proximité des cas (θ GP-C / θ GP)",
+        "xlabel": "distance du cas le plus proche",
+        "ylabel": "rapport",
+        "marker": true,
+        "hline": 1.0,
+        "hlabel": "GP",
+        "series": {
+          "GP-C / GP": {
+            "x": [
+              0.1064,
+              0.1575,
+              0.2481,
+              0.4504
+            ],
+            "y": [
+              1.0166229278103203,
+              1.0065284810046302,
+              0.9678079947685045,
+              0.993665120320722
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "id": "D-02",
+  "title": "Proximité des cas et transfert négatif",
+  "domain": "D",
+  "case": "ré-optimisation",
+  "objective": "Mesurer comment l'intérêt de C dépend de la distance entre le nouveau procédé et les cas de la base, et détecter un éventuel transfert négatif (cas éloignés qui ralentissent la recherche).",
+  "measures": "θ final et évaluations jusqu'à la cible selon la distance du cas le plus proche",
+  "origin": "procédés cibles à distance croissante de la base (×1,1 à ×3 sur k) ; GP contre GP-C",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 474.5,
+  "finished": "2026-12-19T13:17:40"
+}

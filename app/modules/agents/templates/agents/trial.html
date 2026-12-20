@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "agents/_trace.html" import trace_step %}
+{% block title %}Essai — {{ agent.name }}{% endblock %}
+{% block content %}
+<h1>Essai de « {{ agent.name }} »</h1>
+{% set start = (trace|selectattr(0, 'equalto', 'agent_start')|first)[1] %}
+<p class="sub">Phase <code>{{ start.phase }}</code> sur <a href="{{ url_for('plants.detail', plant_id=plant.id) }}">{{ plant.name }}</a> · {{ start.llm }} · autonomie <strong>{{ start.autonomy }}</strong>. Exécution à blanc : rien n'est lancé.</p>
+
+<div class="grid-2">
+  <div>
+    <h2>Raisonnement</h2>
+    {% for kind, p in trace if kind == 'agent_step' %}{{ trace_step(p) }}{% endfor %}
+    <div class="card"><strong>Résumé</strong><p>{{ summary }}</p></div>
+  </div>
+  <div>
+    <h2>Plan obtenu</h2>
+    <div class="card"><pre class="io">{{ plan|tojson(indent=2) }}</pre></div>
+    {% if suggestions %}
+    <h2>Suggestions (non appliquées)</h2>
+    <div class="card"><pre class="io">{{ suggestions|tojson(indent=2) }}</pre></div>
+    {% endif %}
+  </div>
+</div>
+<p><a class="btn ghost" href="{{ url_for('agents.index') }}">Retour aux agents</a></p>
+{% endblock %}

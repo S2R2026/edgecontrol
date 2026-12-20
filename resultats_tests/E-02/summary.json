@@ -1,0 +1,102 @@
+{
+  "headline": "état GP 16 Ko ; ajout des variantes au plus 0.8 Ko (GP-MCR) ; restauration ≤ 16 ms",
+  "verdict": "OK",
+  "markdown": "État sérialisé en JSON comme en SVM, écrit sur disque (fsync) puis relu et restauré dans un moteur neuf ; mesures sur cette machine. Écart = taille totale par rapport à GP (la population diffère d'une variante à l'autre) ; « part variante » = ce que la variante ajoute à l'état.\n\n| Configuration | Génération | État (Ko) | Part variante (Ko) | Écart vs GP | Sérialisation (ms) | Sauvegarde (ms) | Restauration (ms) | Génération simulée (s) |\n|---|---|---|---|---|---|---|---|---|\n| GP | 10 | 16.3 | 0.00 | +0.0 % | 1.4 | 14.9 | 12.3 | 0.56 |\n| GP-M | 43 | 25.6 | 0.75 | +57.4 % | 2.1 | 14.9 | 11.9 | 0.56 |\n| GP-R | 9 | 14.3 | 0.32 | -12.0 % | 1.1 | 21.9 | 11.6 | 0.56 |\n| GP-C | 8 | 17.3 | 0.29 | +6.2 % | 1.5 | 13.5 | 13.7 | 0.56 |\n| GP-MR | 24 | 18.8 | 0.61 | +15.4 % | 1.4 | 20.1 | 11.6 | 0.56 |\n| GP-MC | 7 | 17.6 | 0.32 | +8.2 % | 1.5 | 17.7 | 16.1 | 0.56 |\n| GP-CR | 8 | 17.7 | 0.30 | +8.6 % | 2.0 | 18.1 | 15.0 | 0.56 |\n| GP-MCR | 34 | 23.1 | 0.76 | +42.0 % | 1.7 | 17.9 | 15.2 | 1.50 |",
+  "plot": {
+    "kind": "bars",
+    "title": "Taille de l'état sauvegardé et temps de restauration",
+    "panels": [
+      {
+        "title": "État (Ko)",
+        "categories": [
+          "GP",
+          "GP-M",
+          "GP-R",
+          "GP-C",
+          "GP-MR",
+          "GP-MC",
+          "GP-CR",
+          "GP-MCR"
+        ],
+        "ylabel": "Ko",
+        "series": {
+          "état": {
+            "values": [
+              16.255859375,
+              25.59375,
+              14.3125,
+              17.2568359375,
+              18.7646484375,
+              17.5966796875,
+              17.6513671875,
+              23.0830078125
+            ]
+          }
+        }
+      },
+      {
+        "title": "Restauration (ms)",
+        "categories": [
+          "GP",
+          "GP-M",
+          "GP-R",
+          "GP-C",
+          "GP-MR",
+          "GP-MC",
+          "GP-CR",
+          "GP-MCR"
+        ],
+        "ylabel": "ms",
+        "series": {
+          "restauration": {
+            "values": [
+              12.307199998758733,
+              11.89119997434318,
+              11.642000055871904,
+              13.720500050112605,
+              11.625199927948415,
+              16.14189997781068,
+              15.023799962364137,
+              15.195099986158311
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "id": "E-02",
+  "title": "Taille et coût de l'état sauvegardé",
+  "domain": "E",
+  "case": "mesure",
+  "objective": "Mesurer ce que chaque variante ajoute à l'état GP sauvegardé en SVM (table Q du bandit, journal des actions) et les temps réels de sérialisation, sauvegarde et restauration.",
+  "measures": "taille (Ko), sérialisation, sauvegarde, restauration (ms), durée simulée d'une génération",
+  "origin": "8 configurations ; état après 1, 10 et 50 générations",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 22.8,
+  "finished": "2026-12-19T14:11:24"
+}

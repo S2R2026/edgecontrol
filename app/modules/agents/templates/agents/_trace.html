@@ -1,0 +1,14 @@
+{# Rendu d'une étape d'agent : réutilisé par le bac à sable et par les pipelines #}
+{% macro trace_step(p) %}
+<div class="trace-step {{ 'err' if p.error }}">
+  <div class="trace-head"><span class="mono">#{{ p.step }}</span>
+    {% if p.tool %}<code class="tool">{{ p.tool }}</code>{% endif %}
+    {% if p.applied %}<span class="badge done">appliqué</span>{% elif p.result and p.result.suggestion %}<span class="badge interrupted">suggestion</span>{% endif %}
+    {% if p.error %}<span class="badge failed">erreur</span>{% endif %}
+  </div>
+  {% if p.thought %}<p class="thought">{{ p.thought }}</p>{% endif %}
+  {% if p.args %}<pre class="io">args {{ p.args|tojson }}</pre>{% endif %}
+  {% if p.result %}<pre class="io">→ {{ p.result|tojson }}</pre>{% endif %}
+  {% if p.error %}<p class="err-msg">{{ p.error }}</p>{% endif %}
+</div>
+{% endmacro %}

@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% block title %}Guide du développeur d'algorithmes{% endblock %}
+{% block content %}
+<h1>Écrire un algorithme pour Edge Control</h1>
+<p class="sub">Comment structurer, implémenter, tester et brancher votre propre algorithme d'apprentissage de lois de commande. Les tableaux de cette page sont générés depuis le code du protocole : ils sont toujours à jour.</p>
+
+<div class="guide">
+<nav class="card guide-toc" aria-label="Sommaire">
+  <strong>Sommaire</strong>
+  <a href="#forms">1. Choisir la forme</a>
+  <a href="#loop">2. Cycle de vie</a>
+  <a href="#laws">3. Grammaire des lois</a>
+  <a href="#protocol">4. Protocole edge-algo/1</a>
+  <a href="#template">5. Modèle paramétrique</a>
+  <a href="#api">6. API externe</a>
+  <a href="#script">7. Script Python</a>
+  <a href="#builtin">8. Algorithme intégré</a>
+  <a href="#params">9. Paramètres et arrêt</a>
+  <a href="#check">10. Vérifier et tester</a>
+  <hr class="sep">
+  <a class="btn small" href="{{ url_for('user_algorithms.example', name='edge_algo_sdk.py') }}">SDK Python</a>
+  <a class="btn small ghost" href="{{ url_for('user_algorithms.schema') }}">Schéma JSON</a>
+  <a class="btn small ghost" href="{{ url_for('user_algorithms.index') }}">Mes algorithmes</a>
+</nav>
+
+<div class="guide-body">
+<section id="forms" class="card">
+  <h2>1. Choisir la forme</h2>
+  <p>Votre algorithme <b>propose des lois</b> σ = C(α) ; la plateforme les <b>simule et leur attribue un coût θ</b> (plus bas = meilleur). Quatre façons de l'apporter :</p>
+  <div class="table-wrap"><table>
+    <tr><th>Forme</th><th>Vous fournissez</th><th>Où ça tourne</th><th>Mémoire entre itérations</th><th>Quand l'utiliser</th></tr>
+    <tr><td><b>Modèle paramétrique</b></td><td>une loi avec des <code>{paramètres}</code> et leurs bornes</td><td>plateforme (évolution différentielle)</td><td>gérée par la plateforme</td><td>vous connaissez la forme de la loi, pas ses coefficients</td></tr>
+    <tr><td><b>API externe</b></td><td>une URL HTTP qui répond au protocole</td><td>votre serveur, n'importe quel langage</td><td>champ <code>state</code></td><td>algorithme existant, autre langage, GPU, LLM…</td></tr>
+    <tr><td><b>Script Python</b></td><td>un fichier avec <code>propose(request)</code></td><td>sous-processus isolé du serveur{% if not python_allowed %} <span class="badge">désactivé ici</span>{% endif %}</td><td>champ <code>state</code></td><td>prototype rapide (administrateurs)</td></tr>
+    <tr><td><b>Algorithme intégré</b></td><td>une classe Python dans <code>algorithms/catalog.py</code></td><td>dans le serveur</td><td>attributs de l'objet (<code>state()</code>)</td><td>contribution au code de la plateforme</td></tr>
+  </table></div>
+  <p class="muted small">Les trois premières formes deviennent l'algorithme <code>user:&lt;id&gt;</code>, utilisable dans les pipelines, par les agents et dans le Simulateur, avec les checkpoints, le journal et la comparaison, sans rien écrire de plus.</p>
+</section>
+
+<section id="loop" class="card">
+  <h2>2. Cycle de vie d'une exécution</h2>
+<pre class="flowtxt">itération 0 : plateforme ──requête (history = [], state = null)──► votre algorithme
+               plateforme ◄──────── {"laws": [L1 … Ln], "state": S0} ────────
+               plateforme : simule L1 … Ln sur le plant, calcule θ, garde les « keep » meilleures
+itération 1 : plateforme ──requête (history = meilleures lois + θ, state = S0)──► votre algorithme
+               …
+arrêt       : itérations épuisées · θ ≤ cible · stagnation · "done": true · 3 appels en échec de suite</pre>
+  <ul>
+    <li><b>Sans état côté plateforme</b> : chaque appel est indépendant. Ce que vous voulez retrouver, mettez-le dans <code>state</code> ; il revient au prochain appel et il est <b>sauvegardé dans les checkpoints</b> : après une panne de CVM, l'exécution reprend avec le bon <code>state</code>.</li>
+    <li><b>Les coûts ne viennent que de la plateforme</b> : ne simulez pas le plant vous-même, proposez et lisez <code>history</code>.</li>
+    <li>Une loi illisible est <b>ignorée</b> et comptée ; si aucune loi n'est utilisable, la plateforme comble l'itération par des mutations GP de l'élite, pour ne pas la perdre.</li>
+    <li>Une erreur d'appel (délai, HTTP ≠ 200, JSON invalide) est journalisée ; au bout de <b>3 échecs consécutifs</b>, l'algorithme s'arrête.</li>
+  </ul>
+</section>
+
+<section id="laws" class="card">
+  <h2>3. Grammaire des lois</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Élément</th><th>Autorisé</th></tr>
+    <tr><td>Variables</td><td><code>e</code> = ϑ − α0 (erreur), <code>ie</code> = ∫e dt, <code>de</code> = de/dt, <code>a0</code> … <code>a{N−1}</code> (état mesuré du plant) — la liste exacte est dans <code>request.variables</code></td></tr>
+    <tr><td>Opérateurs</td><td><code>+ - * /</code>, parenthèses, moins unaire</td></tr>
+    <tr><td>Fonctions</td><td><code>sin cos exp log tan</code> (version protégée : jamais d'exception)</td></tr>
+    <tr><td>Nombres</td><td><code>3</code>, <code>-0.5</code>, <code>1e-3</code></td></tr>
+  </table></div>
+  <p>Exemples valides : <code>4*e + 1*ie + 0.5*de</code> · <code>6*e + 2*ie - 2*a1</code> · <code>(-1.5)*a1 + 3*sin(e)</code>. La commande est ensuite saturée à |σ| ≤ 50 (ou selon les actionneurs du plant) ; une valeur non finie vaut 0.</p>
+</section>
+
+<section id="protocol" class="card">
+  <h2>4. Protocole edge-algo/1</h2>
+  <h3>Requête (plateforme → algorithme)</h3>
+  <div class="table-wrap"><table><tr><th>Champ</th><th>Type</th><th>Description</th></tr>
+    {% for f, t, req, d in req_fields %}<tr><td><code>{{ f }}</code></td><td class="mono small">{{ t }}</td><td>{{ d }}</td></tr>{% endfor %}
+  </table></div>
+  <details style="margin-top:8px"><summary>Exemple de requête</summary><pre class="io">{{ example_request }}</pre></details>
+  <h3>Réponse (algorithme → plateforme)</h3>
+  <div class="table-wrap"><table><tr><th>Champ</th><th>Type</th><th>Obligatoire</th><th>Description</th></tr>
+    {% for f, t, req, d in resp_fields %}<tr><td><code>{{ f }}</code></td><td class="mono small">{{ t }}</td><td>{{ 'oui' if req else 'non' }}</td><td>{{ d }}</td></tr>{% endfor %}
+  </table></div>
+  <p><b>Limites</b> : {{ limits.laws }} lois par réponse · <code>state</code> ≤ {{ limits.state_kb }} Ko · réponse ≤ {{ limits.response_kb }} Ko · délai par appel = paramètre <code>timeout_s</code> (10 s par défaut).</p>
+</section>
+
+<section id="template" class="card">
+  <h2>5. Modèle paramétrique</h2>
+  <p>Une loi où chaque coefficient à optimiser s'écrit <code>{nom}</code> ; déclarez chaque paramètre une fois, par ligne <code>nom min max [initial]</code>.</p>
+<pre class="io">Modèle      : {kp}*e + {ki}*ie + {kd}*de + {kv}*a1
+Paramètres  : kp 0 20 4
+              ki 0 10 1
+              kd 0 5 0.5
+              kv -5 0 -1</pre>
+  <ul>
+    <li>1 à 10 paramètres ; noms en minuscules (<code>a-z0-9_</code>, 16 caractères) ; <code>min &lt; max</code>.</li>
+    <li>Tout <code>{nom}</code> utilisé doit être déclaré, et tout paramètre déclaré doit être utilisé.</li>
+    <li>Chaque valeur est insérée entre parenthèses : un paramètre négatif ne casse jamais la loi.</li>
+    <li>Optimisation : évolution différentielle (DE/rand/1/bin) — hyperparamètres {% for p in tpl_params %}<code>{{ p.name }}</code>{{ ', ' if not loop.last }}{% endfor %}.</li>
+  </ul>
+</section>
+
+<section id="api" class="card">
+  <h2>6. API externe</h2>
+  <ul>
+    <li><b>Requête</b> : <code>POST</code> sur votre URL, corps JSON (section 4), en-têtes <code>content-type: application/json</code> et, si vous avez donné un jeton, <code>authorization: Bearer &lt;jeton&gt;</code>. Le jeton est chiffré par la plateforme et jamais réaffiché.</li>
+    <li><b>Réponse</b> : statut <code>200</code>, corps JSON (section 4). Tout autre statut compte comme un échec ; son corps (300 premiers caractères) apparaît dans le journal.</li>
+    <li><b>Adresse</b> : <code>http://</code> ou <code>https://</code> ; les adresses internes (privées, locales) sont refusées sauf autorisation de l'administrateur (<code>EDGE_ALLOW_PRIVATE_ALGO_URLS=1</code>).</li>
+    <li><b>Idempotence</b> : un même <code>iteration</code> peut être redemandé après une reprise sur checkpoint ; répondez à partir de la requête et du <code>state</code> reçus, pas d'une mémoire du serveur.</li>
+  </ul>
+<pre class="io"># avec le SDK (bibliothèque standard uniquement)
+from edge_algo_sdk import EdgeAlgorithm, serve, gains, linear_law
+
+class Recherche(EdgeAlgorithm):
+    def next_laws(self, req, history, state):
+        kp, ki, kd = gains(history[0]["expr"])
+        state["scale"] = state.get("scale", 1.0) * 0.8
+        s = state["scale"]
+        return [linear_law({"e": kp + s, "ie": ki, "de": kd}), linear_law({"e": kp - s, "ie": ki, "de": kd})]
+
+    def is_done(self, req, history, state):
+        return state.get("scale", 1) < 0.05
+
+serve(Recherche(), port=8765, token="mon-jeton")
+
+# essai depuis un terminal
+curl -s -X POST http://localhost:8765/propose -H 'content-type: application/json' \
+     -H 'authorization: Bearer mon-jeton' \
+     -d '{"protocol":"edge-algo/1","action":"propose","iteration":0,"n":2,"variables":["e","ie","de"],
+          "functions":[],"plant":{},"history":[],"params":{},"state":null}'</pre>
+</section>
+
+<section id="script" class="card">
+  <h2>7. Script Python</h2>
+<pre class="io">def propose(request: dict) -> dict:
+    """Appelée une fois par itération ; renvoie {"laws": [...], "state": ..., "done": bool}."""
+    state = request["state"] or {"t": 3.0}
+    ...
+    return {"laws": laws, "state": state, "done": False}</pre>
+  <ul>
+    <li>Fichier ≤ {{ limits.code_kb }} Ko qui définit <code>propose</code> ; il peut importer la bibliothèque standard.</li>
+    <li>Exécution dans un sous-processus <code>python -I</code>, dans un dossier temporaire, sans les variables d'environnement du serveur, avec limites de temps CPU, de mémoire (512 Mo) et de taille de fichier. N'écrivez rien d'autre que la réponse sur la sortie standard : la plateforme lit un seul objet JSON.</li>
+    <li>Réservé aux administrateurs, et seulement si <code>EDGE_ALLOW_PYTHON_ALGOS=1</code>{% if not python_allowed %} (pas le cas pour votre compte : utilisez une API externe){% endif %}.</li>
+    <li>Avec le SDK : <code>propose = MonAlgo().handle</code>.</li>
+  </ul>
+</section>
+
+<section id="builtin" class="card">
+  <h2>8. Algorithme intégré (contribution au code)</h2>
+  <p>Pour un algorithme livré avec la plateforme : une classe dans <code>app/modules/algorithms/catalog.py</code>.</p>
+<pre class="io">@ALGORITHMS.register("mon_algo")
+class MonAlgo(Algorithm):
+    label = "Mon algorithme"
+    family = "symbolique"            # symbolique | PID | LLM | référence
+    description = "Une phrase affichée dans les catalogues."
+    params = [Param("pop_size", "int", 20, 4, 500, help="…"),
+              Param("iterations", "int", 30, 1, 1000)] + COMMON_STOP
+
+    def initialize(self):            # itération 0
+        self.pop = [random_tree(self.rng, self.variables, 3) for _ in range(self.cfg["pop_size"])]
+        self.costs = [self.evaluate(t) for t in self.pop]          # θ par simulation
+        best = min(range(len(self.costs)), key=self.costs.__getitem__)
+        self.record(self.costs, self.pop[best])                     # historique, arrêts
+
+    def step(self):                  # itérations suivantes : même schéma
+        ...
+
+    def state(self):                 # tout ce qu'il faut pour reprendre après une panne
+        return {"pop": [t.to_dict() for t in self.pop], "costs": self.costs}
+
+    def load_state(self, s):
+        self.pop = [Node.from_dict(d) for d in s["pop"]]
+        self.costs = s["costs"]</pre>
+  <ul>
+    <li>Tirez tout aléa de <code>self.rng</code> (sauvegardé dans les checkpoints) : le résultat est alors identique avec ou sans pannes.</li>
+    <li><code>self.evaluate(tree)</code> simule une loi et renvoie θ ; <code>self.seed_trees</code> contient les lois de départ (modèle du plant, propositions d'un agent) ; <code>self.context</code> peut contenir un client LLM et le résumé du plant.</li>
+    <li>Ajoutez un test dans <code>tests/</code> : l'algorithme doit battre la boucle ouverte et survivre aux pannes (voir <code>test_each_algorithm_beats_open_loop_and_survives_failures</code>).</li>
+  </ul>
+</section>
+
+<section id="params" class="card">
+  <h2>9. Paramètres et critères d'arrêt</h2>
+  <p>Réglables par l'utilisateur dans le Simulateur et les pipelines, pour les API et scripts : {% for p in ask_params %}<code>{{ p.name }}</code> ({{ p.default }}){{ ', ' if not loop.last }}{% endfor %}. Communs à tous : {% for c in common %}<code>{{ c }}</code>{{ ', ' if not loop.last }}{% endfor %}.</p>
+  <p>Les <b>paramètres statiques</b> que vous déclarez à l'import (JSON) arrivent dans <code>request.params</code> : utilisez-les pour des réglages propres à votre algorithme.</p>
+</section>
+
+<section id="check" class="card">
+  <h2>10. Vérifier et tester</h2>
+  <ol>
+    <li><b>Hors ligne</b> : <code>python edge_algo_sdk.py</code> ou <code>run_local(MonAlgo())</code> rejoue la boucle sur un plant jouet.</li>
+    <li><b>Réponse</b> : collez ci-dessous une réponse de votre algorithme ; elle est vérifiée exactement comme à l'exécution.</li>
+    <li><b>Sur un vrai plant</b> : importez l'algorithme (Mes algorithmes, ou étape 2 du Simulateur), puis <b>Tester sur le plant</b> : 3 à 5 itérations sans CVM, avec le journal des appels.</li>
+    <li><b>En situation</b> : ajoutez-le à un pipeline à côté de GP et comparez les coûts.</li>
+  </ol>
+  <label for="resp" class="muted small">Réponse JSON à vérifier</label>
+  <textarea id="resp" class="mono" rows="6">{"laws": ["4*e + 1*ie + 0.5*de", "6*e + 2*ie - 2*a1", "3*e +"], "state": {"scale": 0.7}, "done": false}</textarea>
+  <p><button type="button" class="btn small" id="check-btn">Vérifier</button></p>
+  <div id="check-out" aria-live="polite"></div>
+</section>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('check-btn').onclick = async () => {
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const out = document.getElementById('check-out');
+  const r = await fetch("{{ url_for('user_algorithms.check_response') }}", {method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRF-Token': "{{ csrf_token() }}"},
+    body: JSON.stringify({text: document.getElementById('resp').value})}).then(x => x.json());
+  if (!r.ok) { out.innerHTML = `<p class="err-msg">✕ ${esc(r.error)}</p>`; return; }
+  const bad = r.laws.filter(l => !l.ok).length;
+  out.innerHTML = `<p>${bad ? '⚠' : '✓'} Réponse conforme : ${r.laws.length} loi(s), ${bad} refusée(s)${r.done ? ', arrêt demandé' : ''}${r.has_state ? ', state présent' : ''}${r.truncated ? ' — liste tronquée à 50' : ''}.</p>
+    <div class="table-wrap"><table><tr><th>Loi reçue</th><th>Résultat</th></tr>${r.laws.map(l => `<tr><td class="mono small">${esc(l.law)}</td><td>${l.ok ? '<span style="color:var(--ok)">✓</span> <span class="mono small">' + esc(l.parsed) + '</span>' : '<span class="err-msg">✕ ' + esc(l.error) + ' — ignorée</span>'}</td></tr>`).join('')}</table></div>`;
+};
+</script>
+{% endblock %}

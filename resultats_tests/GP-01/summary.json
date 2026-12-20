@@ -1,0 +1,1680 @@
+{
+  "headline": "θ GP 0.1191 ± 0.0131 contre PID-DE 0.0779 ± 0.0000 (30 graines)",
+  "verdict": "OK",
+  "stats": {
+    "GP": {
+      "theta": {
+        "mean": 0.1191062725879816,
+        "sd": 0.03656447161946024,
+        "ci95": 0.013084428127367407,
+        "n": 30
+      },
+      "iae": {
+        "mean": 1.9349033333333334,
+        "sd": 0.7819124278214341,
+        "ci95": 0.27980376881146724,
+        "n": 30
+      },
+      "ise": {
+        "mean": 0.8760363333333333,
+        "sd": 0.4151237068009498,
+        "ci95": 0.14855011066842674,
+        "n": 30
+      },
+      "overshoot": {
+        "mean": 14.726592666666667,
+        "sd": 13.961576855105841,
+        "ci95": 4.996086113497223,
+        "n": 30
+      },
+      "settling": {
+        "mean": 6.2700000000000005,
+        "sd": 2.0568787032783433,
+        "ci95": 1.8029336759847818,
+        "n": 5
+      },
+      "steady_error": {
+        "mean": 0.11695166666666666,
+        "sd": 0.09080579159272612,
+        "ci95": 0.032494435199533385,
+        "n": 30
+      },
+      "energy": {
+        "mean": 31.502668333333336,
+        "sd": 7.079438994905371,
+        "ci95": 2.53334470890103,
+        "n": 30
+      },
+      "peak_sigma": {
+        "mean": 3.178101666666667,
+        "sd": 2.157423499267976,
+        "ci95": 0.7720240842053231,
+        "n": 30
+      },
+      "chatter": {
+        "mean": 1.5209953409564594,
+        "sd": 4.18863012351227,
+        "ci95": 1.4988820397463023,
+        "n": 30
+      }
+    },
+    "PID-DE": {
+      "theta": {
+        "mean": 0.07792684906120849,
+        "sd": 0.00010538456643967932,
+        "ci95": 3.771138277791731e-05,
+        "n": 30
+      },
+      "iae": {
+        "mean": 0.6727036666666667,
+        "sd": 0.03367960802083037,
+        "ci95": 0.012052092946747934,
+        "n": 30
+      },
+      "ise": {
+        "mean": 0.340478,
+        "sd": 0.005586994997621557,
+        "ci95": 0.0019992804833923543,
+        "n": 30
+      },
+      "overshoot": {
+        "mean": 0.45162066666666667,
+        "sd": 0.7166052000106466,
+        "ci95": 0.2564338774759372,
+        "n": 30
+      },
+      "settling": {
+        "mean": 5.378333333333333,
+        "sd": 0.5373439361778697,
+        "ci95": 0.1922860580557139,
+        "n": 30
+      },
+      "steady_error": {
+        "mean": 0.005206333333333333,
+        "sd": 0.0017594934289268552,
+        "ci95": 0.0006296266373261629,
+        "n": 30
+      },
+      "energy": {
+        "mean": 43.87904566666667,
+        "sd": 0.628334758870391,
+        "ci95": 0.22484670578394986,
+        "n": 30
+      },
+      "peak_sigma": {
+        "mean": 7.570324333333334,
+        "sd": 0.2147642759364454,
+        "ci95": 0.07685240913808132,
+        "n": 30
+      },
+      "chatter": {
+        "mean": 1.1699353887554627,
+        "sd": 0.04329494550837824,
+        "ci95": 0.015492897276851878,
+        "n": 30
+      }
+    },
+    "PID article": {
+      "theta": {
+        "mean": 0.07921012975930009,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "iae": {
+        "mean": 0.77934,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "ise": {
+        "mean": 0.36131,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "overshoot": {
+        "mean": 9.38894,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "settling": {
+        "mean": 6.05,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "steady_error": {
+        "mean": 0.00612,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "energy": {
+        "mean": 43.07906,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "peak_sigma": {
+        "mean": 6.613,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "chatter": {
+        "mean": 1.1676298977298123,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      }
+    },
+    "PID-DE article": {
+      "theta": {
+        "mean": 0.0778892193098995,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "iae": {
+        "mean": 0.66829,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "ise": {
+        "mean": 0.34139,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "overshoot": {
+        "mean": 0.35504,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "settling": {
+        "mean": 5.3,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "steady_error": {
+        "mean": 0.00488,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "energy": {
+        "mean": 43.75024,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "peak_sigma": {
+        "mean": 7.50646,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "chatter": {
+        "mean": 1.1577157655543149,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      }
+    },
+    "GP article (21)": {
+      "theta": {
+        "mean": 0.08762554220694405,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "iae": {
+        "mean": 1.17379,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "ise": {
+        "mean": 0.51958,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "overshoot": {
+        "mean": 16.29638,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "settling": {
+        "mean": null,
+        "sd": null,
+        "ci95": null,
+        "n": 0
+      },
+      "steady_error": {
+        "mean": 0.04689,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "energy": {
+        "mean": 35.66772,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "peak_sigma": {
+        "mean": 3.71007,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      },
+      "chatter": {
+        "mean": 0.8079808231425682,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 1
+      }
+    }
+  },
+  "median_laws": {
+    "GP": {
+      "label": "GP graine 53",
+      "law": {
+        "op": "add",
+        "args": [
+          {
+            "op": "tan",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "v": "a0"
+                  },
+                  {
+                    "v": "e"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "sub",
+            "args": [
+              {
+                "op": "exp",
+                "args": [
+                  {
+                    "v": "e"
+                  }
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "v": "a0"
+                  },
+                  {
+                    "op": "sin",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "v": "a0"
+                          },
+                          {
+                            "v": "a1"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expression": "(tan((α0 + e)) + (exp(e) - (α0 + sin((α0 × α1)))))",
+      "theta": 0.10964080459604848
+    },
+    "PID-DE": {
+      "label": "PID-DE graine 47",
+      "law": {
+        "op": "add",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "c": 7.303734
+                  },
+                  {
+                    "v": "e"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "c": 2.739255
+                  },
+                  {
+                    "v": "ie"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "c": 3.439168
+              },
+              {
+                "v": "de"
+              }
+            ]
+          }
+        ]
+      },
+      "expression": "(((7.3 × e) + (2.74 × ∫e)) + (3.44 × ė))",
+      "theta": 0.0778904767889145
+    }
+  },
+  "labels": {
+    "theta": "θ",
+    "iae": "IAE",
+    "overshoot": "Dépassement (%)",
+    "settling": "Temps de réponse (s)",
+    "steady_error": "Erreur finale",
+    "energy": "Énergie ∫σ²",
+    "chatter": "Chatter"
+  },
+  "markdown": "Moyenne ± IC95 sur 30 graines (les lois de l'article sont uniques : IC = 0).\n\n| Loi | θ | IAE | Dépassement (%) | Temps de réponse (s) | Erreur finale | Énergie ∫σ² | Chatter |\n|---|---|---|---|---|---|---|---|\n| GP | 0.1191 ± 0.0131 | 1.93 ± 0.28 | 14.73 ± 5.00 | 6.27 ± 1.80 | 0.1170 ± 0.0325 | 31.50 ± 2.53 | 1.52 ± 1.50 |\n| PID-DE | 0.0779 ± 0.0000 | 0.67 ± 0.01 | 0.45 ± 0.26 | 5.38 ± 0.19 | 0.0052 ± 0.0006 | 43.88 ± 0.22 | 1.17 ± 0.02 |\n| PID article | 0.0792 ± 0.0000 | 0.78 ± 0.00 | 9.39 ± 0.00 | 6.05 ± 0.00 | 0.0061 ± 0.0000 | 43.08 ± 0.00 | 1.17 ± 0.00 |\n| PID-DE article | 0.0779 ± 0.0000 | 0.67 ± 0.00 | 0.36 ± 0.00 | 5.30 ± 0.00 | 0.0049 ± 0.0000 | 43.75 ± 0.00 | 1.16 ± 0.00 |\n| GP article (21) | 0.0876 ± 0.0000 | 1.17 ± 0.00 | 16.30 ± 0.00 | — | 0.0469 ± 0.0000 | 35.67 ± 0.00 | 0.81 ± 0.00 |\n\nLoi GP médiane : `(tan((α0 + e)) + (exp(e) - (α0 + sin((α0 × α1)))))`\n\nLoi PID-DE médiane : `(((7.3 × e) + (2.74 × ∫e)) + (3.44 × ė))`",
+  "plot": {
+    "kind": "gp_n1",
+    "rows": [
+      {
+        "group": "GP",
+        "law": "GP graine 43",
+        "theta": 0.11107491194835817,
+        "iae": 1.90167,
+        "ise": 0.8258,
+        "overshoot": 0.0,
+        "settling": null,
+        "steady_error": 0.09334,
+        "energy": 28.49503,
+        "peak_sigma": 4.11913,
+        "chatter": 0.4895484072499883,
+        "rise_time": 2.8,
+        "diverged": false,
+        "expression": "((2.94 / (tan((α1 - -3.76)) + α0)) - α1)",
+        "generations": 10,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 44",
+        "theta": 0.1043551274746407,
+        "iae": 1.99044,
+        "ise": 0.74245,
+        "overshoot": 24.69669,
+        "settling": null,
+        "steady_error": 0.13346,
+        "energy": 30.11044,
+        "peak_sigma": 2.52924,
+        "chatter": 0.41543335472792464,
+        "rise_time": 0.75,
+        "diverged": false,
+        "expression": "(tan((((α1 × α1) × sin(e)) - sin((-2.26 - α1)))) + tan(cos(α0)))",
+        "generations": 12,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 45",
+        "theta": 0.0988875650377255,
+        "iae": 1.18691,
+        "ise": 0.55435,
+        "overshoot": 20.67386,
+        "settling": 9.75,
+        "steady_error": 0.05329,
+        "energy": 43.45285,
+        "peak_sigma": 3.13818,
+        "chatter": 15.67647183555944,
+        "rise_time": 0.7,
+        "diverged": false,
+        "expression": "(sin((α0 / cos((0.738 / e)))) + exp(sin(((α1 + (α0 × 1.59)) - sin(tan(1.59))))))",
+        "generations": 38,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 46",
+        "theta": 0.09694136820129025,
+        "iae": 1.42861,
+        "ise": 0.6592,
+        "overshoot": 0.0,
+        "settling": null,
+        "steady_error": 0.07607,
+        "energy": 31.02163,
+        "peak_sigma": 2.61341,
+        "chatter": 0.3071843152364976,
+        "rise_time": 1.25,
+        "diverged": false,
+        "expression": "(sin((e - α1)) - (tan(-1.06) + α1))",
+        "generations": 19,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 47",
+        "theta": 0.09295565101971034,
+        "iae": 1.4796,
+        "ise": 0.60575,
+        "overshoot": 15.00217,
+        "settling": null,
+        "steady_error": 0.08167,
+        "energy": 32.38042,
+        "peak_sigma": 2.71828,
+        "chatter": 0.3321240580067948,
+        "rise_time": 0.85,
+        "diverged": false,
+        "expression": "exp(cos((α0 + α1)))",
+        "generations": 9,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 48",
+        "theta": 0.12604683882434248,
+        "iae": 2.18686,
+        "ise": 0.9088,
+        "overshoot": 25.69418,
+        "settling": null,
+        "steady_error": 0.13999,
+        "energy": 35.16708,
+        "peak_sigma": 2.0738,
+        "chatter": 0.3540474831060668,
+        "rise_time": 1.1,
+        "diverged": false,
+        "expression": "(log(3.79) × tan(cos(α1)))",
+        "generations": 14,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 49",
+        "theta": 0.11953475846382534,
+        "iae": 2.58569,
+        "ise": 0.95929,
+        "overshoot": 0.0,
+        "settling": null,
+        "steady_error": 0.24882,
+        "energy": 23.60603,
+        "peak_sigma": 3.11482,
+        "chatter": 0.42099664425256195,
+        "rise_time": null,
+        "diverged": false,
+        "expression": "((tan(e) + tan(e)) / ((α1 + e) / cos(α0)))",
+        "generations": 8,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 50",
+        "theta": 0.09933937117273309,
+        "iae": 0.98695,
+        "ise": 0.6322,
+        "overshoot": 5.52941,
+        "settling": 4.25,
+        "steady_error": 0.00037,
+        "energy": 36.11945,
+        "peak_sigma": 2.08321,
+        "chatter": 0.24480233755659686,
+        "rise_time": 1.1,
+        "diverged": false,
+        "expression": "(cos(α1) + exp(((α1 × α0) / (cos(4.38) × cos(α1)))))",
+        "generations": 23,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 51",
+        "theta": 0.09441803226976427,
+        "iae": 1.32845,
+        "ise": 0.57356,
+        "overshoot": 32.10432,
+        "settling": null,
+        "steady_error": 0.04298,
+        "energy": 37.06164,
+        "peak_sigma": 3.533,
+        "chatter": 0.6417497778787635,
+        "rise_time": 0.7,
+        "diverged": false,
+        "expression": "((4.53 - α1) - exp(α0))",
+        "generations": 12,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 52",
+        "theta": 0.09034587220953649,
+        "iae": 0.94394,
+        "ise": 0.54543,
+        "overshoot": 6.02986,
+        "settling": 5.75,
+        "steady_error": 0.01895,
+        "energy": 35.80263,
+        "peak_sigma": 2.71828,
+        "chatter": 0.3690127747681688,
+        "rise_time": 0.95,
+        "diverged": false,
+        "expression": "(exp(cos((α1 - (α1 - sin(α0))))) - ((α0 + (α1 + sin(α0))) × α1))",
+        "generations": 47,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 53",
+        "theta": 0.10964080459604848,
+        "iae": 1.92327,
+        "ise": 0.72873,
+        "overshoot": 47.13767,
+        "settling": null,
+        "steady_error": 0.11766,
+        "energy": 36.76788,
+        "peak_sigma": 4.27569,
+        "chatter": 0.8378484642438409,
+        "rise_time": 0.55,
+        "diverged": false,
+        "expression": "(tan((α0 + e)) + (exp(e) - (α0 + sin((α0 × α1)))))",
+        "generations": 15,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 54",
+        "theta": 0.10257009372565819,
+        "iae": 1.86116,
+        "ise": 0.73512,
+        "overshoot": 8.00844,
+        "settling": null,
+        "steady_error": 0.12048,
+        "energy": 29.05786,
+        "peak_sigma": 2.79183,
+        "chatter": 0.9344620624829224,
+        "rise_time": 1.2,
+        "diverged": false,
+        "expression": "(exp(e) - (sin((α1 + α0)) + (sin((e - 0.513)) - cos((α1 / α0)))))",
+        "generations": 21,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 55",
+        "theta": 0.09785290895716299,
+        "iae": 2.05956,
+        "ise": 0.69881,
+        "overshoot": 0.0,
+        "settling": null,
+        "steady_error": 0.16744,
+        "energy": 27.97167,
+        "peak_sigma": 4.58716,
+        "chatter": 0.5954792160916694,
+        "rise_time": 1.1,
+        "diverged": false,
+        "expression": "(((e - α1) + (exp(e) - α1)) × exp((2.8 + -2.59)))",
+        "generations": 17,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 56",
+        "theta": 0.09578012007220676,
+        "iae": 1.33393,
+        "ise": 0.63232,
+        "overshoot": 9.97164,
+        "settling": null,
+        "steady_error": 0.05879,
+        "energy": 32.54838,
+        "peak_sigma": 2.71828,
+        "chatter": 0.304523147189134,
+        "rise_time": 1.05,
+        "diverged": false,
+        "expression": "exp((cos((α0 × α0)) - α1))",
+        "generations": 36,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 57",
+        "theta": 0.21952417891215958,
+        "iae": 3.70387,
+        "ise": 1.95269,
+        "overshoot": 40.20025,
+        "settling": null,
+        "steady_error": 0.41619,
+        "energy": 24.25519,
+        "peak_sigma": 1.55741,
+        "chatter": 0.0,
+        "rise_time": 0.95,
+        "diverged": false,
+        "expression": "tan((α0 / α0))",
+        "generations": 11,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 58",
+        "theta": 0.09523591539613585,
+        "iae": 1.06319,
+        "ise": 0.59835,
+        "overshoot": 10.35749,
+        "settling": 5.9,
+        "steady_error": 0.01898,
+        "energy": 35.40117,
+        "peak_sigma": 2.71828,
+        "chatter": 0.31134226536205567,
+        "rise_time": 1.05,
+        "diverged": false,
+        "expression": "(exp(cos(sin((α1 + α0)))) - α1)",
+        "generations": 29,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 59",
+        "theta": 0.21867634002850353,
+        "iae": 3.59021,
+        "ise": 1.99518,
+        "overshoot": 14.22557,
+        "settling": null,
+        "steady_error": 0.11799,
+        "energy": 19.15829,
+        "peak_sigma": 1.82526,
+        "chatter": 0.24472853303927583,
+        "rise_time": 1.6,
+        "diverged": false,
+        "expression": "(α0 - -0.683)",
+        "generations": 11,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 60",
+        "theta": 0.1061812926883135,
+        "iae": 1.16737,
+        "ise": 0.70915,
+        "overshoot": 10.20327,
+        "settling": 5.7,
+        "steady_error": 0.00072,
+        "energy": 35.26623,
+        "peak_sigma": 2.0802,
+        "chatter": 0.24538001071117468,
+        "rise_time": 1.3,
+        "diverged": false,
+        "expression": "((cos(α1) + cos(α1)) - sin(α1))",
+        "generations": 33,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 61",
+        "theta": 0.11201931992134283,
+        "iae": 2.01091,
+        "ise": 0.85236,
+        "overshoot": 0.0,
+        "settling": null,
+        "steady_error": 0.14169,
+        "energy": 26.78308,
+        "peak_sigma": 1.83035,
+        "chatter": 0.19272053509438825,
+        "rise_time": 1.4,
+        "diverged": false,
+        "expression": "exp(cos(exp((sin(sin(α1)) / tan(cos(α0))))))",
+        "generations": 21,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 62",
+        "theta": 0.21311063367464295,
+        "iae": 3.50043,
+        "ise": 1.94704,
+        "overshoot": 13.67185,
+        "settling": null,
+        "steady_error": 0.2154,
+        "energy": 18.40701,
+        "peak_sigma": 1.55741,
+        "chatter": 0.19415004104148798,
+        "rise_time": 1.45,
+        "diverged": false,
+        "expression": "tan(cos(sin(e)))",
+        "generations": 8,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 63",
+        "theta": 0.09697523741105853,
+        "iae": 1.33284,
+        "ise": 0.61088,
+        "overshoot": 27.72397,
+        "settling": null,
+        "steady_error": 0.03307,
+        "energy": 35.88729,
+        "peak_sigma": 2.89159,
+        "chatter": 0.3436048473464323,
+        "rise_time": 0.8,
+        "diverged": false,
+        "expression": "(tan(cos((cos(exp(3.03)) × log(2.9)))) - ((α0 + α1) - 1.51))",
+        "generations": 41,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 64",
+        "theta": 0.15506355791307985,
+        "iae": 3.10395,
+        "ise": 1.3494,
+        "overshoot": 0.0,
+        "settling": null,
+        "steady_error": 0.22946,
+        "energy": 20.12335,
+        "peak_sigma": 1.55741,
+        "chatter": 0.21295102837636218,
+        "rise_time": null,
+        "diverged": false,
+        "expression": "tan(cos(sin((α1 / 0.383))))",
+        "generations": 16,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 65",
+        "theta": 0.1136218428214577,
+        "iae": 2.22354,
+        "ise": 0.87944,
+        "overshoot": 0.0,
+        "settling": null,
+        "steady_error": 0.15388,
+        "energy": 25.67764,
+        "peak_sigma": 2.53842,
+        "chatter": 0.3116266621471414,
+        "rise_time": null,
+        "diverged": false,
+        "expression": "((tan(4.14) + (e - α1)) - tan(tan(α1)))",
+        "generations": 8,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 66",
+        "theta": 0.12454177933010702,
+        "iae": 2.29742,
+        "ise": 0.88668,
+        "overshoot": 29.84184,
+        "settling": null,
+        "steady_error": 0.20392,
+        "energy": 35.87396,
+        "peak_sigma": 4.87441,
+        "chatter": 1.0210174132737126,
+        "rise_time": 0.75,
+        "diverged": false,
+        "expression": "exp((((α1 - α0) - exp(α1)) - -2.58))",
+        "generations": 9,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 67",
+        "theta": 0.11673032786998157,
+        "iae": 1.38173,
+        "ise": 0.84919,
+        "overshoot": 0.0,
+        "settling": null,
+        "steady_error": 0.03503,
+        "energy": 31.81159,
+        "peak_sigma": 1.94961,
+        "chatter": 0.3378323637795949,
+        "rise_time": 1.4,
+        "diverged": false,
+        "expression": "(cos((e / ((tan(e) + (α1 / -2.62)) × (3.77 - α1)))) + α0)",
+        "generations": 37,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 68",
+        "theta": 0.0868892155298391,
+        "iae": 1.23367,
+        "ise": 0.42336,
+        "overshoot": 33.06547,
+        "settling": null,
+        "steady_error": 0.06038,
+        "energy": 44.55361,
+        "peak_sigma": 12.30493,
+        "chatter": 1.5006274145738792,
+        "rise_time": 0.55,
+        "diverged": false,
+        "expression": "exp((e - ((α0 + α1) - 1.51)))",
+        "generations": 20,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 69",
+        "theta": 0.14115650417493872,
+        "iae": 2.86834,
+        "ise": 1.19852,
+        "overshoot": 0.0,
+        "settling": null,
+        "steady_error": 0.23552,
+        "energy": 21.30409,
+        "peak_sigma": 1.78946,
+        "chatter": 0.18622921308597437,
+        "rise_time": 1.45,
+        "diverged": false,
+        "expression": "(sin(exp(α0)) / sin((tan(((α1 + -1.94) - α1)) - α1)))",
+        "generations": 13,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 70",
+        "theta": 0.11993942445764696,
+        "iae": 2.1464,
+        "ise": 0.86195,
+        "overshoot": 32.15749,
+        "settling": null,
+        "steady_error": 0.13507,
+        "energy": 33.74429,
+        "peak_sigma": 2.36697,
+        "chatter": 0.2610079625295862,
+        "rise_time": 0.85,
+        "diverged": false,
+        "expression": "(cos(sin(α0)) + (cos(tan(cos(e))) + (tan(sin(α0)) / exp(α1))))",
+        "generations": 16,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 71",
+        "theta": 0.09314100736347093,
+        "iae": 1.46223,
+        "ise": 0.61358,
+        "overshoot": 10.01307,
+        "settling": null,
+        "steady_error": 0.08297,
+        "energy": 31.78344,
+        "peak_sigma": 2.54236,
+        "chatter": 0.32276852862593486,
+        "rise_time": 0.9,
+        "diverged": false,
+        "expression": "exp(cos(exp((α1 - e))))",
+        "generations": 13,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "GP",
+        "law": "GP graine 72",
+        "theta": 0.12063817617376607,
+        "iae": 1.76396,
+        "ise": 0.75151,
+        "overshoot": 25.48927,
+        "settling": null,
+        "steady_error": 0.07497,
+        "energy": 45.48683,
+        "peak_sigma": 7.94467,
+        "chatter": 18.020189531356408,
+        "rise_time": 0.95,
+        "diverged": false,
+        "expression": "((log(3.25) - tan(α1)) - log(sin((α0 / sin((α1 × e))))))",
+        "generations": 19,
+        "stop_reason": "stagnation (8 générations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 43",
+        "theta": 0.07788950541693969,
+        "iae": 0.66352,
+        "ise": 0.34079,
+        "overshoot": 0.43825,
+        "settling": 5.2,
+        "steady_error": 0.00471,
+        "energy": 43.81062,
+        "peak_sigma": 7.51892,
+        "chatter": 1.159253707648396,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.24 × e) + (2.76 × ∫e)) + (3.41 × ė))",
+        "generations": 27,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 44",
+        "theta": 0.0778892171716756,
+        "iae": 0.67014,
+        "ise": 0.34143,
+        "overshoot": 0.30648,
+        "settling": 5.3,
+        "steady_error": 0.00496,
+        "energy": 43.74598,
+        "peak_sigma": 7.5111,
+        "chatter": 1.1585762024693325,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.24 × e) + (2.73 × ∫e)) + (3.41 × ė))",
+        "generations": 26,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 45",
+        "theta": 0.07789101529810372,
+        "iae": 0.65917,
+        "ise": 0.34116,
+        "overshoot": 0.67573,
+        "settling": 5.15,
+        "steady_error": 0.00448,
+        "energy": 43.77497,
+        "peak_sigma": 7.4783,
+        "chatter": 1.1537817585981451,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.2 × e) + (2.79 × ∫e)) + (3.39 × ė))",
+        "generations": 26,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 46",
+        "theta": 0.07788930149916212,
+        "iae": 0.66865,
+        "ise": 0.34095,
+        "overshoot": 0.38471,
+        "settling": 5.3,
+        "steady_error": 0.00493,
+        "energy": 43.79397,
+        "peak_sigma": 7.52277,
+        "chatter": 1.1615105213190042,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.25 × e) + (2.74 × ∫e)) + (3.41 × ė))",
+        "generations": 29,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 47",
+        "theta": 0.0778904767889145,
+        "iae": 0.66788,
+        "ise": 0.34005,
+        "overshoot": 0.17982,
+        "settling": 5.3,
+        "steady_error": 0.00498,
+        "energy": 43.88543,
+        "peak_sigma": 7.57766,
+        "chatter": 1.168507981805122,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.3 × e) + (2.74 × ∫e)) + (3.44 × ė))",
+        "generations": 26,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 48",
+        "theta": 0.07789152167234259,
+        "iae": 0.66084,
+        "ise": 0.33984,
+        "overshoot": 0.18209,
+        "settling": 5.2,
+        "steady_error": 0.00468,
+        "energy": 43.90738,
+        "peak_sigma": 7.57813,
+        "chatter": 1.165555882308089,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.3 × e) + (2.77 × ∫e)) + (3.46 × ė))",
+        "generations": 23,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 49",
+        "theta": 0.0778893759943543,
+        "iae": 0.67137,
+        "ise": 0.34177,
+        "overshoot": 0.25155,
+        "settling": 5.35,
+        "steady_error": 0.00499,
+        "energy": 43.71204,
+        "peak_sigma": 7.50297,
+        "chatter": 1.156611324116801,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.23 × e) + (2.73 × ∫e)) + (3.41 × ė))",
+        "generations": 25,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 50",
+        "theta": 0.07788953089338212,
+        "iae": 0.67395,
+        "ise": 0.34144,
+        "overshoot": 0.243,
+        "settling": 5.4,
+        "steady_error": 0.00514,
+        "energy": 43.74544,
+        "peak_sigma": 7.52108,
+        "chatter": 1.1611080416746784,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.25 × e) + (2.72 × ∫e)) + (3.41 × ė))",
+        "generations": 28,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 51",
+        "theta": 0.0778894844173394,
+        "iae": 0.66717,
+        "ise": 0.34076,
+        "overshoot": 0.25299,
+        "settling": 5.3,
+        "steady_error": 0.00488,
+        "energy": 43.81333,
+        "peak_sigma": 7.54032,
+        "chatter": 1.1620162508940208,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.27 × e) + (2.74 × ∫e)) + (3.43 × ė))",
+        "generations": 26,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 52",
+        "theta": 0.0778941687416479,
+        "iae": 0.68722,
+        "ise": 0.34293,
+        "overshoot": 0.34188,
+        "settling": 5.6,
+        "steady_error": 0.00563,
+        "energy": 43.60132,
+        "peak_sigma": 7.47131,
+        "chatter": 1.1594759176304545,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.2 × e) + (2.66 × ∫e)) + (3.36 × ė))",
+        "generations": 20,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 53",
+        "theta": 0.0778909505585669,
+        "iae": 0.68086,
+        "ise": 0.34268,
+        "overshoot": 0.20529,
+        "settling": 5.5,
+        "steady_error": 0.00535,
+        "energy": 43.623,
+        "peak_sigma": 7.48148,
+        "chatter": 1.1562886242711325,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.21 × e) + (2.69 × ∫e)) + (3.39 × ė))",
+        "generations": 21,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 54",
+        "theta": 0.07788942727981796,
+        "iae": 0.67102,
+        "ise": 0.34155,
+        "overshoot": 0.40632,
+        "settling": 5.35,
+        "steady_error": 0.00499,
+        "energy": 43.73438,
+        "peak_sigma": 7.49882,
+        "chatter": 1.1585795410950102,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.23 × e) + (2.73 × ∫e)) + (3.4 × ė))",
+        "generations": 29,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 55",
+        "theta": 0.07788963838842489,
+        "iae": 0.67221,
+        "ise": 0.34167,
+        "overshoot": 0.42158,
+        "settling": 5.35,
+        "steady_error": 0.00503,
+        "energy": 43.72249,
+        "peak_sigma": 7.49403,
+        "chatter": 1.1585453070820437,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.22 × e) + (2.73 × ∫e)) + (3.39 × ė))",
+        "generations": 16,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 56",
+        "theta": 0.07789035463112678,
+        "iae": 0.66145,
+        "ise": 0.34146,
+        "overshoot": 0.53936,
+        "settling": 5.15,
+        "steady_error": 0.00456,
+        "energy": 43.74397,
+        "peak_sigma": 7.47962,
+        "chatter": 1.152704100149065,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.2 × e) + (2.77 × ∫e)) + (3.4 × ė))",
+        "generations": 25,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 57",
+        "theta": 0.07815496708643907,
+        "iae": 0.63556,
+        "ise": 0.32425,
+        "overshoot": 3.14975,
+        "settling": 5.05,
+        "steady_error": 0.00441,
+        "energy": 45.73043,
+        "peak_sigma": 8.03511,
+        "chatter": 1.2881924538340495,
+        "rise_time": 0.6,
+        "diverged": false,
+        "expression": "(((7.74 × e) + (2.96 × ∫e)) + (3.34 × ė))",
+        "generations": 10,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 58",
+        "theta": 0.07789486855376943,
+        "iae": 0.66674,
+        "ise": 0.34349,
+        "overshoot": 0.15266,
+        "settling": 5.2,
+        "steady_error": 0.00464,
+        "energy": 43.5457,
+        "peak_sigma": 7.43385,
+        "chatter": 1.1395748363625686,
+        "rise_time": 0.7,
+        "diverged": false,
+        "expression": "(((7.16 × e) + (2.75 × ∫e)) + (3.42 × ė))",
+        "generations": 19,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 59",
+        "theta": 0.07825739454106645,
+        "iae": 0.61134,
+        "ise": 0.31845,
+        "overshoot": 2.8658,
+        "settling": 4.75,
+        "steady_error": 0.00389,
+        "energy": 46.41283,
+        "peak_sigma": 8.29713,
+        "chatter": 1.3242870030033642,
+        "rise_time": 0.6,
+        "diverged": false,
+        "expression": "(((7.99 × e) + (3.06 × ∫e)) + (3.45 × ė))",
+        "generations": 8,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 60",
+        "theta": 0.07788947638884636,
+        "iae": 0.67361,
+        "ise": 0.34185,
+        "overshoot": 0.27475,
+        "settling": 5.35,
+        "steady_error": 0.00509,
+        "energy": 43.70478,
+        "peak_sigma": 7.50082,
+        "chatter": 1.1577483045375325,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.23 × e) + (2.72 × ∫e)) + (3.4 × ė))",
+        "generations": 30,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 61",
+        "theta": 0.07789244817858454,
+        "iae": 0.66165,
+        "ise": 0.34125,
+        "overshoot": 0.09619,
+        "settling": 5.15,
+        "steady_error": 0.00459,
+        "energy": 43.76742,
+        "peak_sigma": 7.527,
+        "chatter": 1.1545195844958664,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.25 × e) + (2.77 × ∫e)) + (3.46 × ė))",
+        "generations": 18,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 62",
+        "theta": 0.0778896322841453,
+        "iae": 0.66836,
+        "ise": 0.34052,
+        "overshoot": 0.39773,
+        "settling": 5.3,
+        "steady_error": 0.00495,
+        "energy": 43.83748,
+        "peak_sigma": 7.54005,
+        "chatter": 1.1647423683403153,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.27 × e) + (2.74 × ∫e)) + (3.41 × ė))",
+        "generations": 25,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 63",
+        "theta": 0.07792877265180131,
+        "iae": 0.69332,
+        "ise": 0.34988,
+        "overshoot": 0.0,
+        "settling": 5.5,
+        "steady_error": 0.00526,
+        "energy": 42.94032,
+        "peak_sigma": 7.23742,
+        "chatter": 1.1078714966453973,
+        "rise_time": 0.7,
+        "diverged": false,
+        "expression": "(((6.97 × e) + (2.64 × ∫e)) + (3.37 × ė))",
+        "generations": 13,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 64",
+        "theta": 0.0782846202717776,
+        "iae": 0.83175,
+        "ise": 0.34466,
+        "overshoot": 0.0,
+        "settling": 8.05,
+        "steady_error": 0.01427,
+        "energy": 43.819,
+        "peak_sigma": 8.15402,
+        "chatter": 1.2567217528241124,
+        "rise_time": 0.7,
+        "diverged": false,
+        "expression": "(((7.94 × e) + (2.14 × ∫e)) + (3.71 × ė))",
+        "generations": 8,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 65",
+        "theta": 0.07790385949424891,
+        "iae": 0.65482,
+        "ise": 0.34021,
+        "overshoot": 0.0,
+        "settling": 5.0,
+        "steady_error": 0.00434,
+        "energy": 43.88255,
+        "peak_sigma": 7.59525,
+        "chatter": 1.158884737399989,
+        "rise_time": 0.7,
+        "diverged": false,
+        "expression": "(((7.32 × e) + (2.8 × ∫e)) + (3.52 × ė))",
+        "generations": 16,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 66",
+        "theta": 0.07790130219794414,
+        "iae": 0.68871,
+        "ise": 0.33965,
+        "overshoot": 0.0,
+        "settling": 5.7,
+        "steady_error": 0.00598,
+        "energy": 43.93666,
+        "peak_sigma": 7.65936,
+        "chatter": 1.1862635884551256,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.39 × e) + (2.65 × ∫e)) + (3.45 × ė))",
+        "generations": 20,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 67",
+        "theta": 0.07789307996857545,
+        "iae": 0.66763,
+        "ise": 0.34345,
+        "overshoot": 0.39542,
+        "settling": 5.25,
+        "steady_error": 0.00468,
+        "energy": 43.54826,
+        "peak_sigma": 7.41623,
+        "chatter": 1.1412081373021732,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.14 × e) + (2.75 × ∫e)) + (3.39 × ė))",
+        "generations": 28,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 68",
+        "theta": 0.07788923713698662,
+        "iae": 0.66727,
+        "ise": 0.34128,
+        "overshoot": 0.37251,
+        "settling": 5.25,
+        "steady_error": 0.00484,
+        "energy": 43.76108,
+        "peak_sigma": 7.50826,
+        "chatter": 1.157876621454016,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.23 × e) + (2.75 × ∫e)) + (3.41 × ė))",
+        "generations": 29,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 69",
+        "theta": 0.07788951588777432,
+        "iae": 0.67189,
+        "ise": 0.34204,
+        "overshoot": 0.33115,
+        "settling": 5.35,
+        "steady_error": 0.00499,
+        "energy": 43.68587,
+        "peak_sigma": 7.48584,
+        "chatter": 1.1551584082096857,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.21 × e) + (2.73 × ∫e)) + (3.4 × ė))",
+        "generations": 24,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 70",
+        "theta": 0.07788965691906094,
+        "iae": 0.6672,
+        "ise": 0.34084,
+        "overshoot": 0.20505,
+        "settling": 5.3,
+        "steady_error": 0.00488,
+        "energy": 43.80559,
+        "peak_sigma": 7.54112,
+        "chatter": 1.1614254783995448,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.27 × e) + (2.74 × ∫e)) + (3.43 × ė))",
+        "generations": 27,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 71",
+        "theta": 0.07789000644731202,
+        "iae": 0.66078,
+        "ise": 0.34095,
+        "overshoot": 0.47856,
+        "settling": 5.15,
+        "steady_error": 0.00458,
+        "energy": 43.79494,
+        "peak_sigma": 7.50555,
+        "chatter": 1.1561368010038335,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.23 × e) + (2.78 × ∫e)) + (3.41 × ė))",
+        "generations": 29,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID-DE",
+        "law": "PID-DE graine 72",
+        "theta": 0.07789266507612391,
+        "iae": 0.68503,
+        "ise": 0.34309,
+        "overshoot": 0.0,
+        "settling": 5.55,
+        "steady_error": 0.00549,
+        "energy": 43.58414,
+        "peak_sigma": 7.49621,
+        "chatter": 1.1549349293350117,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.23 × e) + (2.67 × ∫e)) + (3.42 × ė))",
+        "generations": 28,
+        "stop_reason": "stagnation (8 itérations sans amélioration)"
+      },
+      {
+        "group": "PID article",
+        "law": "PID article",
+        "theta": 0.07921012975930009,
+        "iae": 0.77934,
+        "ise": 0.36131,
+        "overshoot": 9.38894,
+        "settling": 6.05,
+        "steady_error": 0.00612,
+        "energy": 43.07906,
+        "peak_sigma": 6.613,
+        "chatter": 1.1676298977298123,
+        "rise_time": 0.55,
+        "diverged": false,
+        "expression": "(((6.35 × e) + (2.63 × ∫e)) + (2.47 × ė))"
+      },
+      {
+        "group": "PID-DE article",
+        "law": "PID-DE article",
+        "theta": 0.0778892193098995,
+        "iae": 0.66829,
+        "ise": 0.34139,
+        "overshoot": 0.35504,
+        "settling": 5.3,
+        "steady_error": 0.00488,
+        "energy": 43.75024,
+        "peak_sigma": 7.50646,
+        "chatter": 1.1577157655543149,
+        "rise_time": 0.65,
+        "diverged": false,
+        "expression": "(((7.23 × e) + (2.74 × ∫e)) + (3.41 × ė))"
+      },
+      {
+        "group": "GP article (21)",
+        "law": "GP article (21)",
+        "theta": 0.08762554220694405,
+        "iae": 1.17379,
+        "ise": 0.51958,
+        "overshoot": 16.29638,
+        "settling": null,
+        "steady_error": 0.04689,
+        "energy": 35.66772,
+        "peak_sigma": 3.71007,
+        "chatter": 0.8079808231425682,
+        "rise_time": 0.9,
+        "diverged": false,
+        "expression": "(cos(log(((α0 × (α1 - 2.02)) + e))) + exp(sin(((2 × e) - (2.02 × α1)))))"
+      }
+    ],
+    "median_laws": {
+      "GP": {
+        "op": "add",
+        "args": [
+          {
+            "op": "tan",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "v": "a0"
+                  },
+                  {
+                    "v": "e"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "sub",
+            "args": [
+              {
+                "op": "exp",
+                "args": [
+                  {
+                    "v": "e"
+                  }
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "v": "a0"
+                  },
+                  {
+                    "op": "sin",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "v": "a0"
+                          },
+                          {
+                            "v": "a1"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "PID-DE": {
+        "op": "add",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "c": 7.303734
+                  },
+                  {
+                    "v": "e"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "c": 2.739255
+                  },
+                  {
+                    "v": "ie"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "c": 3.439168
+              },
+              {
+                "v": "de"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "id": "GP-01",
+  "title": "Génération et performance nominale des lois",
+  "domain": "GP",
+  "case": "normal",
+  "objective": "Vérifier que GP produit, pour chaque graine, une loi exécutable, et situer sa qualité (précision, effort) face au PID de référence et au PID optimisé par évolution différentielle (PID-DE), sur 30 graines.",
+  "measures": "θ, IAE, ISE, dépassement, temps de réponse, erreur finale, énergie ∫σ², |σ| max, chatter ; loi médiane",
+  "origin": "article (Tables 3-4), étendu à 30 graines",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 43.0,
+  "finished": "2026-12-19T12:50:24"
+}

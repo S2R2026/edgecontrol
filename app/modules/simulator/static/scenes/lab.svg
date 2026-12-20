@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+<rect width="800" height="360" fill="#9aa5a0" opacity=".10"/>
+<g stroke="#7d8a85" fill="none" stroke-width="2" opacity=".7">
+<path d="M0 290H800"/><path d="M0 330H800" opacity=".5"/>
+<path d="M60 300v12"/>
+<path d="M120 300v12"/>
+<path d="M180 300v12"/>
+<path d="M240 300v12"/>
+<path d="M300 300v12"/>
+<path d="M360 300v12"/>
+<path d="M420 300v12"/>
+<path d="M480 300v12"/>
+<path d="M540 300v12"/>
+<path d="M600 300v12"/>
+<path d="M660 300v12"/>
+<path d="M720 300v12"/>
+<path d="M780 300v12"/>
+<rect x="40" y="40" width="200" height="110" rx="6"/><path d="M60 70h160M60 95h120M60 120h140"/>
+<rect x="580" y="50" width="170" height="90" rx="6"/><path d="M600 120l30-40 30 25 30-45 30 30"/>
+<path d="M300 40v60M300 100h200M500 40v60"/>
+</g></svg>

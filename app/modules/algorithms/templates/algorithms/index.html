@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Algorithmes{% endblock %}
+{% block content %}
+<h1>Algorithmes</h1>
+<p class="sub">Tous produisent une loi σ = C(α) sous forme d'arbre et respectent le même contrat : ils sont interchangeables dans les pipelines, protégés par les checkpoints et comparables entre eux.</p>
+<div class="grid-2">
+{% for name, a in algos %}
+  <div class="card">
+    <div class="actions" style="justify-content:space-between"><strong>{{ a.label }}</strong><span class="badge operator">{{ a.family }}</span></div>
+    <p class="muted"><code>{{ name }}</code> — {{ a.description }}</p>
+    <details><summary class="muted">{{ a.params|length }} paramètres</summary>
+      <div class="table-wrap" style="margin-top:8px"><table>
+        <tr><th>Nom</th><th>Défaut</th><th>Bornes</th><th>Rôle</th></tr>
+        {% for p in a.params %}<tr><td><code>{{ p.name }}</code></td><td>{{ p.default }}</td>
+          <td class="muted">{% if p.choices %}{{ p.choices|join(' / ') }}{% elif p.min is not none %}[{{ p.min }} ; {{ p.max }}]{% else %}—{% endif %}</td>
+          <td class="muted">{{ p.help }}</td></tr>{% endfor %}
+      </table></div>
+    </details>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

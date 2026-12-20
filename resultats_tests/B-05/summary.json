@@ -1,0 +1,124 @@
+{
+  "headline": "budget à partir duquel la variante bat GP : GP-M 500, GP-R 4000, GP-C 500, GP-MCR 500",
+  "verdict": "OK",
+  "markdown": "θ médian selon le budget d'évaluations (15 graines, arrêt par stagnation désactivé).\n\n| Configuration | 500 év. | 1000 év. | 2000 év. | 4000 év. |\n|---|---|---|---|---|\n| GP | 0.1195 | 0.0999 | 0.0903 | 0.0859 |\n| GP-M | 0.1124 | 0.1021 | 0.0933 | 0.0891 |\n| GP-R | 0.1403 | 0.1068 | 0.0930 | 0.0831 |\n| GP-C | 0.0943 | 0.0906 | 0.0866 | 0.0796 |\n| GP-MCR | 0.0902 | 0.0892 | 0.0883 | 0.0883 |",
+  "plot": {
+    "kind": "lines",
+    "panels": [
+      {
+        "title": "θ médian selon le budget de calcul",
+        "xlabel": "budget (évaluations de θ)",
+        "ylabel": "θ médian",
+        "logx": true,
+        "marker": true,
+        "series": {
+          "GP": {
+            "x": [
+              500,
+              1000,
+              2000,
+              4000
+            ],
+            "y": [
+              0.11953475846382536,
+              0.09985936651887105,
+              0.09034587220953649,
+              0.08592697840919895
+            ]
+          },
+          "GP-M": {
+            "x": [
+              500,
+              1000,
+              2000,
+              4000
+            ],
+            "y": [
+              0.11240694906474664,
+              0.10206913524831665,
+              0.0933375141764338,
+              0.08913839451995093
+            ]
+          },
+          "GP-R": {
+            "x": [
+              500,
+              1000,
+              2000,
+              4000
+            ],
+            "y": [
+              0.14025239805566797,
+              0.10684358616167067,
+              0.09295565101971034,
+              0.0830930531262471
+            ]
+          },
+          "GP-C": {
+            "x": [
+              500,
+              1000,
+              2000,
+              4000
+            ],
+            "y": [
+              0.09428702378301236,
+              0.09057450264994857,
+              0.0865797916573462,
+              0.07961781037325433
+            ]
+          },
+          "GP-MCR": {
+            "x": [
+              500,
+              1000,
+              2000,
+              4000
+            ],
+            "y": [
+              0.09015361136780428,
+              0.08915259431140879,
+              0.08830055537285383,
+              0.08830055537285383
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "id": "B-05",
+  "title": "Effet du budget de calcul",
+  "domain": "B",
+  "case": "qualité",
+  "objective": "Situer l'intérêt des variantes selon la puissance disponible sur la CVM : budgets d'évaluations de 500 à 4 000 pour GP et les variantes seules et complète.",
+  "measures": "θ médian ± IC95 selon le budget",
+  "origin": "budgets {500, 1000, 2000, 4000} évaluations ; GP, GP-M, GP-R, GP-C, GP-MCR",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 357.0,
+  "finished": "2026-12-12T13:00:35"
+}

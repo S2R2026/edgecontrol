@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+{% block title %}Simulateur{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('studio.static', filename='studio.css') }}">
+
+<div class="st-head">
+  <div>
+    <h1>Simulateur</h1>
+    <p class="sub">Décrivez un scénario, choisissez les algorithmes, assemblez le pipeline, puis lancez. Les réglages par défaut suffisent pour un premier essai.</p>
+  </div>
+  {% if boot.plants %}
+  <div class="st-head-ctl">
+    <label class="st-field"><span>Plant</span>
+      <select id="plant">{% for p in boot.plants %}<option value="{{ p.id }}" {{ 'selected' if p.id == plant_id }}>{{ p.name }} · {{ p.dynamics_label }}</option>{% endfor %}</select>
+    </label>
+    <div class="toggles" role="group" aria-label="Options d'exécution">
+      <label class="tog" title="Programmation génétique : découvre la forme de la loi"><input type="checkbox" id="tog-gp" checked><span>GP</span></label>
+      <label class="tog" title="Sauvegardes d'état en SVM et reprise après panne de CVM"><input type="checkbox" id="tog-ck" checked><span>Checkpoints</span></label>
+    </div>
+    <div class="seg" id="mode" role="radiogroup" aria-label="Niveau de détail">
+      <button type="button" data-mode="guided" role="radio">Guidé</button>
+      <button type="button" data-mode="expert" role="radio">Expert</button>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+{% if not boot.plants %}
+<div class="card st-empty">
+  <h2>Commencez par enregistrer un plant</h2>
+  <p class="muted">Le simulateur travaille sur un de vos systèmes (four, réservoir, bras robotisé…). L'enregistrement prend une minute.</p>
+  <a class="btn" href="{{ url_for('plants.new') }}">Enregistrer un plant</a>
+  <a class="btn ghost" href="{{ url_for('simulator.index') }}">Essayer la scène animée en bac à sable</a>
+</div>
+{% else %}
+
+<nav class="stepper" id="stepper" aria-label="Étapes">
+  <button type="button" data-step="1"><span class="num">1</span><span class="lbl">Scénario<small id="sum-1">—</small></span></button>
+  <button type="button" data-step="2"><span class="num">2</span><span class="lbl">Algorithmes<small id="sum-2">—</small></span></button>
+  <button type="button" data-step="3"><span class="num">3</span><span class="lbl">Pipeline et LLM<small id="sum-3">—</small></span></button>
+  <button type="button" data-step="4"><span class="num">4</span><span class="lbl">Lancer<small id="sum-4">prêt</small></span></button>
+</nav>
+
+<!-- ================================================================ 1. SCÉNARIO -->
+<section class="step" data-step="1">
+  <div class="st-presets" id="presets" aria-label="Modèles de scénarios"></div>
+
+  <div class="st-split">
+    <div class="card st-editor">
+      <div class="st-cardhead">
+        <strong>Éditeur de scénario</strong>
+        <div class="seg small" id="ed-tabs">
+          <button type="button" data-tab="visual" class="on">Visuel</button>
+          <button type="button" data-tab="text">Texte</button>
+        </div>
+      </div>
+
+      <div id="ed-visual">
+        <div class="st-grid">
+          <label class="st-field"><span>Durée (s)</span><input type="number" id="f-duration" step="any" min="0.5"></label>
+          <label class="st-field"><span>Référence ϑ</span><input type="number" id="f-reference" step="any"></label>
+          <label class="st-field"><span>Bruit capteurs</span><input type="number" id="f-noise" step="any" min="0"></label>
+          <label class="st-field"><span>Pendant une panne</span><select id="f-fail_mode"><option value="hold">σ maintenue</option><option value="zero">σ = 0</option></select></label>
+          <label class="st-field x"><span>Saturation |σ|</span><input type="number" id="f-sigma_limit" step="any" min="0.01"></label>
+          <label class="st-field x"><span>Répétitions</span><input type="number" id="f-repetitions" min="1" max="20" step="1"></label>
+        </div>
+
+        <div class="tl-bar">
+          <span class="muted">Événements</span>
+          <button type="button" class="chip add" data-add="ref_steps"><i class="dot ref"></i>Consigne</button>
+          <button type="button" class="chip add" data-add="disturbances"><i class="dot dist"></i>Choc</button>
+          <button type="button" class="chip add" data-add="failures"><i class="dot fail"></i>Panne CVM</button>
+        </div>
+        <div class="tl" id="tl" aria-label="Frise des événements : glissez un repère pour le déplacer">
+          <div class="tl-lane" data-lane="ref_steps"><span>Consigne</span></div>
+          <div class="tl-lane" data-lane="disturbances"><span>Choc</span></div>
+          <div class="tl-lane" data-lane="failures"><span>Panne</span></div>
+          <div class="tl-axis" id="tl-axis"></div>
+        </div>
+        <div class="tl-edit" id="tl-edit" hidden></div>
+        <p class="hint">Glissez un repère pour le déplacer ; tirez le bord droit d'une panne pour changer sa durée ; cliquez pour modifier ses valeurs.</p>
+      </div>
+
+      <div id="ed-text" hidden>
+        <textarea id="dsl" class="mono" rows="13" spellcheck="false" aria-label="Scénario au format texte"></textarea>
+        <div id="dsl-errors" class="dsl-errors" aria-live="polite"></div>
+        <details class="hint"><summary>Syntaxe</summary>
+<pre class="dsl-help">durée 20 s            référence 1          bruit 0.02
+saturation 50         panne σ zéro          répétitions 3
+mesures iae, recovery_time
+
+à 5 s : consigne 1.5      (changement de référence)
+à 8 s : choc -0.5         (choc sur la sortie α0)
+à 12 s : panne 2 s        (CVM indisponible pendant 2 s)
+# commentaire</pre>
+        </details>
+      </div>
+
+      <div class="st-save">
+        <input id="scen-name" placeholder="Nom du scénario (ex. panne longue)" aria-label="Nom du scénario">
+        <button type="button" class="btn ghost small" id="scen-save">Enregistrer dans mes scénarios</button>
+        <span class="muted small" id="scen-saved"></span>
+      </div>
+    </div>
+
+    <div class="card st-preview">
+      <div class="st-cardhead">
+        <strong>Aperçu</strong>
+        <span class="muted small" id="pv-status"></span>
+      </div>
+      <label class="st-field"><span>Loi simulée</span><select id="pv-law"></select></label>
+      <input id="pv-expr" class="mono" placeholder="ex. 4*e + 1*ie + 0.5*de" hidden aria-label="Expression de la loi">
+      <canvas id="pv-y" class="plot"></canvas>
+      <div id="pv-lg"></div>
+      <canvas id="pv-s" class="plot"></canvas>
+      <div class="kpis" id="pv-kpis"></div>
+      <button type="button" class="btn small ghost" id="kpi-btn" style="margin-top:8px">Indicateurs affichés…</button>
+      <div class="kpi-choose" id="kpi-choose" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 2. ALGORITHMES -->
+<section class="step" data-step="2" hidden>
+  <div class="st-split algo-split">
+    <div>
+      <div class="st-cardhead"><strong>Catalogue</strong><span class="muted small">Cliquez une carte pour l'ajouter ou la retirer</span></div>
+      <div id="catalog"></div>
+    </div>
+    <div class="card">
+      <div class="st-cardhead"><strong>Sélection <span id="sel-count"></span></strong><span class="muted small">exécutés puis comparés par coût θ</span></div>
+      <div id="selection"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 3. PIPELINE ET LLM -->
+<section class="step" data-step="3" hidden>
+  <div class="pl-top">
+    <div class="pl-templates" id="pl-templates" aria-label="Gabarits de pipeline"></div>
+    <span class="pill" id="pl-status">…</span>
+  </div>
+  <div class="pl-wrap">
+    <aside class="card pl-palette">
+      <strong>Blocs</strong>
+      <p class="hint">Glissez un bloc dans le pipeline, ou cliquez pour l'ajouter.</p>
+      <div id="palette"></div>
+      <hr class="sep">
+      <strong>Modèles LLM</strong>
+      <div id="llm-list" class="llm-list"></div>
+      <button type="button" class="btn ghost small" id="llm-add">＋ Ajouter un modèle</button>
+    </aside>
+    <div class="pl-canvas card" id="canvas" aria-label="Pipeline"></div>
+    <aside class="card pl-inspector" id="inspector"></aside>
+  </div>
+</section>
+
+<!-- ================================================================ 4. LANCER -->
+<section class="step" data-step="4" hidden>
+  <div class="st-split run-split">
+    <div class="card">
+      <div class="st-cardhead"><strong>Récapitulatif</strong></div>
+      <ul class="checklist" id="checklist"></ul>
+      <label class="st-field"><span>Nom du pipeline</span><input id="pl-name" value="Pipeline du simulateur"></label>
+      <button type="button" class="btn wide" id="launch">Lancer le pipeline</button>
+      <p class="err-msg" id="launch-err"></p>
+    </div>
+    <div class="card" id="run-card">
+      <div class="st-cardhead"><strong>Exécution</strong><span class="pill" id="run-status">pas encore lancée</span></div>
+      <div id="run-empty" class="muted">Le suivi en direct s'affiche ici : étapes, convergence de chaque algorithme, pannes et reprises.</div>
+      <div id="run-live" hidden>
+        <div class="run-stages" id="run-stages"></div>
+        <canvas id="run-conv" class="plot"></canvas>
+        <div id="run-lg"></div>
+        <div class="run-log" id="run-log"></div>
+        <div id="run-best" hidden></div>
+        <div class="actions" id="run-actions" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="replay" hidden>
+    <div class="st-cardhead"><strong>Loi trouvée sur votre scénario</strong><span class="muted small">comparée à la boucle ouverte</span></div>
+    <div class="grid-2"><div><canvas id="rp-y" class="plot"></canvas><div id="rp-lg"></div></div><div><canvas id="rp-s" class="plot"></canvas></div></div>
+    <div class="kpis" id="rp-kpis"></div>
+  </div>
+</section>
+
+<div class="st-foot">
+  <button type="button" class="btn ghost" id="prev">← Précédent</button>
+  <span class="muted small" id="foot-hint"></span>
+  <button type="button" class="btn" id="next">Suivant →</button>
+</div>
+
+<!-- ================================================================ fenêtres -->
+<dialog id="dlg-import" class="st-dialog">
+  <form method="dialog" class="dlg-head"><strong>Importer un algorithme</strong><button class="btn ghost small" value="close" aria-label="Fermer">✕</button></form>
+  <div class="seg small" id="imp-tabs">
+    <button type="button" data-tab="file" class="on">Fichier</button>
+    <button type="button" data-tab="external_api">API externe</button>
+    <button type="button" data-tab="template">Modèle paramétrique</button>
+    <button type="button" data-tab="python">Script Python</button>
+  </div>
+  <form id="imp-form" class="imp-form" enctype="multipart/form-data">
+    <label class="st-field"><span>Nom</span><input name="name" placeholder="ex. Mon optimiseur"></label>
+    <div data-pane="file">
+      <label class="drop" id="drop"><input type="file" name="file" accept=".json,.py" hidden>
+        <strong>Déposez un fichier ici</strong><span class="muted">ou cliquez pour choisir · .json (modèle ou API) · .py (script)</span><em id="drop-name"></em></label>
+    </div>
+    <div data-pane="external_api" hidden>
+      <label class="st-field"><span>URL (POST, protocole edge-algo/1)</span><input name="url" placeholder="https://mon-serveur.example/propose"></label>
+      <label class="st-field"><span>Jeton (facultatif, envoyé en Bearer)</span><input name="token" type="password" autocomplete="off"></label>
+    </div>
+    <div data-pane="template" hidden>
+      <label class="st-field"><span>Modèle de loi</span><input name="template" class="mono" value="{kp}*e + {ki}*ie + {kd}*de"></label>
+      <label class="st-field"><span>Paramètres : nom min max [initial], un par ligne</span><textarea name="params_text" class="mono" rows="4">kp 0 20 4
+ki 0 10 1
+kd 0 5 0.5</textarea></label>
+    </div>
+    <div data-pane="python" hidden>
+      {% if boot.python_allowed %}
+      <label class="st-field"><span>Script : définit propose(request) → {"laws": [...]}</span><textarea name="code" class="mono" rows="9">def propose(request):
+    best = request["history"][0]["expr"] if request["history"] else "1*e"
+    return {"laws": [best + " + 0.5*ie", best + " + 0.2*de"]}</textarea></label>
+      {% else %}
+      <p class="notice">Les scripts Python s'exécutent sur le serveur : ils sont réservés aux administrateurs et désactivés tant que <code>EDGE_ALLOW_PYTHON_ALGOS=1</code> n'est pas défini. Exposez plutôt votre script comme API externe.</p>
+      {% endif %}
+    </div>
+    <p class="hint"><a href="{{ url_for('user_algorithms.guide') }}" target="_blank">Guide du développeur</a> : structure attendue, protocole, limites. Exemples : <a href="{{ url_for('user_algorithms.example', name='external_api_server.py') }}">serveur d'API</a> ·
+      <a href="{{ url_for('user_algorithms.example', name='plugin_example.py') }}">script</a> ·
+      <a href="{{ url_for('user_algorithms.example', name='template_pid_feedforward.json') }}">modèle JSON</a></p>
+    <p class="err-msg" id="imp-err"></p>
+    <div class="actions" style="justify-content:flex-end"><button class="btn" id="imp-go">Importer et sélectionner</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-llm" class="st-dialog">
+  <form method="dialog" class="dlg-head"><strong>Ajouter un modèle LLM</strong><button class="btn ghost small" value="close" aria-label="Fermer">✕</button></form>
+  <form id="llm-form" class="imp-form">
+    <label class="st-field"><span>Fournisseur</span><select name="provider" id="llm-provider"></select></label>
+    <p class="hint" id="llm-help"></p>
+    <label class="st-field"><span>Modèle</span><input name="model" id="llm-model" list="llm-models"><datalist id="llm-models"></datalist></label>
+    <label class="st-field" id="llm-key-row"><span>Clé API</span><input name="api_key" type="password" autocomplete="off"></label>
+    <label class="st-field"><span>Nom affiché</span><input name="name" placeholder="facultatif"></label>
+    <div class="st-grid x">
+      <label class="st-field"><span>URL de base</span><input name="base_url" id="llm-base" placeholder="par défaut"></label>
+      <label class="st-field"><span>Température</span><input name="temperature" type="number" step="0.1" min="0" max="2" value="0.2"></label>
+    </div>
+    <p class="err-msg" id="llm-err"></p>
+    <div class="actions" style="justify-content:flex-end"><button class="btn">Ajouter</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-agent" class="st-dialog">
+  <form method="dialog" class="dlg-head"><strong>Nouvel agent</strong><button class="btn ghost small" value="close" aria-label="Fermer">✕</button></form>
+  <form id="agent-form" class="imp-form">
+    <label class="st-field"><span>Nom</span><input name="name" value="Planificateur"></label>
+    <div class="st-grid">
+      <label class="st-field"><span>Autonomie</span><select name="autonomy">
+        <option value="advisor">Conseiller (suggère seulement)</option>
+        <option value="supervised" selected>Supervisé (limites strictes)</option>
+        <option value="autonomous">Autonome (limites larges)</option></select></label>
+      <label class="st-field"><span>Objectif</span><select name="objective">
+        <option value="balanced" selected>Équilibré</option><option value="tracking">Suivi précis</option>
+        <option value="energy">Économie d'énergie</option><option value="robust">Robustesse</option></select></label>
+    </div>
+    <label class="st-field"><span>LLM</span><select name="llm_config_id" class="llm-select"></select></label>
+    <label class="st-field x"><span>Consignes (facultatif)</span><textarea name="instructions" rows="3" placeholder="ex. privilégie les lois simples"></textarea></label>
+    <p class="err-msg" id="agent-err"></p>
+    <div class="actions" style="justify-content:flex-end"><button class="btn">Créer</button></div>
+  </form>
+</dialog>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if boot.plants %}
+<script src="{{ url_for('static', filename='plots.js') }}"></script>
+<script>
+window.STUDIO = {
+  boot: {{ boot|tojson }},
+  dslExample: {{ dsl_example|tojson }},
+  csrf: "{{ csrf_token() }}",
+  url: {
+    parse: "{{ url_for('studio.scenario_parse') }}", format: "{{ url_for('studio.scenario_format') }}",
+    preview: "{{ url_for('studio.preview') }}", importAlgo: "{{ url_for('studio.algorithm_import') }}",
+    testAlgo: "{{ url_for('studio.algorithm_test') }}", llm: "{{ url_for('studio.llm_add') }}",
+    llmTest: "{{ url_for('studio.llm_test') }}", agents: "{{ url_for('studio.agent_add') }}",
+    validate: "{{ url_for('studio.pipeline_validate') }}", run: "{{ url_for('studio.pipeline_run') }}",
+    scenList: "{{ url_for('scenarios.api_list') }}", scenSave: "{{ url_for('scenarios.api_save') }}",
+    scene: "{{ url_for('simulator.index') }}", campaign: "{{ url_for('scenarios.campaign_new') }}",
+    agentsPage: "{{ url_for('agents.index') }}", llmPage: "{{ url_for('llm.index') }}",
+    formulas: "{{ url_for('formulas.index') }}", algoGuide: "{{ url_for('user_algorithms.guide') }}"
+  },
+  icons: "{{ url_for('static', filename='icons/') }}"
+};
+</script>
+<script src="{{ url_for('studio.static', filename='studio.js') }}"></script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{
+  "kind": "template",
+  "name": "PID + anticipation de la référence",
+  "description": "PID dont les gains et un terme constant d'anticipation sont optimisés.",
+  "template": "{kp}*e + {ki}*ie + {kd}*de + {ff}",
+  "params": [
+    {"name": "kp", "min": 0, "max": 20, "init": 4},
+    {"name": "ki", "min": 0, "max": 10, "init": 1},
+    {"name": "kd", "min": 0, "max": 5, "init": 0.5},
+    {"name": "ff", "min": -5, "max": 5}
+  ]
+}

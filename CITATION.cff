@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "EdgeControl: a simulator for online genetic programming with checkpoint-based recovery for Edge-based remote control"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Berrani
+    given-names: Samir
+    affiliation: "National Preparatory School for Engineering Studies, Algiers, Algeria"
+  - family-names: Belgacem
+    given-names: Ali
+    affiliation: "M'hamed Bougara University, Faculty of Sciences, LIMOSE Laboratory, Boumerdes, Algeria"
+  - family-names: Bradai
+    given-names: Abbas
+    affiliation: "University of Doha for Science and Technology, Doha, Qatar"
+  - family-names: Kihl
+    given-names: Maria
+    affiliation: "Lund University, Lund, Sweden"
+keywords:
+  - Edge computing
+  - remote control
+  - genetic programming
+  - checkpointing
+  - fault tolerance
+  - simulation

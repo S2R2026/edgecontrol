@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Connexion{% endblock %}
+{% block content %}
+<div class="auth-box card">
+  <h1>Connexion</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label>Nom d'utilisateur</label><input name="username" required autofocus>
+    <label>Mot de passe</label><input name="password" type="password" required>
+    <p><button class="btn">Se connecter</button></p>
+  </form>
+  <p class="muted">Pas de compte ? <a href="{{ url_for('auth.register') }}">Créer un compte</a></p>
+</div>
+{% endblock %}

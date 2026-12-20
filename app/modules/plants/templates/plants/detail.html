@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ plant.name }}{% endblock %}
+{% block content %}
+<div class="actions" style="justify-content:space-between">
+  <div><h1>{{ plant.name }}</h1><p class="sub"><code>{{ plant.idp }}</code> · {{ dyn_cls.label }} · {{ plant.location or 'lieu non précisé' }} · propriétaire {{ plant.owner }}</p></div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('experiments.new', plant_id=plant.id) }}">Lancer une expérience GP</a>
+    <form method="post" action="{{ url_for('plants.delete', plant_id=plant.id) }}" class="inline" onsubmit="return confirm('Supprimer ce plant ?')">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn danger">Supprimer</button></form>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <strong>Modèle</strong>
+    <dl class="kv" style="margin-top:10px">
+      <dt>Dynamique</dt><dd><code>{{ dyn_cls.description }}</code></dd>
+      {% for k, v in params.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+      <dt>Référence ϑ</dt><dd>{{ plant.reference }}</dd>
+      <dt>Horizon</dt><dd>K = {{ plant.steps }} pas × dt = {{ plant.dt }} s</dd>
+      <dt>Bruit capteurs</dt><dd>{{ plant.noise }}</dd>
+      <dt>Edge</dt><dd>{{ edge.name if edge else '—' }}{% if edge %} · latence {{ '%g'|format(edge.latency_ms) }} ms (retard de boucle : {{ delay_steps }} pas){% endif %}</dd>
+      <dt>Actionneurs</dt><dd>{{ chain_label }}</dd>
+      <dt>Licence</dt><dd class="mono">{{ plant.license_key }}</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <strong>Loi de commande associée σ = C(α)</strong>
+    <p class="muted">{{ plant.model_source }}</p>
+    {% if law_str %}<div class="law">σ = {{ law_str }}</div>{% else %}<p class="muted">Aucune loi : lancez une expérience pour l'apprendre.</p>{% endif %}
+    <details style="margin-top:12px"><summary class="muted">Clé publique</summary><pre class="key">{{ plant.public_key }}</pre></details>
+  </div>
+</div>
+
+<details class="card" style="margin-top:16px" id="config">
+  <summary><strong>Configurer les composants</strong> <span class="muted small">edge, actionneurs, paramètres</span></summary>
+  <form method="post" action="{{ url_for('plants.config', plant_id=plant.id) }}" class="stack">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="row">
+      <div><label>Serveur edge</label><select name="edge_id">{% for e in edges %}<option value="{{ e.id }}" {{ 'selected' if edge and e.id == edge.id }}>{{ e.name }} · {{ '%g'|format(e.latency_ms) }} ms</option>{% endfor %}</select></div>
+      {% for k, v in params.items() %}<div><label>{{ k }}</label><input name="param_{{ k }}" type="number" step="any" value="{{ v }}"></div>{% endfor %}
+    </div>
+    <label>Chaîne d'actionneurs</label>
+    <div id="act-editor"></div>
+    <input type="hidden" name="actuators_json" id="act-json" value="[]">
+    <p><button class="btn">Enregistrer</button> <span class="muted small">Les simulations, expériences et campagnes suivantes utiliseront cette configuration.</span></p>
+  </form>
+</details>
+
+<h2>Comportement : boucle ouverte vs boucle fermée</h2>
+<div class="card"><div class="chart-box"><canvas id="ch"></canvas></div></div>
+
+<h2>Table des valeurs de référence</h2>
+<div class="table-wrap"><table>
+  <tr><th class="num">k</th><th class="num">t (s)</th><th class="num">ϑ</th></tr>
+  {% for r in ref_table %}<tr><td class="num">{{ r.k }}</td><td class="num">{{ r.t }}</td><td class="num">{{ r.reference }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('plants.static', filename='components.js') }}"></script>
+<script>
+  mountActuators(document.getElementById('act-editor'), document.getElementById('act-json'), {{ actuators|tojson }}, {{ chain|tojson }});
+  const d = {{ chart|tojson }};
+  const ds = [
+    {label: 'Référence ϑ', data: d.t.map(() => d.ref), borderColor: C('--muted'), borderDash: [6,4], pointRadius: 0, borderWidth: 1.5},
+    {label: 'Boucle ouverte (σ = 0)', data: d.open, borderColor: C('--warn'), pointRadius: 0, borderWidth: 2},
+  ];
+  if (d.closed) ds.push({label: 'Boucle fermée (loi associée)', data: d.closed.alpha, borderColor: C('--accent'), pointRadius: 0, borderWidth: 2});
+  mkChart('ch', {type: 'line', data: {labels: d.t, datasets: ds},
+    options: {scales: {x: {title: {display: true, text: 't (s)'}, ticks: {maxTicksLimit: 10}}, y: {title: {display: true, text: 'α₀'}}}}});
+</script>
+{% endblock %}

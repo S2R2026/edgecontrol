@@ -1,0 +1,126 @@
+{
+  "headline": "meilleure configuration par procédé : Moteur à courant continu GP-M, Procédé instable GP-MR, Réservoir non linéaire GP-R",
+  "verdict": "À DISCUTER",
+  "ranking": {
+    "Moteur à courant continu": [
+      "GP-M",
+      "GP",
+      "GP-R",
+      "GP-MR"
+    ],
+    "Procédé instable": [
+      "GP-MR",
+      "GP-M",
+      "GP-R",
+      "GP"
+    ],
+    "Réservoir non linéaire": [
+      "GP-R",
+      "GP-M",
+      "GP-MR",
+      "GP"
+    ]
+  },
+  "markdown": "GP et variantes M, R, MR sur trois autres procédés (10 graines ; la base de cas ne contient que des masse-ressort, C n'est donc pas évalué ici).\n\n| Procédé | GP | GP-M | GP-R | GP-MR | Classement |\n|---|---|---|---|---|---|\n| Moteur à courant continu | 0.0283 | 0.0232 | 0.0287 | 0.0296 | GP-M < GP < GP-R < GP-MR |\n| Procédé instable | 0.0093 | 0.0082 | 0.0087 | 0.0082 | GP-MR < GP-M < GP-R < GP |\n| Réservoir non linéaire | 0.0142 | 0.0133 | 0.0117 | 0.0133 | GP-R < GP-M < GP-MR < GP |",
+  "plot": {
+    "kind": "bars",
+    "title": "θ médian par procédé et configuration",
+    "panels": [
+      {
+        "title": "Moteur à courant continu",
+        "categories": [
+          "GP",
+          "GP-M",
+          "GP-R",
+          "GP-MR"
+        ],
+        "ylabel": "θ médian",
+        "series": {
+          "θ": {
+            "values": [
+              0.028320061508604555,
+              0.023154910462457337,
+              0.028675554733515657,
+              0.029628197134337456
+            ]
+          }
+        }
+      },
+      {
+        "title": "Procédé instable",
+        "categories": [
+          "GP",
+          "GP-M",
+          "GP-R",
+          "GP-MR"
+        ],
+        "ylabel": "θ médian",
+        "series": {
+          "θ": {
+            "values": [
+              0.009302123763747422,
+              0.008219398453390522,
+              0.008690723754253973,
+              0.008163797262114742
+            ]
+          }
+        }
+      },
+      {
+        "title": "Réservoir non linéaire",
+        "categories": [
+          "GP",
+          "GP-M",
+          "GP-R",
+          "GP-MR"
+        ],
+        "ylabel": "θ médian",
+        "series": {
+          "θ": {
+            "values": [
+              0.014224741318642,
+              0.013259210634644279,
+              0.011650528291616065,
+              0.013259359911359247
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "id": "C-06",
+  "title": "Généralité sur d'autres procédés",
+  "domain": "C",
+  "case": "robustesse",
+  "objective": "Vérifier que les constats valent pour d'autres procédés : moteur à courant continu, procédé instable, réservoir non linéaire (GP et variantes seules, sans base de cas pour ces procédés).",
+  "measures": "θ, IAE, dépassement, énergie, divergences",
+  "origin": "3 procédés × GP, GP-M, GP-R, GP-MR × 10 graines",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 91.8,
+  "finished": "2026-12-12T13:02:57"
+}

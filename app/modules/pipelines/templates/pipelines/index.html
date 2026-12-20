@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Pipelines{% endblock %}
+{% block content %}
+<div class="actions" style="justify-content:space-between">
+  <div><h1>Pipelines</h1><p class="sub">Orchestrez de bout en bout : analyse du plant → agent LLM → CVM → checkpoints → algorithmes comparés → déploiement signé.</p></div>
+  {% if plants %}<a class="btn" href="{{ url_for('pipelines.builder') }}">Nouveau pipeline</a>{% endif %}
+</div>
+{% if not plants %}<div class="card">Enregistrez d'abord un <a href="{{ url_for('plants.new') }}">plant</a>.</div>{% endif %}
+
+{% if pipelines %}
+<div class="table-wrap"><table>
+  <tr><th>Pipeline</th><th>Plant</th><th>Étapes</th><th class="num">Exécutions</th><th>Modifié</th>{% if is_admin() %}<th>Utilisateur</th>{% endif %}<th></th></tr>
+  {% for p in pipelines %}{% set d = p.definition|fromjson %}
+  <tr><td><a href="{{ url_for('pipelines.detail', pipeline_id=p.id) }}">{{ p.name }}</a></td><td>{{ p.plant_name }}</td>
+    <td class="muted">{% for s in d.stages %}{{ s.type }}{{ ' → ' if not loop.last }}{% endfor %}</td>
+    <td class="num">{{ p.n_runs }}</td><td class="muted">{{ p.updated_at }}</td>{% if is_admin() %}<td>{{ p.owner }}</td>{% endif %}
+    <td><form method="post" action="{{ url_for('pipelines.launch', pipeline_id=p.id) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small">Exécuter</button></form></td></tr>
+  {% endfor %}
+</table></div>
+{% elif plants %}<div class="card muted">Aucun pipeline. Le constructeur propose un pipeline complet par défaut.</div>{% endif %}
+
+{% if runs %}
+<h2>Exécutions récentes</h2>
+<div class="table-wrap"><table>
+  <tr><th>#</th><th>Pipeline</th><th>Plant</th><th>Statut</th><th>Créée</th></tr>
+  {% for r in runs %}<tr><td><a href="{{ url_for('pipelines.run_view', run_id=r.id) }}">#{{ r.id }}</a></td><td>{{ r.pipeline_name }}</td><td>{{ r.plant_name }}</td>
+    <td><span class="badge {{ r.status }}">{{ r.status }}</span></td><td class="muted">{{ r.created_at }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

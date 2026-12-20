@@ -1,0 +1,885 @@
+{
+  "profile": "complet",
+  "initialized": "2026-12-12T07:24:53",
+  "tests": {
+    "GP-01": {
+      "state": "terminé",
+      "started": "2026-12-19T12:49:41",
+      "finished": "2026-12-19T12:50:24",
+      "duration_s": 43.0,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "θ GP 0.1191 ± 0.0131 contre PID-DE 0.0779 ± 0.0000 (30 graines)",
+      "error": null,
+      "plots": [
+        "indicateurs_nominaux.png",
+        "reponses_indicielles.png"
+      ]
+    },
+    "GP-02": {
+      "state": "terminé",
+      "started": "2026-12-12T07:25:45",
+      "finished": "2026-12-12T07:25:45",
+      "duration_s": 0.0,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "arrêt après 19.5 ± 4.0 générations sur 50 prévues ; stagnation : 30",
+      "error": null,
+      "plots": [
+        "convergence.png"
+      ]
+    },
+    "GP-03": {
+      "state": "terminé",
+      "started": "2026-12-12T07:25:46",
+      "finished": "2026-12-12T07:27:02",
+      "duration_s": 75.7,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "meilleure variante : tournoi + ∫e, de/dt (θ 0.1001 ± 0.0071, erreur finale 0.0809 ± 0.0315)",
+      "error": null,
+      "plots": [
+        "variantes.png"
+      ]
+    },
+    "GP-04": {
+      "state": "terminé",
+      "started": "2026-12-12T07:27:03",
+      "finished": "2026-12-12T07:27:11",
+      "duration_s": 8.0,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "chatter à bruit 0,1 : GP 7.4 ± 0.8, PID-DE 268.4 ± 1.5",
+      "error": null,
+      "plots": [
+        "indicateurs.png"
+      ]
+    },
+    "GP-05": {
+      "state": "terminé",
+      "started": "2026-12-12T07:27:13",
+      "finished": "2026-12-12T07:27:18",
+      "duration_s": 4.5,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "choc 0,5 à t = 10 s : récupération GP 12.51 ± 1.64 s, PID-DE 1.20 ± 0.01 s",
+      "error": null,
+      "plots": [
+        "indicateurs.png"
+      ]
+    },
+    "GP-06": {
+      "state": "terminé",
+      "started": "2026-12-12T07:27:19",
+      "finished": "2026-12-12T07:28:05",
+      "duration_s": 46.3,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "θ : GP initialisé avec PID-DE 0.0779 ± 0.0000 (≤ PID-DE pour 30/30 graines) ; chatter sous bruit : PID-DE 267 → 40 (saturé + filtré), GP 7",
+      "error": null,
+      "plots": [
+        "variantes.png"
+      ]
+    },
+    "GP-07": {
+      "state": "terminé",
+      "started": "2026-12-12T07:28:07",
+      "finished": "2026-12-12T07:28:11",
+      "duration_s": 4.7,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "raideur doublée (k × 2) : θ dégradé de 177.7 ± 14.6 % pour GP, 124.2 ± 0.2 % pour PID-DE",
+      "error": null,
+      "plots": [
+        "indicateurs.png"
+      ]
+    },
+    "GP-08": {
+      "state": "terminé",
+      "started": "2026-12-12T07:28:13",
+      "finished": "2026-12-12T07:28:17",
+      "duration_s": 4.5,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "retard 200 ms : IAE GP 3.86 ± 2.04, PID-DE 9.95 ± 1.37 ; instables à 400 ms : GP 4/30, PID-DE 30/30",
+      "error": null,
+      "plots": [
+        "indicateurs.png"
+      ]
+    },
+    "GP-09": {
+      "state": "terminé",
+      "started": "2026-12-12T07:28:18",
+      "finished": "2026-12-12T07:29:26",
+      "duration_s": 67.0,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "Moteur à courant continu : θ GP 0.027 ± 0.001 / PID-DE 0.017 ± 0.001 ; Procédé instable (a = 0,8) : θ GP 0.009 ± 0.001 / PID-DE 0.009 ± 0.000 ; Réservoir (non linéaire) : θ GP 0.018 ± 0.002 / PID-DE 0.011 ± 0.000",
+      "error": null,
+      "plots": [
+        "autres_procedes.png"
+      ]
+    },
+    "GP-10": {
+      "state": "terminé",
+      "started": "2026-12-12T07:29:27",
+      "finished": "2026-12-12T07:29:33",
+      "duration_s": 5.8,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "panne de 5 s en régime établi (maintien) : dérive GP 0.178 ± 0.061, PID-DE 0.005 ± 0.001",
+      "error": null,
+      "plots": [
+        "indicateurs_panne_hold.png",
+        "indicateurs_panne_zero.png",
+        "trajectoires_panne.png"
+      ]
+    },
+    "CK-01": {
+      "state": "terminé",
+      "started": "2026-12-12T07:29:39",
+      "finished": "2026-12-12T07:29:39",
+      "duration_s": 0.0,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "sans panne, φc = 0,5 et I = 5 s coûtent 8.3 % ; pire cas 400 % (φc = 5.0, I = 1.0 s)",
+      "error": null,
+      "plots": [
+        "surcout_sans_panne.png"
+      ]
+    },
+    "CK-02": {
+      "state": "terminé",
+      "started": "2026-12-12T07:29:40",
+      "finished": "2026-12-12T07:29:48",
+      "duration_s": 7.6,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "gain Young 44.5 ± 3.0 % ; meilleur intervalle simulé ≈ 5.0 s (Young 4.472 s)",
+      "error": null,
+      "plots": [
+        "temps_selon_intervalle.png",
+        "decomposition.png"
+      ]
+    },
+    "CK-03": {
+      "state": "terminé",
+      "started": "2026-12-12T07:29:49",
+      "finished": "2026-12-12T07:30:03",
+      "duration_s": 13.6,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "gain Young : 6.3 % à η = 0,01 ; 44.1 % à 0,05 ; 96.8 % à 0,2",
+      "error": null,
+      "plots": [
+        "balayage.png"
+      ]
+    },
+    "CK-04": {
+      "state": "terminé",
+      "started": "2026-12-12T07:30:04",
+      "finished": "2026-12-12T07:30:10",
+      "duration_s": 6.1,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "le modèle avec option K = 0 conseille « sans checkpoint » pour 4 configurations ; K* perdant non détecté : 0",
+      "error": null,
+      "plots": [
+        "balayage.png"
+      ]
+    },
+    "CK-05": {
+      "state": "terminé",
+      "started": "2026-12-12T07:30:12",
+      "finished": "2026-12-12T07:30:17",
+      "duration_s": 5.3,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "gain φ/K* : -19.1 % à p = 0 ; 20.6 % à p = 0,5 ; 48.8 % à p = 1 ; écart modèle à p = 0 : -48.7 s",
+      "error": null,
+      "plots": [
+        "balayage.png"
+      ]
+    },
+    "CK-06": {
+      "state": "terminé",
+      "started": "2026-12-12T07:30:19",
+      "finished": "2026-12-12T07:30:24",
+      "duration_s": 5.2,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "gain Young entre 35.0 et 54.8 % selon ε et δ",
+      "error": null,
+      "plots": [
+        "couts_de_reprise.png"
+      ]
+    },
+    "CK-07": {
+      "state": "terminé",
+      "started": "2026-12-12T07:30:25",
+      "finished": "2026-12-12T07:30:31",
+      "duration_s": 6.4,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "jusqu'à 62 % des sauvegardes perdues (η = 0.1, φc = 10.0 s)",
+      "error": null,
+      "plots": [
+        "sauvegardes_interrompues.png"
+      ]
+    },
+    "CK-08": {
+      "state": "terminé",
+      "started": "2026-12-12T07:30:32",
+      "finished": "2026-12-12T07:30:38",
+      "duration_s": 5.9,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "gain Young selon la forme des pannes (même MTBF de 20 s) : k=0.5 → 31.1 % ; k=1.0 → 44.1 % ; k=3.0 → 82.6 %",
+      "error": null,
+      "plots": [
+        "balayage.png"
+      ]
+    },
+    "CK-09": {
+      "state": "terminé",
+      "started": "2026-12-12T07:30:39",
+      "finished": "2026-12-12T07:30:50",
+      "duration_s": 10.5,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "temps Young de 42.7 s (15 unités) à 42.4 s (240 unités)",
+      "error": null,
+      "plots": [
+        "balayage.png"
+      ]
+    },
+    "CK-10": {
+      "state": "terminé",
+      "started": "2026-12-12T07:30:50",
+      "finished": "2026-12-12T07:30:58",
+      "duration_s": 7.6,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "écart ≤ 10 % pour 13/20 configurations ; pire écart -86 % (η = 0.1, p = 0.0)",
+      "error": null,
+      "plots": [
+        "ecart_modele.png"
+      ]
+    },
+    "CK-11": {
+      "state": "terminé",
+      "started": "2026-12-12T07:30:59",
+      "finished": "2026-12-12T07:32:20",
+      "duration_s": 80.8,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "avec φc = 0,5 s, le checkpoint fait gagner plus de 5 % dès que η·w ≥ 0.17 (tâche ≥ 0.17 × MTBF) ; pour une tâche de 30 s il faut un MTBF de moins de 180 s",
+      "error": null,
+      "plots": [
+        "carte_rentabilite.png"
+      ]
+    },
+    "GC-01": {
+      "state": "terminé",
+      "started": "2026-12-12T07:32:22",
+      "finished": "2026-12-12T07:32:58",
+      "duration_s": 36.3,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "population 40 : état de 13.7 Ko, sauvegarde 9.69 ms + transfert 100 Mbit/s 1.12 ms → φc réaliste ≈ 10.8 ms (0,5 s dans l'article)",
+      "error": null,
+      "plots": [
+        "cout_reel_sauvegarde.png"
+      ]
+    },
+    "GC-02": {
+      "state": "terminé",
+      "started": "2026-12-12T07:33:00",
+      "finished": "2026-12-12T07:34:14",
+      "duration_s": 74.1,
+      "profile": "complet",
+      "verdict": "RÉUSSI",
+      "headline": "sans panne, une sauvegarde par génération coûte 79.7 ± 0.9 % ; loi identique : oui",
+      "error": null,
+      "plots": [
+        "surcout_sans_panne.png"
+      ]
+    },
+    "GC-03": {
+      "state": "terminé",
+      "started": "2026-12-12T07:34:15",
+      "finished": "2026-12-12T07:43:33",
+      "duration_s": 558.8,
+      "profile": "complet",
+      "verdict": "RÉUSSI",
+      "headline": "loi identique 180/180, θ identique 180/180, 861 rollbacks et 1796 redémarrages exercés",
+      "error": null,
+      "plots": []
+    },
+    "GC-04": {
+      "state": "terminé",
+      "started": "2026-12-12T07:43:33",
+      "finished": "2026-12-12T07:56:34",
+      "duration_s": 780.8,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "Young : temps 24.8 ± 11.6 %, recalculs 72.9 ± 28.9 % ; par génération : temps -15.8 ± 12.2 % (300 runs)",
+      "error": null,
+      "plots": [
+        "runs_apparies.png",
+        "moyennes.png"
+      ]
+    },
+    "GC-05": {
+      "state": "terminé",
+      "started": "2026-12-12T07:56:36",
+      "finished": "2026-12-12T09:27:19",
+      "duration_s": 5442.9,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "gain en temps (Young) : η=0.01 → -0.4 ± 1.4 % ; η=0.05 → 24.8 ± 11.6 % ; η=0.2 → 89.1 ± 39.7 %",
+      "error": null,
+      "plots": [
+        "balayage.png"
+      ]
+    },
+    "GC-06": {
+      "state": "terminé",
+      "started": "2026-12-12T09:27:21",
+      "finished": "2026-12-12T11:09:02",
+      "duration_s": 6101.6,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "gain en temps (Young), tâche GP complète : 8 s → 0.2 ± 3.3 % ; 15 s → 19.0 ± 5.9 % ; 30 s → 45.4 ± 7.7 % ; 45 s → 65.5 ± 10.4 %",
+      "error": null,
+      "plots": [
+        "balayage.png"
+      ]
+    },
+    "GC-07": {
+      "state": "terminé",
+      "started": "2026-12-12T11:09:04",
+      "finished": "2026-12-12T11:41:26",
+      "duration_s": 1942.5,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "gain en temps (Young) : p=0.0 → -13.4 ± 12.2 % ; p=0.5 → 9.4 ± 12.8 % ; p=0.9 → 24.8 ± 11.6 % ; p=1.0 → 27.1 ± 11.8 %",
+      "error": null,
+      "plots": [
+        "balayage.png"
+      ]
+    },
+    "GC-08": {
+      "state": "terminé",
+      "started": "2026-12-12T11:41:28",
+      "finished": "2026-12-12T12:13:57",
+      "duration_s": 1949.5,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "gain en temps (Young) : φc=0.1 s → 33.2 ± 12.6 % ; φc=0.5 s → 24.8 ± 11.6 % ; φc=2.0 s → 10.2 ± 10.6 % ; φc=5.0 s → -6.6 ± 10.2 %",
+      "error": null,
+      "plots": [
+        "balayage.png"
+      ]
+    },
+    "GC-09": {
+      "state": "terminé",
+      "started": "2026-12-12T12:13:59",
+      "finished": "2026-12-12T12:32:15",
+      "duration_s": 1096.0,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "temps : Young 24.8 ± 11.6 %, secours à chaud 40.4 ± 12.7 %, réplication 30.8 ± 11.4 % ; CVM·s : Young 15.9 contre 25.3 (secours) et 29.3 (réplication)",
+      "error": null,
+      "plots": [
+        "checkpoint_contre_redondance.png"
+      ]
+    },
+    "GC-10": {
+      "state": "terminé",
+      "started": "2026-12-19T12:50:27",
+      "finished": "2026-12-19T12:51:05",
+      "duration_s": 37.7,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "η = 0.05 : erreur de suivi supplémentaire due au délai de déploiement 9.85 ± 3.84 sans checkpoint, 7.44 ± 3.13 avec (gain 24.4 ± 12.7 %)",
+      "error": null,
+      "plots": [
+        "erreur_suivi_delai.png"
+      ]
+    },
+    "GC-11": {
+      "state": "terminé",
+      "started": "2026-12-19T12:51:06",
+      "finished": "2026-12-19T12:58:21",
+      "duration_s": 434.4,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "après un changement du procédé : temps jusqu'à la nouvelle loi 18.2 ± 9.4 %, erreur de suivi 18.1 ± 14.3 % grâce au checkpoint ; loi identique 300/300 ; 9 nouvelles lois instables à long terme",
+      "error": null,
+      "plots": [
+        "reoptimisation.png"
+      ]
+    },
+    "AR-01": {
+      "state": "terminé",
+      "started": "2026-12-12T12:39:57",
+      "finished": "2026-12-12T12:40:02",
+      "duration_s": 4.8,
+      "profile": "complet",
+      "verdict": "ÉCART",
+      "headline": "1/3 valeurs de l'article reproduites à la précision publiée, 1 à moins de 1 %, 1 en écart",
+      "error": null,
+      "plots": []
+    },
+    "AR-02": {
+      "state": "terminé",
+      "started": "2026-12-12T12:40:02",
+      "finished": "2026-12-12T12:40:02",
+      "duration_s": 0.0,
+      "profile": "complet",
+      "verdict": "REPRODUIT (≤ 1 %)",
+      "headline": "16/21 valeurs de l'article reproduites à la précision publiée, 5 à moins de 1 %, 0 en écart",
+      "error": null,
+      "plots": [
+        "effort_nominal.png"
+      ]
+    },
+    "AR-03": {
+      "state": "terminé",
+      "started": "2026-12-12T12:40:02",
+      "finished": "2026-12-12T12:40:02",
+      "duration_s": 0.0,
+      "profile": "complet",
+      "verdict": "REPRODUIT",
+      "headline": "9/9 valeurs de l'article reproduites à la précision publiée, 0 à moins de 1 %, 0 en écart",
+      "error": null,
+      "plots": [
+        "perturbation.png"
+      ]
+    },
+    "AR-04": {
+      "state": "terminé",
+      "started": "2026-12-12T12:40:03",
+      "finished": "2026-12-12T12:40:03",
+      "duration_s": 0.1,
+      "profile": "complet",
+      "verdict": "REPRODUIT",
+      "headline": "18/18 valeurs de l'article reproduites à la précision publiée, 0 à moins de 1 %, 0 en écart",
+      "error": null,
+      "plots": []
+    },
+    "AR-05": {
+      "state": "terminé",
+      "started": "2026-12-12T12:40:03",
+      "finished": "2026-12-12T12:40:05",
+      "duration_s": 2.4,
+      "profile": "complet",
+      "verdict": "REPRODUIT",
+      "headline": "5/5 valeurs de l'article reproduites à la précision publiée, 0 à moins de 1 %, 0 en écart",
+      "error": null,
+      "plots": [
+        "avec_sans_checkpoint.png"
+      ]
+    },
+    "AR-06": {
+      "state": "terminé",
+      "started": "2026-12-12T12:40:06",
+      "finished": "2026-12-12T12:40:08",
+      "duration_s": 2.5,
+      "profile": "complet",
+      "verdict": "REPRODUIT",
+      "headline": "15/15 valeurs de l'article reproduites à la précision publiée, 0 à moins de 1 %, 0 en écart",
+      "error": null,
+      "plots": [
+        "taux_de_panne.png"
+      ]
+    },
+    "AR-07": {
+      "state": "terminé",
+      "started": "2026-12-12T12:40:08",
+      "finished": "2026-12-12T12:40:14",
+      "duration_s": 5.1,
+      "profile": "complet",
+      "verdict": "REPRODUIT",
+      "headline": "25/25 valeurs de l'article reproduites à la précision publiée, 0 à moins de 1 %, 0 en écart",
+      "error": null,
+      "plots": [
+        "cout_sauvegarde.png"
+      ]
+    },
+    "AR-08": {
+      "state": "terminé",
+      "started": "2026-12-12T12:40:14",
+      "finished": "2026-12-12T12:40:17",
+      "duration_s": 3.2,
+      "profile": "complet",
+      "verdict": "REPRODUIT",
+      "headline": "20/20 valeurs de l'article reproduites à la précision publiée, 0 à moins de 1 %, 0 en écart",
+      "error": null,
+      "plots": [
+        "fiabilite_restauration.png"
+      ]
+    },
+    "AR-09": {
+      "state": "terminé",
+      "started": "2026-12-12T12:40:18",
+      "finished": "2026-12-12T12:40:20",
+      "duration_s": 2.1,
+      "profile": "complet",
+      "verdict": "REPRODUIT",
+      "headline": "12/12 valeurs de l'article reproduites à la précision publiée, 0 à moins de 1 %, 0 en écart",
+      "error": null,
+      "plots": [
+        "modele_contre_mc.png"
+      ]
+    },
+    "A-01": {
+      "state": "terminé",
+      "started": "2026-12-19T12:58:22",
+      "finished": "2026-12-19T12:58:53",
+      "duration_s": 30.7,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "GP standard : θ médian 0.1079, moyen 0.1191 ± 0.0131 ; PID-DE 0.0779 ± 0.0000 (30 graines)",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "A-02": {
+      "state": "terminé",
+      "started": "2026-12-12T12:40:50",
+      "finished": "2026-12-12T12:41:47",
+      "duration_s": 57.3,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "GP standard inchangé : fabrique 30/30, moteur hybride sans enrichissement 30/30 graines identiques",
+      "error": null,
+      "plots": []
+    },
+    "A-03": {
+      "state": "terminé",
+      "started": "2026-12-12T12:41:47",
+      "finished": "2026-12-12T12:42:02",
+      "duration_s": 15.0,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "20 cas stockés (41 Ko) ; distance au procédé nominal de 0.114 à 0.325",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "B-01": {
+      "state": "terminé",
+      "started": "2026-12-19T12:58:55",
+      "finished": "2026-12-19T13:01:45",
+      "duration_s": 170.5,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "meilleur θ médian : GP-MCR (0.0899, -16.7 % vs GP 0.1079)",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "B-02": {
+      "state": "terminé",
+      "started": "2026-12-19T13:01:49",
+      "finished": "2026-12-19T13:09:21",
+      "duration_s": 452.5,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "à budget égal (3000 évaluations) : meilleur GP-CR θ médian 0.0813 (-9.5 % vs GP) ; cible θ* = 0.1079 atteinte par GP 29/30",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "B-03": {
+      "state": "terminé",
+      "started": "2026-12-19T13:09:22",
+      "finished": "2026-12-19T13:09:22",
+      "duration_s": 0.0,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "dispersion plus faible que GP (écart interquartile et 90ᵉ centile) : GP-M, GP-C, GP-MC, GP-CR, GP-MCR",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "B-04": {
+      "state": "terminé",
+      "started": "2026-12-12T12:52:14",
+      "finished": "2026-12-12T12:54:36",
+      "duration_s": 141.8,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "conclusion indépendante du réglage pour 3/5 paramètres (rl_epsilon, cbl_k, cbl_fraction)",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "B-05": {
+      "state": "terminé",
+      "started": "2026-12-12T12:54:38",
+      "finished": "2026-12-12T13:00:35",
+      "duration_s": 357.0,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "budget à partir duquel la variante bat GP : GP-M 500, GP-R 4000, GP-C 500, GP-MCR 500",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "B-06": {
+      "state": "terminé",
+      "started": "2026-12-12T13:00:36",
+      "finished": "2026-12-12T13:00:36",
+      "duration_s": 0.0,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "taille médiane des lois : GP 10 nœuds ; aussi courtes et meilleures : GP-M, GP-C",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "C-01": {
+      "state": "terminé",
+      "started": "2026-12-19T13:09:23",
+      "finished": "2026-12-19T13:09:35",
+      "duration_s": 12.6,
+      "profile": "complet",
+      "verdict": "À DISCUTER",
+      "headline": "IAE sous bruit 0,1 / IAE sans bruit : GP 1.05 ; dégradation > GP +10 % : GP-MR",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "C-02": {
+      "state": "terminé",
+      "started": "2026-12-12T13:00:51",
+      "finished": "2026-12-12T13:00:59",
+      "duration_s": 7.6,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "choc 0,5 : temps de retour médian GP 15.00 s ; plus lent que GP : aucune variante",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "C-03": {
+      "state": "terminé",
+      "started": "2026-12-12T13:01:00",
+      "finished": "2026-12-12T13:01:07",
+      "duration_s": 6.7,
+      "profile": "complet",
+      "verdict": "À DISCUTER",
+      "headline": "lois instables à 200 ms : GP 0 % ; plus que GP : GP-M, GP-R, GP-C, GP-MR, GP-MC, GP-CR, GP-MCR",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "C-04": {
+      "state": "terminé",
+      "started": "2026-12-12T13:01:08",
+      "finished": "2026-12-12T13:01:16",
+      "duration_s": 8.6,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "θ relatif médian hors nominal : GP ×1.04 ; plus sensibles que GP : aucune variante",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "C-05": {
+      "state": "terminé",
+      "started": "2026-12-19T13:09:37",
+      "finished": "2026-12-19T13:09:45",
+      "duration_s": 8.2,
+      "profile": "complet",
+      "verdict": "À DISCUTER",
+      "headline": "lois stables sur 200 s : GP 100 % ; moins que GP : GP-R, GP-MR",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "C-06": {
+      "state": "terminé",
+      "started": "2026-12-12T13:01:25",
+      "finished": "2026-12-12T13:02:57",
+      "duration_s": 91.8,
+      "profile": "complet",
+      "verdict": "À DISCUTER",
+      "headline": "meilleure configuration par procédé : Moteur à courant continu GP-M, Procédé instable GP-MR, Réservoir non linéaire GP-R",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "D-01": {
+      "state": "terminé",
+      "started": "2026-12-12T13:02:58",
+      "finished": "2026-12-12T13:15:42",
+      "duration_s": 763.9,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "plus rapide jusqu'à la cible : GP-MC (cas), 245 évaluations contre 2928 pour GP à froid (+92 %)",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "D-02": {
+      "state": "terminé",
+      "started": "2026-12-19T13:09:45",
+      "finished": "2026-12-19T13:17:40",
+      "duration_s": 474.5,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "transfert négatif significatif : aucun ; C n'apporte plus rien à partir de k × 1.1",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "D-03": {
+      "state": "terminé",
+      "started": "2026-12-12T13:23:32",
+      "finished": "2026-12-12T13:29:21",
+      "duration_s": 348.8,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "θ final médian : 0 cas 0.1754 → 20 cas 0.1697 ; évaluations jusqu'à la cible 2928 → 762",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "D-04": {
+      "state": "terminé",
+      "started": "2026-12-19T13:17:40",
+      "finished": "2026-12-19T13:21:35",
+      "duration_s": 234.5,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "erreur de suivi cumulée médiane : GP 31.22, meilleure GP-CR 28.19 ; nouvelle loi acceptée GP 29/30",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "E-01": {
+      "state": "terminé",
+      "started": "2026-12-19T13:22:00",
+      "finished": "2026-12-19T14:11:02",
+      "duration_s": 2941.3,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "reprise exacte : 160/160 runs (loi, θ et évaluations identiques)",
+      "error": null,
+      "plots": []
+    },
+    "E-02": {
+      "state": "terminé",
+      "started": "2026-12-19T14:11:02",
+      "finished": "2026-12-19T14:11:24",
+      "duration_s": 22.8,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "état GP 16 Ko ; ajout des variantes au plus 0.8 Ko (GP-MCR) ; restauration ≤ 16 ms",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "E-03": {
+      "state": "terminé",
+      "started": "2026-12-12T14:23:36",
+      "finished": "2026-12-12T15:15:31",
+      "duration_s": 3115.1,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "gain de temps CVM (Young) : GP 21.5 ± 20.5 % ; significatif pour 8/8 configurations",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "E-04": {
+      "state": "terminé",
+      "started": "2026-12-19T14:11:26",
+      "finished": "2026-12-19T14:24:26",
+      "duration_s": 780.1,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "ré-optimisation sous pannes avec checkpoint : GP 14.9 s (médiane) ; plus rapides : GP-R, GP-MC",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "F-01": {
+      "state": "terminé",
+      "started": "2026-12-12T15:29:22",
+      "finished": "2026-12-12T15:29:22",
+      "duration_s": 0.0,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "coût médian GP 785 évaluations (9.8 s CVM) ; au-delà de ×2 : GP-MCR",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "F-02": {
+      "state": "terminé",
+      "started": "2026-12-12T15:29:22",
+      "finished": "2026-12-12T15:29:22",
+      "duration_s": 0.1,
+      "profile": "complet",
+      "verdict": "OK",
+      "headline": "critères où la variante bat GP (Holm, α = 0.05) : GP-M 0/4, GP-R 0/4, GP-C 2/4, GP-MR 0/4, GP-MC 2/4, GP-CR 4/4, GP-MCR 2/4",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "F-03": {
+      "state": "terminé",
+      "started": "2026-12-12T15:29:23",
+      "finished": "2026-12-12T15:29:23",
+      "duration_s": 0.0,
+      "profile": "complet",
+      "verdict": "DÉCISION",
+      "headline": "solution retenue : GP-CR — GP-CR obtient le meilleur score parmi les variantes admissibles (0.97).",
+      "error": null,
+      "plots": [
+        "graphique.png"
+      ]
+    },
+    "D-05": {
+      "state": "terminé",
+      "started": "2026-12-19T13:21:35",
+      "finished": "2026-12-19T13:21:59",
+      "error": null,
+      "profile": "complet",
+      "duration_s": 23.6,
+      "verdict": "À DISCUTER",
+      "headline": "réglage de D-04 (W = 200 pas, τ = 0.2) : détection 30/30 en 10.0 s (médiane), fausses alertes sous bruit 30/30 ; réglages sans fausse alerte et à détection complète sous bruit : 0/9",
+      "plots": [
+        "graphique.png"
+      ]
+    }
+  }
+}

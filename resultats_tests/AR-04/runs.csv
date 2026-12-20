@@ -1,0 +1,61 @@
+loi,grandeur,tirage,valeur
+Baseline PID,ise,0,0.34295
+Baseline PID,ise,1,0.32951
+Baseline PID,ise,2,0.34191
+Baseline PID,ise,3,0.38456
+Baseline PID,ise,4,0.39542
+Baseline PID,chatter,0,195.700728518655
+Baseline PID,chatter,1,179.28175870632768
+Baseline PID,chatter,2,208.27355869107586
+Baseline PID,chatter,3,190.9063964770634
+Baseline PID,chatter,4,190.52911691521734
+Baseline PID,energy,0,594.4653
+Baseline PID,energy,1,511.74023
+Baseline PID,energy,2,654.63091
+Baseline PID,energy,3,587.87604
+Baseline PID,energy,4,548.06021
+PID-DE,ise,0,0.321
+PID-DE,ise,1,0.31169
+PID-DE,ise,2,0.30148
+PID-DE,ise,3,0.36014
+PID-DE,ise,4,0.37825
+PID-DE,chatter,0,265.7809706647181
+PID-DE,chatter,1,243.48689720003836
+PID-DE,chatter,2,283.1130914873972
+PID-DE,chatter,3,259.31606426823254
+PID-DE,chatter,4,258.38258498914723
+PID-DE,energy,0,1078.11876
+PID-DE,energy,1,927.92533
+PID-DE,energy,2,1195.56895
+PID-DE,energy,3,1067.4703
+PID-DE,energy,4,998.24519
+GP (21),ise,0,0.52765
+GP (21),ise,1,0.52737
+GP (21),ise,2,0.53334
+GP (21),ise,3,0.50948
+GP (21),ise,4,0.53191
+GP (21),chatter,0,7.820900439005253
+GP (21),chatter,1,7.308912908571325
+GP (21),chatter,2,8.612910710803835
+GP (21),chatter,3,8.01017038572176
+GP (21),chatter,4,7.669164395343218
+GP (21),energy,0,37.24313
+GP (21),energy,1,36.34219
+GP (21),energy,2,38.02284
+GP (21),energy,3,37.40344
+GP (21),energy,4,36.34403
+"GP (graine 43, cette version)",ise,0,0.79613
+"GP (graine 43, cette version)",ise,1,0.84818
+"GP (graine 43, cette version)",ise,2,0.78249
+"GP (graine 43, cette version)",ise,3,0.79102
+"GP (graine 43, cette version)",ise,4,0.82894
+"GP (graine 43, cette version)",chatter,0,7.888872661008769
+"GP (graine 43, cette version)",chatter,1,7.318848583214836
+"GP (graine 43, cette version)",chatter,2,7.205778986697025
+"GP (graine 43, cette version)",chatter,3,6.932447847537661
+"GP (graine 43, cette version)",chatter,4,7.47147029083027
+"GP (graine 43, cette version)",energy,0,30.45158
+"GP (graine 43, cette version)",energy,1,28.84118
+"GP (graine 43, cette version)",energy,2,30.11459
+"GP (graine 43, cette version)",energy,3,29.9541
+"GP (graine 43, cette version)",energy,4,29.07871

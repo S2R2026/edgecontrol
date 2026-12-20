@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+instance/
+archives/
+resultats_tests/verification_rapide/
+*.log
+.DS_Store
+Thumbs.db

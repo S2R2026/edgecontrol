@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Utilisateurs{% endblock %}
+{% block content %}
+<h1>Utilisateurs</h1>
+<p class="sub">Les opérateurs ne voient que leurs plants et expériences ; les administrateurs voient tout et gèrent l'infrastructure.</p>
+<div class="table-wrap"><table>
+  <tr><th>#</th><th>Utilisateur</th><th>E-mail</th><th>Rôle</th><th>Créé le</th><th></th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.id }}</td><td>{{ u.username }}</td><td class="muted">{{ u.email or '—' }}</td>
+    <td><span class="badge {{ u.role }}">{{ u.role }}</span></td><td class="muted">{{ u.created_at }}</td>
+    <td>{% if u.id != g.user.id %}
+      <form method="post" action="{{ url_for('auth.change_role', user_id=u.id) }}" class="actions">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <select name="role" style="width:auto">{% for r in ['operator','admin'] %}<option {{ 'selected' if r == u.role }}>{{ r }}</option>{% endfor %}</select>
+        <button class="btn small ghost">Appliquer</button>
+      </form>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

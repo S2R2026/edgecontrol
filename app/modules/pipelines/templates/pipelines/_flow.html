@@ -1,0 +1,33 @@
+{# Schéma de flux des étapes : drawFlow(el, stages, states, types, opts) #}
+<script>
+window.STAGE_ICON = {plant: 'P', agent: 'A', vm: 'V', checkpoint: 'C', algorithms: 'G', deploy: 'D'};
+window.stageSubtitle = function (s, ctx) {
+  const c = s.config || {};
+  if (s.type === 'agent') {
+    const a = (ctx.agents || []).find(x => x.id === c.agent_id);
+    return (a ? a.name : 'agent ?') + ' · ' + (c.phase || 'plan');
+  }
+  if (s.type === 'vm') return c.policy === 'specific' ? 'CVM #' + (c.cvm_id || '?') : c.policy;
+  if (s.type === 'checkpoint') return c.enabled === false ? 'désactivés' : 'η=' + c.eta + ' · φc=' + c.phi_c;
+  if (s.type === 'algorithms') return (c.algorithms || []).map(a => a.name).join(' + ');
+  if (s.type === 'deploy') return (c.sign ? 'signée · ' : '') + c.promote;
+  return '';
+};
+window.drawFlow = function (el, stages, states, types, ctx) {
+  ctx = ctx || {};
+  el.innerHTML = '';
+  stages.forEach((s, i) => {
+    if (i) { const ar = document.createElement('div'); ar.className = 'flow-arrow'; ar.innerHTML = '&rarr;'; el.appendChild(ar); }
+    const st = states && states[i] ? states[i] : {status: 'pending', summary: ''};
+    const n = document.createElement(ctx.onClick ? 'button' : 'div');
+    n.type = 'button';
+    n.className = 'flow-node st-' + st.status + (ctx.active === i ? ' active' : '');
+    n.innerHTML = `<span class="flow-ic">${STAGE_ICON[s.type] || '?'}</span><span class="flow-txt"><strong></strong><small></small>${st.summary ? '<em></em>' : ''}</span>`;
+    n.querySelector('strong').textContent = (types[s.type] || {}).label || s.type;
+    n.querySelector('small').textContent = stageSubtitle(s, ctx);
+    if (st.summary) n.querySelector('em').textContent = st.summary;
+    if (ctx.onClick) n.addEventListener('click', () => ctx.onClick(i));
+    el.appendChild(n);
+  });
+};
+</script>

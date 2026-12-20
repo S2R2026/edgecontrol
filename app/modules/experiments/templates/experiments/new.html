@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Nouvelle expérience{% endblock %}
+{% block content %}
+<h1>Nouvelle expérience</h1>
+<p class="sub">Minimiser Σ θ(α<sub>k</sub>, σ<sub>k</sub>) sur l'horizon K, sous α<sub>k+1</sub> = f(α<sub>k</sub>, σ<sub>k</sub>) (éq. 5).</p>
+{% if not plants %}
+<div class="card">Vous devez d'abord <a href="{{ url_for('plants.new') }}">enregistrer un plant</a>.</div>
+{% elif not cvms %}
+<div class="card">Aucune CVM libre pour le moment : toutes servent déjà un plant. Réessayez quand une expérience se termine.</div>
+{% else %}
+<form method="post" class="stack">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <fieldset><legend>Plant et CVM</legend>
+    <div class="row">
+      <div><label>Plant</label><select name="plant_id">
+        {% for p in plants %}<option value="{{ p.id }}" {{ 'selected' if p.id == selected_plant }}>{{ p.name }} ({{ p.idp }})</option>{% endfor %}</select></div>
+      <div><label>CVM</label><select name="cvm_id"><option value="">Automatique (la plus rapide)</option>
+        {% for c in cvms %}<option value="{{ c.id }}">{{ c.name }} — {{ '%.0f'|format(c.mips) }} MIPS</option>{% endfor %}</select></div>
+      <div><label>Longueur de tâche lg (M instr.)</label><input name="task_length" type="number" step="any" value="60000"></div>
+    </div>
+  </fieldset>
+
+  <fieldset><legend>Fonction de coût θ = θα + ε·θσ (éq. 3)</legend>
+    <div class="row">
+      <div><label>Critère</label><select name="cost_fn">{% for c, lbl in cost_fns %}<option value="{{ c }}">{{ c }}{{ ' — ' ~ lbl if ':' in c }}</option>{% endfor %}</select></div>
+      <div><label>ε (pénalisation de l'actionnement)</label><input name="epsilon" type="number" step="any" min="0" value="0.01"></div>
+    </div>
+  </fieldset>
+
+  <fieldset><legend>Programmation génétique (Algorithme 1)</legend>
+    <div class="row">
+      <div><label>Variante de GP</label><select name="variant">{% for k, lab in variants.items() %}<option value="{{ k }}" {{ 'selected' if k == 'standard' }}>{{ lab }}</option>{% endfor %}</select></div>
+      <div><label>Taille de population</label><input name="pop_size" type="number" min="8" max="1000" value="{{ gp.pop_size }}"></div>
+      <div><label>Générations max</label><input name="max_generations" type="number" min="1" value="{{ gp.max_generations }}"></div>
+      <div><label>Profondeur initiale</label><input name="init_depth" type="number" min="2" value="{{ gp.init_depth }}"></div>
+      <div><label>Profondeur max</label><input name="max_depth" type="number" min="2" max="15" value="{{ gp.max_depth }}"></div>
+      <div><label>Taux de croisement k</label><input name="crossover_rate" type="number" step="any" min="0" max="1" value="{{ gp.crossover_rate }}"></div>
+      <div><label>Taux de mutation µ</label><input name="mutation_rate" type="number" step="any" min="0" max="1" value="{{ gp.mutation_rate }}"></div>
+      <div><label>Sélection</label><select name="selection">{% for s in selections %}<option {{ 'selected' if s == gp.selection }}>{{ s }}</option>{% endfor %}</select></div>
+      <div><label>Arrêt : stagnation (générations)</label><input name="stagnation_generations" type="number" min="1" value="{{ gp.stagnation_generations }}"></div>
+      <div><label>Arrêt : θ cible</label><input name="target_cost" type="number" step="any" value="{{ gp.target_cost }}"></div>
+      <div><label>Graine</label><input name="seed" type="number" value="{{ gp.seed }}"></div>
+    </div>
+  </fieldset>
+
+  <fieldset><legend>Checkpoints et pannes (Algorithme 3)</legend>
+    <label><input type="checkbox" name="ckpt_enabled" checked> Activer les checkpoints (décocher pour comparer)</label>
+    <div class="row">
+      <div><label>Taux de panne η (1/s)</label><input name="eta" type="number" step="any" min="0" value="{{ ck.eta }}"></div>
+      <div><label>Coût de sauvegarde φc (s)</label><input name="phi_c" type="number" step="any" min="0" value="{{ ck.phi_c }}"></div>
+      <div><label>Intervalle I (0 = optimal éq. 11)</label><input name="interval" type="number" step="any" min="0" value="0"></div>
+      <div><label>p (rollback réussi)</label><input name="p_rollback" type="number" step="any" min="0" max="1" value="{{ ck.p_rollback }}"></div>
+      <div><label>ε rollback (s)</label><input name="rollback_cost" type="number" step="any" min="0" value="{{ ck.rollback_cost }}"></div>
+      <div><label>δ restart (s)</label><input name="restart_cost" type="number" step="any" min="0" value="{{ ck.restart_cost }}"></div>
+      <div><label>Graine des pannes</label><input name="seed" type="number" value="{{ ck.seed }}" disabled title="dérivée de la graine GP"></div>
+    </div>
+  </fieldset>
+  <button class="btn">Lancer</button>
+</form>
+{% endif %}
+{% endblock %}

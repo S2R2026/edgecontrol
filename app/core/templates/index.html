@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<h1>Tableau de bord</h1>
+<p class="sub">Service de commande edge : plants distribués, CVM/SVM, lois de commande apprises par programmation génétique et protégées par checkpoints.</p>
+
+<div class="grid">
+  {% for c in cards %}
+  <a class="card stat" href="{{ url_for(c.link) }}">
+    <div class="label">{{ c.title }}</div>
+    <div class="value">{{ c.value }}</div>
+  </a>
+  {% endfor %}
+</div>
+
+<h2>Démarrer</h2>
+<div class="grid">
+  <div class="card"><strong>1. Enregistrer un plant</strong><p class="muted">Idp, licence/SLA, clés, dynamique dα/dt = f(α,σ) et référence ϑ.</p><a class="btn small" href="{{ url_for('plants.new') }}">Nouveau plant</a></div>
+  <div class="card"><strong>2. Lancer une expérience</strong><p class="muted">GP sur une CVM, coût θ = θα + ε·θσ, checkpoints en SVM.</p><a class="btn small" href="{{ url_for('experiments.new') }}">Nouvelle expérience</a></div>
+  <div class="card"><strong>3. Dimensionner les checkpoints</strong><p class="muted">Intervalle optimal, H(K), comparaison Monte-Carlo.</p><a class="btn small" href="{{ url_for('checkpoint.calculator') }}">Calculateur</a></div>
+</div>
+
+<h2>Modules chargés</h2>
+<div class="table-wrap"><table>
+  <tr><th>Module</th><th>Rôle</th><th>Dépend de</th></tr>
+  {% for name, m in modules.items() %}
+  <tr><td><code>{{ name }}</code></td><td>{{ m.label }}</td><td class="muted">{{ m.requires|join(', ') or '—' }}</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

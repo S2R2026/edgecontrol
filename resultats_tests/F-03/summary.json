@@ -1,0 +1,105 @@
+{
+  "headline": "solution retenue : GP-CR — GP-CR obtient le meilleur score parmi les variantes admissibles (0.97).",
+  "verdict": "DÉCISION",
+  "chosen": "cbl_rl",
+  "scores": {
+    "standard": 0.6163339763865914,
+    "memetic": 0.5362864558749239,
+    "rl": 0.6129934101771236,
+    "cbl": 0.8056036399492514,
+    "memetic_rl": 0.1437062937062937,
+    "memetic_cbl": 0.7625226932845938,
+    "cbl_rl": 0.9678254481748669,
+    "hybrid": 0.7327597918174341
+  },
+  "admissible": {
+    "standard": true,
+    "memetic": false,
+    "rl": false,
+    "cbl": true,
+    "memetic_rl": false,
+    "memetic_cbl": true,
+    "cbl_rl": true,
+    "hybrid": false
+  },
+  "markdown": "Score de chaque critère normalisé entre 0 (moins bonne configuration) et 1 (meilleure), puis pondéré : qualité 0.30, ré-optimisation 0.25, fiabilité 0.15, robustesse 0.15, coût 0.15. Admissible : reprise exacte (E-01), part de lois stables au moins celle de GP − 5 points (C-05), coût ≤ ×2 GP (F-01), pas moins robuste au bruit et au moins un gain significatif (F-02). La solution retenue est la variante admissible de meilleur score, GP standard sinon.\n\n| Configuration | qualité | ré-optimisation | fiabilité | robustesse | coût | Score | Admissible / motif |\n|---|---|---|---|---|---|---|---|\n| GP-CR | 1.00 | 1.00 | 0.96 | 0.93 | 0.90 | 0.968 | admissible |\n| GP-C | 0.92 | 0.38 | 0.91 | 1.00 | 0.98 | 0.806 | admissible |\n| GP-MC | 0.85 | 0.52 | 1.00 | 0.88 | 0.64 | 0.763 | admissible |\n| GP-MCR | 0.87 | 0.83 | 1.00 | 0.76 | 0.00 | 0.733 | coût > ×2 (F-01) |\n| GP | 0.49 | 0.29 | 0.72 | 0.97 | 0.96 | 0.616 | admissible |\n| GP-R | 0.56 | 0.36 | 0.59 | 0.79 | 1.00 | 0.613 | aucun gain significatif (F-02) |\n| GP-M | 0.63 | 0.12 | 0.76 | 0.86 | 0.51 | 0.536 | aucun gain significatif (F-02) |\n| GP-MR | 0.00 | 0.00 | 0.00 | 0.00 | 0.96 | 0.144 | moins de lois stables (C-05); aucun gain significatif (F-02) |\n\n**Décision** : GP-CR obtient le meilleur score parmi les variantes admissibles (0.97).",
+  "plot": {
+    "kind": "bars",
+    "title": "Score multicritère pondéré (hachuré : non admissible)",
+    "panels": [
+      {
+        "title": "",
+        "categories": [
+          "GP-CR",
+          "GP-C",
+          "GP-MC",
+          "GP-MCR",
+          "GP",
+          "GP-R",
+          "GP-M",
+          "GP-MR"
+        ],
+        "ylabel": "score",
+        "hatch": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "series": {
+          "score": {
+            "values": [
+              0.9678254481748669,
+              0.8056036399492514,
+              0.7625226932845938,
+              0.7327597918174341,
+              0.6163339763865914,
+              0.6129934101771236,
+              0.5362864558749239,
+              0.1437062937062937
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "id": "F-03",
+  "title": "Synthèse multicritère et choix de la solution",
+  "domain": "F",
+  "case": "décision",
+  "objective": "Choisir la solution à retenir : score multicritère pondéré (qualité, fiabilité, robustesse, ré-optimisation, coût) sous contraintes éliminatoires (reprise exacte E-01, stabilité C-05, surcoût F-01).",
+  "measures": "score par critère et global, classement, solution retenue et justification",
+  "origin": "poids : qualité 0,30 ; ré-optimisation 0,25 ; fiabilité 0,15 ; robustesse 0,15 ; coût 0,15",
+  "profile": "complet",
+  "parameters": {
+    "gp_seeds": 30,
+    "gp_pop": 40,
+    "gp_generations": 50,
+    "de_pop": 20,
+    "de_iterations": 30,
+    "noise_seeds": 20,
+    "mc_runs": 2000,
+    "mc_sweep_runs": 1000,
+    "gc_runs": 300,
+    "gc_sweep_runs": 300,
+    "v_seeds": 30,
+    "v_pop": 40,
+    "v_generations": 50,
+    "budget_evals": 3000,
+    "cases": 20,
+    "hp_seeds": 15,
+    "reopt_runs": 30,
+    "reopt_generations": 15,
+    "ck_runs": 100,
+    "exact_runs": 10,
+    "robust_seeds": 10,
+    "other_seeds": 10,
+    "long_horizon": 200.0
+  },
+  "duration_s": 0.0,
+  "finished": "2026-12-12T15:29:23"
+}

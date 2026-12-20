@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Nouveau plant{% endblock %}
+{% block content %}
+<h1>Enregistrer un plant</h1>
+<p class="sub">La CVM valide l'identité et la licence, émet la clé privée liée à l'Idp, puis la SVM la conserve chiffrée. Si un plant similaire possède déjà un modèle appris, il est associé automatiquement.</p>
+<form method="post" class="stack">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <fieldset><legend>Identité et SLA</legend>
+    <div class="row">
+      <div><label>Nom</label><input name="name" required placeholder="Bras robotisé — atelier 3"></div>
+      <div><label>Localisation</label><input name="location" placeholder="Lyon"></div>
+      <div><label>Clé de licence</label><input name="license_key" required pattern="[A-Za-z0-9]{4}(-[A-Za-z0-9]{4}){3}" placeholder="ABCD-1234-EFGH-5678"></div>
+    </div>
+    <label><input type="checkbox" name="sla" required> J'accepte le SLA du service de commande edge</label>
+  </fieldset>
+
+  <fieldset><legend>Comportement du plant — dα/dt = f(α, σ)</legend>
+    <label>Type de dynamique</label>
+    <select name="dynamics" id="dyn">
+      <optgroup label="Types intégrés">
+      {% for name, cls in dynamics if not name.startswith('user:') %}<option value="{{ name }}">{{ cls.label }} — {{ cls.description }}</option>{% endfor %}
+      </optgroup>
+      {% set mine = [] %}{% for d in dynamics if d[0].startswith('user:') %}{% set _ = mine.append(d) %}{% endfor %}
+      {% if mine %}<optgroup label="Mes dynamiques (formules)">
+      {% for name, cls in mine %}<option value="{{ name }}">{{ cls.label }} — {{ cls.description }}</option>{% endfor %}
+      </optgroup>{% endif %}
+    </select>
+    <p class="muted small">Un autre comportement ? Décrivez-le par ses équations dans <a href="{{ url_for('formulas.index', kind='dynamics') }}">Formules ▸ Dynamiques</a>.</p>
+    {% for name, cls in dynamics %}
+    <div class="row dyn-params" data-dyn="{{ name }}">
+      {% for k, v in cls.defaults.items() %}
+      <div><label>{{ k }}</label><input name="param_{{ k }}" type="number" step="any" value="{{ v }}"></div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset><legend>Composants : edge et actionneurs</legend>
+    <div class="row">
+      <div><label>Serveur edge de rattachement</label>
+        <select name="edge_id">{% for e in edges %}<option value="{{ e.id }}">{{ e.name }}{{ ' — ' ~ e.location if e.location }} · {{ '%g'|format(e.latency_ms) }} ms · {{ e.n_free }}/{{ e.n_cvms }} CVM libres</option>{% endfor %}</select></div>
+    </div>
+    <p class="muted small">La latence de l'edge (aller-retour) retarde la commande ; ses CVM sont choisies en priorité.</p>
+    <label>Chaîne d'actionneurs (de la commande σ vers le plant)</label>
+    <div id="act-editor"></div>
+    <input type="hidden" name="actuators_json" id="act-json" value="[]">
+  </fieldset>
+
+  <fieldset><legend>Objectif de commande (éq. 5)</legend>
+    <div class="row">
+      <div><label>Référence ϑ</label><input name="reference" type="number" step="any" value="1.0"></div>
+      <div><label>Horizon K (pas)</label><input name="steps" type="number" min="10" max="2000" value="200"></div>
+      <div><label>Pas de temps dt (s)</label><input name="dt" type="number" step="any" min="0.001" max="1" value="0.05"></div>
+      <div><label>Bruit capteurs (σ gaussien)</label><input name="noise" type="number" step="any" min="0" value="0.01"></div>
+    </div>
+  </fieldset>
+  <button class="btn">Enregistrer</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('plants.static', filename='components.js') }}"></script>
+<script>
+  mountActuators(document.getElementById('act-editor'), document.getElementById('act-json'), {{ actuators|tojson }}, []);
+  const sel = document.getElementById('dyn');
+  function sync() {
+    document.querySelectorAll('.dyn-params').forEach(d => {
+      const on = d.dataset.dyn === sel.value;
+      d.style.display = on ? '' : 'none';
+      d.querySelectorAll('input').forEach(i => i.disabled = !on);
+    });
+  }
+  sel.addEventListener('change', sync); sync();
+</script>
+{% endblock %}

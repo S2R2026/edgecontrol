@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Expériences{% endblock %}
+{% block content %}
+<div class="actions" style="justify-content:space-between">
+  <div><h1>Expériences</h1><p class="sub">Apprentissage GP de lois de commande, exécuté sur CVM avec checkpoints en SVM.</p></div>
+  <a class="btn" href="{{ url_for('experiments.new') }}">Nouvelle expérience</a>
+</div>
+{% if experiments %}
+<div class="table-wrap"><table>
+  <tr><th>#</th><th>Plant</th><th>CVM</th><th>Statut</th><th class="num">Meilleur θ</th><th>Loi</th><th>Créée</th>{% if is_admin() %}<th>Utilisateur</th>{% endif %}</tr>
+  {% for e in experiments %}
+  <tr>
+    <td><a href="{{ url_for('experiments.detail', exp_id=e.id) }}">#{{ e.id }}</a></td>
+    <td>{{ e.plant_name }}</td><td>{{ e.cvm_name or '—' }}</td>
+    <td><span class="badge {{ e.status }}">{{ e.status }}</span></td>
+    <td class="num">{{ '%.4g'|format(e.best_cost) if e.best_cost is not none else '—' }}</td>
+    <td class="mono" style="max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ e.best_law_str or '' }}</td>
+    <td class="muted">{{ e.created_at }}</td>
+    {% if is_admin() %}<td>{{ e.owner }}</td>{% endif %}
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}
+<div class="card muted">Aucune expérience. Enregistrez un plant puis lancez une expérience.</div>
+{% endif %}
+{% endblock %}
