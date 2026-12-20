@@ -1,5 +1,7 @@
 # EdgeControl
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25456935.svg)](https://doi.org/10.5281/zenodo.25456935)
+
 EdgeControl is a Python simulator for Edge-based remote control of industrial plants. Control laws are
 generated and re-optimized online by genetic programming (GP) on control virtual machines (CVMs) that
 may fail. The state of the GP search is saved periodically in checkpoints on storage virtual machines
