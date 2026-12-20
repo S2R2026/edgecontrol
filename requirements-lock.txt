@@ -22,3 +22,5 @@ python-dateutil==4.0.0
 openpyxl==3.1.5
 et-xmlfile==2.0.0
 tzdata==2026.6
+pytest==9.2.0
+pluggy==1.7.0
